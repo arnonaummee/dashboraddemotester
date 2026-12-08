@@ -17,30 +17,30 @@
   --grad-soft:linear-gradient(120deg,#fff1ec 0%,#fef6ee 100%);
   --shadow:0 10px 30px -12px rgba(30,20,40,.18);
   --shadow-lg:0 30px 70px -24px rgba(30,20,40,.32);
-  --radius:18px;
+  --radius:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'Sarabun',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand-mark{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em}
 .brand-mark .dot{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 6px 16px -6px rgba(229,72,77,.6)}
-.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links{display:flex;gap:26px;align-items:center}
 .nav-links a{font-size:14.5px;color:var(--ink2);font-weight:500;transition:color .18s}
 .nav-links a:hover{color:var(--brand)}
-.nav-cta{background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .18s,box-shadow .18s}
+.nav-cta{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .18s,box-shadow .18s}
 .nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
-@media(max-width:860px){.nav-links{display:none}.menu-btn{display:block}}
+@media(max-width:900px){.nav-links{display:none}.menu-btn{display:block}}
 
 /* hero */
-.hero{position:relative;overflow:hidden;padding:84px 0 72px;background:var(--grad-soft)}
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;background:var(--grad-soft)}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 60% at 85% 10%,rgba(229,72,77,.12),transparent 60%),
   radial-gradient(50% 50% at 10% 90%,rgba(124,58,237,.10),transparent 60%);pointer-events:none}
@@ -69,32 +69,27 @@ a{color:inherit;text-decoration:none}
 .chip{font-size:14px;font-weight:600;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
 
 /* sections */
-section{padding:74px 0}
+section{padding:72px 0}
 section.alt{background:var(--bg2)}
-.sec-head{max-width:70ch;margin-bottom:38px}
+.sec-head{max-width:70ch;margin-bottom:34px}
 .sec-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);text-transform:uppercase;margin-bottom:12px}
 .sec-head h2{font-size:clamp(25px,3.6vw,38px);letter-spacing:-.02em;font-weight:800;line-height:1.15}
 .sec-head p{color:var(--ink2);font-size:16.5px;margin-top:14px}
-.sec-num{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.1em}
 
-/* work grid */
-.grid{display:grid;gap:26px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:840px){.g2,.g3{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.card .shot{position:relative;cursor:zoom-in;background:#f0eef4;aspect-ratio:596/335;overflow:hidden}
-.card .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .shot img{transform:scale(1.045)}
-.card .shot::after{content:"⤢ ดูเต็ม";position:absolute;right:12px;bottom:12px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.72);padding:5px 11px;border-radius:999px;opacity:0;transition:opacity .2s}
-.card:hover .shot::after{opacity:1}
-.card .body{padding:20px 22px 24px}
-.card .body h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
-.card .body p{font-size:14.5px;color:var(--ink2);margin-top:7px}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.tag{font-size:12px;font-weight:600;color:var(--brand);background:#fff2ee;padding:4px 11px;border-radius:999px}
-.tag.v{color:var(--accent);background:#f3edff}
+/* masonry gallery — each image keeps its native proportion */
+.masonry{columns:4;column-gap:16px}
+.masonry.wide{columns:2}
+@media(max-width:1200px){.masonry{columns:3}}
+@media(max-width:800px){.masonry{columns:2}.masonry.wide{columns:1}}
+@media(max-width:480px){.masonry{columns:1}}
+.m{position:relative;display:block;margin:0 0 16px;border-radius:var(--radius);overflow:hidden;break-inside:avoid;box-shadow:var(--shadow);cursor:zoom-in;background:#f1eff5;border:1px solid var(--line)}
+.m img{width:100%;display:block;transition:transform .55s ease}
+.m:hover img{transform:scale(1.05)}
+.m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.m:hover .m-tag{opacity:1;transform:none}
+.m-tag.tk{background:rgba(14,165,233,.92)}
+.m-tag.lz{background:rgba(124,58,237,.92)}
+.m-tag.sp{background:rgba(229,72,77,.92)}
 
 /* dashboard feature */
 .feat{background:linear-gradient(135deg,#17131f 0%,#2a1a2e 60%,#3a1f24 100%);color:#fff;border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
@@ -114,8 +109,8 @@ section.alt{background:var(--bg2)}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.5)}
 
-/* events timeline strip */
-.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+/* events timeline */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
 @media(max-width:760px){.events{grid-template-columns:1fr}}
 .ev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
 .ev .yr{font-size:13px;font-weight:700;color:var(--brand)}
@@ -132,10 +127,10 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 .foot-bot{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8b8397;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(14,10,18,.9);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,10,18,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
 .lb.open{display:flex}
-.lb img{width:min(1180px,94vw);height:auto;max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
-.lb .x{position:absolute;top:20px;right:26px;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.8}
+.lb img{width:auto;height:auto;max-width:min(1180px,94vw);max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+.lb .x{position:absolute;top:20px;right:26px;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85}
 .lb .x:hover{opacity:1}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
@@ -148,13 +143,13 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <a class="brand-mark" href="#top"><span class="dot">AK</span> Anon&nbsp;Kongdee</a>
     <div class="nav-links">
       <a href="#stores">ร้านค้า</a>
-      <a href="#campaigns">แคมเปญ</a>
       <a href="#creative">ครีเอทีฟ</a>
+      <a href="#campaigns">แคมเปญ</a>
       <a href="#events">งานพาร์ทเนอร์</a>
       <a href="#dashboard">Dashboard</a>
       <a class="nav-cta" href="./demo/" target="_blank" rel="noopener">เปิด Live Demo ↗</a>
     </div>
-    <button class="menu-btn" onclick="document.querySelector('.nav-links').style.display==='flex'?this.previousElementSibling.style.display='none':null;var l=document.querySelector('.nav-links');l.style.display=l.style.display==='flex'?'none':'flex';l.style.cssText+=';position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px'">☰</button>
+    <button class="menu-btn" onclick="var l=document.querySelector('.nav-links');l.style.display=l.style.display==='flex'?'none':'flex';l.style.cssText+=';position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px'">☰</button>
   </div>
 </nav>
 
@@ -169,7 +164,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     </div>
     <div class="hero-meta">
       <div class="hm"><b>3</b><span>แพลตฟอร์มหลัก</span></div>
-      <div class="hm"><b>6+</b><span>แบรนด์ที่ดูแล</span></div>
+      <div class="hm"><b>6</b><span>แบรนด์ที่ดูแล</span></div>
       <div class="hm"><b>11.11 · 12.12</b><span>Mega Campaign</span></div>
       <div class="hm"><b>Live + BI</b><span>ครบตั้งแต่ขายถึงวิเคราะห์</span></div>
     </div>
@@ -186,8 +181,6 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
       <span class="chip">Terry Skincare</span>
       <span class="chip">benutra</span>
       <span class="chip">GalaCamille</span>
-      <span class="chip">Dr.PONG</span>
-      <span class="chip">Flextiva</span>
     </div>
   </div>
 </div>
@@ -198,91 +191,57 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <div class="sec-head reveal">
       <span class="sec-tag">01 — Store Management</span>
       <h2>การบริหารร้านค้าบนมาร์เก็ตเพลส</h2>
-      <p>ดูแลหน้าร้าน Official Store หลายแบรนด์ให้พร้อมขายและดูน่าเชื่อถือ — ตั้งแต่ Shopee Mall, LazMall ไปจนถึง TikTok Shop ครอบคลุม Shopee Video, ShopeeBeauty และการจัดเรียงสินค้า</p>
+      <p>ดูแลหน้าร้าน Official Store หลายแบรนด์ให้พร้อมขายและดูน่าเชื่อถือ — จัดหน้าร้าน แบนเนอร์ Shopee Video และ ShopeeBeauty ให้แต่ละแบรนด์มีเอกลักษณ์และกระตุ้นการตัดสินใจซื้อ</p>
     </div>
-    <div class="grid g2">
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-1.png"><img src="img/slide-1.png" alt="Official Store Shopee Mall หลายแบรนด์" loading="lazy"></div>
-        <div class="body">
-          <h3>Official Store บน Shopee Mall</h3>
-          <p>จัดการร้าน Protriva, BePro Mall และ Chewa Organic บน Shopee Mall พร้อมภาพรวมแคมเปญและงานพาร์ทเนอร์แพลตฟอร์ม</p>
-          <div class="tags"><span class="tag">Shopee Mall</span><span class="tag">Store Setup</span><span class="tag">Multi-brand</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-5.png"><img src="img/slide-5.png" alt="หน้าร้าน Shopee, Shopee Video, ShopeeBeauty" loading="lazy"></div>
-        <div class="body">
-          <h3>หน้าร้าน &amp; Shopee Video</h3>
-          <p>จัดวางหน้าร้าน, แบนเนอร์, Shopee Video และ ShopeeBeauty (Catchy Trend) ให้แต่ละแบรนด์มีเอกลักษณ์และกระตุ้นการซื้อ</p>
-          <div class="tags"><span class="tag">Storefront</span><span class="tag">Shopee Video</span><span class="tag">ShopeeBeauty</span></div>
-        </div>
-      </article>
+    <div class="masonry">
+      <a class="m" data-full="img/raw/g45.jpg"><img src="img/raw/g45.jpg" loading="lazy" alt="ShopeeBeauty Catchy Trend — GalaCamille"><span class="m-tag sp">ShopeeBeauty · GalaCamille</span></a>
+      <a class="m" data-full="img/raw/g1.png"><img src="img/raw/g1.png" loading="lazy" alt="BePro Mall — Shopee Mall store"><span class="m-tag sp">Shopee Mall · BePro</span></a>
+      <a class="m" data-full="img/raw/g42.jpg"><img src="img/raw/g42.jpg" loading="lazy" alt="หน้าร้าน Shopee"><span class="m-tag sp">Shopee Storefront</span></a>
+      <a class="m" data-full="img/raw/g35.jpg"><img src="img/raw/g35.jpg" loading="lazy" alt="หน้าร้าน Shopee"><span class="m-tag sp">Shopee Storefront</span></a>
+      <a class="m" data-full="img/raw/g0.png"><img src="img/raw/g0.png" loading="lazy" alt="Official Store Shopee"><span class="m-tag sp">Official Store</span></a>
+      <a class="m" data-full="img/raw/g40.jpg"><img src="img/raw/g40.jpg" loading="lazy" alt="หน้าร้าน Shopee สินค้า"><span class="m-tag sp">Shopee Storefront</span></a>
+      <a class="m" data-full="img/raw/g44.jpg"><img src="img/raw/g44.jpg" loading="lazy" alt="หน้าสินค้า Shopee"><span class="m-tag sp">Product Page</span></a>
+      <a class="m" data-full="img/raw/g46.jpg"><img src="img/raw/g46.jpg" loading="lazy" alt="ShopeeBeauty campaign"><span class="m-tag sp">ShopeeBeauty</span></a>
     </div>
   </div>
 </section>
 
-<!-- 2. CAMPAIGNS -->
-<section id="campaigns" class="alt">
+<!-- 2. CREATIVE -->
+<section id="creative" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">02 — Campaign &amp; Promotion</span>
-      <h2>แคมเปญ &amp; โปรโมชัน</h2>
-      <p>วางแผนและลงทะเบียนเข้าร่วมแคมเปญบนระบบหลังบ้านของแพลตฟอร์ม — Flash Sale, Voucher, Exclusive Deal และ Mega Sales อย่าง 11.11 / 12.12 เพื่อดันยอดในช่วงพีค</p>
+      <span class="sec-tag">02 — Creative &amp; Key Visual</span>
+      <h2>ครีเอทีฟ &amp; Key Visual แคมเปญ</h2>
+      <p>ออกแบบงานภาพที่ขายได้จริง — คีย์วิชวลไลฟ์ TikTok Shop, โปสเตอร์แคมเปญ Mega Sale และคีย์วิชวลแบรนด์ข้ามแพลตฟอร์ม ให้สอดคล้องกับจังหวะโปรและตัวตนของแต่ละแบรนด์</p>
     </div>
-    <div class="grid g2">
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-7.png"><img src="img/slide-7.png" alt="ลงทะเบียนแคมเปญและดีลสินค้าใน Seller Center" loading="lazy"></div>
-        <div class="body">
-          <h3>ลงทะเบียนแคมเปญ &amp; ดีลสินค้า</h3>
-          <p>ตั้งค่าแคมเปญและดีลเฉพาะทางในระบบหลังบ้าน เช่น Exclusive Only Shopee, Moist / Serum และโปรเซ็ตสินค้า</p>
-          <div class="tags"><span class="tag">Seller Center</span><span class="tag">Exclusive Deal</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-8.png"><img src="img/slide-8.png" alt="Flash Sale, Voucher, 1-Shop Selected Deal" loading="lazy"></div>
-        <div class="body">
-          <h3>Flash Sale · Voucher · Selected Deal</h3>
-          <p>บริหารการเข้าร่วม Flash Sale, Voucher ส่วนลด และดีลคัดสรร (1-Shop Selected Deal) ให้ตรงจังหวะแคมเปญ</p>
-          <div class="tags"><span class="tag">Flash Sale</span><span class="tag">Voucher</span><span class="tag">Mega Sales</span></div>
-        </div>
-      </article>
+    <div class="masonry">
+      <a class="m" data-full="img/raw/g25.jpg"><img src="img/raw/g25.jpg" loading="lazy" alt="TikTok Shop 11.11 CEO สายบิวตี้"><span class="m-tag tk">TikTok · 11.11 LIVE</span></a>
+      <a class="m" data-full="img/raw/g3.png"><img src="img/raw/g3.png" loading="lazy" alt="TikTok CEO สายบิวตี้ พร้อมดีลเด็ด"><span class="m-tag tk">TikTok · LIVE KV</span></a>
+      <a class="m" data-full="img/raw/g36.png"><img src="img/raw/g36.png" loading="lazy" alt="Terry สกินแคร์เพื่อผิว ลด 50%"><span class="m-tag lz">LazMall · Terry</span></a>
+      <a class="m" data-full="img/raw/g24.jpg"><img src="img/raw/g24.jpg" loading="lazy" alt="Lazada Half Price ทุกวันที่ 15"><span class="m-tag lz">Lazada · Half Price</span></a>
+      <a class="m" data-full="img/raw/g37.jpg"><img src="img/raw/g37.jpg" loading="lazy" alt="TERRY SKINCARE ลด 50%"><span class="m-tag lz">Terry · Key Visual</span></a>
+      <a class="m" data-full="img/raw/g22.jpg"><img src="img/raw/g22.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน LIVE"><span class="m-tag tk">benutra · LIVE</span></a>
+      <a class="m" data-full="img/raw/g34.jpg"><img src="img/raw/g34.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน"><span class="m-tag tk">benutra · LIVE</span></a>
+      <a class="m" data-full="img/raw/g19.png"><img src="img/raw/g19.png" loading="lazy" alt="Shopee แคมเปญ 9.9"><span class="m-tag sp">Shopee · Mega Sale</span></a>
+      <a class="m" data-full="img/raw/g54.jpg"><img src="img/raw/g54.jpg" loading="lazy" alt="Lazada BLANDY Tracie Lip"><span class="m-tag lz">LazMall · Blandy</span></a>
+      <a class="m" data-full="img/raw/g38.jpg"><img src="img/raw/g38.jpg" loading="lazy" alt="ช้อปปี้เซเลไลฟ์ Dec Series"><span class="m-tag sp">Shopee · Sale LIVE</span></a>
     </div>
   </div>
 </section>
 
-<!-- 3. CREATIVE -->
-<section id="creative">
+<!-- 3. CAMPAIGNS -->
+<section id="campaigns">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">03 — Creative &amp; Key Visual</span>
-      <h2>ครีเอทีฟ &amp; Key Visual</h2>
-      <p>ออกแบบงานภาพที่ขายได้จริง — แบนเนอร์โฆษณา, คีย์วิชวลไลฟ์ TikTok Shop และคีย์วิชวลแคมเปญแบรนด์ข้ามแพลตฟอร์ม ให้สอดคล้องกับจังหวะโปรและตัวตนของแต่ละแบรนด์</p>
+      <span class="sec-tag">03 — Campaign &amp; Promotion</span>
+      <h2>แคมเปญ &amp; ดีล บนระบบหลังบ้าน</h2>
+      <p>วางแผนและลงทะเบียนเข้าร่วมแคมเปญบนระบบ Seller Center — Flash Sale, Voucher, Exclusive Deal และ Mega Sales อย่าง 11.11 / 12.12 เพื่อดันยอดขายในช่วงพีค</p>
     </div>
-    <div class="grid g3">
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-2.png"><img src="img/slide-2.png" alt="แบนเนอร์ Ads Shopee และแคมเปญ Lazada Half Price" loading="lazy"></div>
-        <div class="body">
-          <h3>แบนเนอร์ Ads &amp; Lazada KV</h3>
-          <p>แบนเนอร์โฆษณา Shopee และคีย์วิชวลแคมเปญ Lazada (Half Price ทุกวันที่ 15)</p>
-          <div class="tags"><span class="tag">Banner Ads</span><span class="tag">Lazada</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-4.png"><img src="img/slide-4.png" alt="Key Visual TikTok Shop LIVE" loading="lazy"></div>
-        <div class="body">
-          <h3>Key Visual ไลฟ์ TikTok Shop</h3>
-          <p>คีย์วิชวลไลฟ์แคมเปญใหญ่ 11.11, "CEO สายบิวตี้ พร้อมดีลเด็ด" และสุขภาพดีราคาโดน</p>
-          <div class="tags"><span class="tag v">TikTok Shop</span><span class="tag v">Live KV</span></div>
-        </div>
-      </article>
-      <article class="card reveal">
-        <div class="shot" data-full="img/slide-6.png"><img src="img/slide-6.png" alt="Key Visual แคมเปญแบรนด์ Terry benutra GalaCamille" loading="lazy"></div>
-        <div class="body">
-          <h3>Key Visual แคมเปญแบรนด์</h3>
-          <p>คีย์วิชวลแคมเปญบน LazMall &amp; Shopee — Terry Skincare, benutra, GalaCamille และ Blandy</p>
-          <div class="tags"><span class="tag">Brand KV</span><span class="tag">Cross-platform</span></div>
-        </div>
-      </article>
+    <div class="masonry wide">
+      <a class="m" data-full="img/raw/g26.png"><img src="img/raw/g26.png" loading="lazy" alt="ลงทะเบียนดีลสินค้า Seller Center"><span class="m-tag sp">Seller Center · Deal</span></a>
+      <a class="m" data-full="img/raw/g27.png"><img src="img/raw/g27.png" loading="lazy" alt="ตั้งค่าแคมเปญสินค้า"><span class="m-tag sp">Campaign Setup</span></a>
+      <a class="m" data-full="img/raw/g28.png"><img src="img/raw/g28.png" loading="lazy" alt="ลงทะเบียนแคมเปญ Flash Sale"><span class="m-tag sp">Flash Sale</span></a>
+      <a class="m" data-full="img/raw/g30.png"><img src="img/raw/g30.png" loading="lazy" alt="จัดการดีลและโปรโมชัน"><span class="m-tag sp">Deal &amp; Promotion</span></a>
     </div>
   </div>
 </section>
@@ -295,19 +254,21 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
       <h2>งานสัมมนา &amp; พันธมิตรแพลตฟอร์ม</h2>
       <p>เข้าร่วมงานและสัมมนากับแพลตฟอร์มโดยตรง เพื่ออัปเดตเทรนด์ เครื่องมือ และต่อยอดโอกาสทางธุรกิจร่วมกับทีมแพลตฟอร์ม</p>
     </div>
-    <div class="events" style="margin-bottom:26px">
+    <div class="events">
       <div class="ev reveal"><div class="yr">2024</div><h4>Shopee Awards Thailand 2024</h4><p>งานมอบรางวัลและสัมมนาผู้ขายของ Shopee</p></div>
       <div class="ev reveal"><div class="yr">2025</div><h4>TikTok Creators &amp; Creativity Summit</h4><p>Grow your Business with Brand Consideration</p></div>
-      <div class="ev reveal"><div class="yr">Lazada</div><h4>งานสัมมนา &amp; พันธมิตร Lazada</h4><p>ร่วมกิจกรรมและอัปเดตแคมเปญกับทีม Lazada</p></div>
+      <div class="ev reveal"><div class="yr">2025</div><h4>TikTok Mega Sales &amp; Partner Events</h4><p>กลยุทธ์ดันยอดในฤดูขายร่วมกับครีเอเตอร์</p></div>
     </div>
-    <article class="card reveal" style="max-width:820px;margin:0 auto">
-      <div class="shot" data-full="img/slide-3.png"><img src="img/slide-3.png" alt="TikTok Creators & Creativity Summit Thailand 2025" loading="lazy"></div>
-      <div class="body">
-        <h3>TikTok Creators &amp; Creativity Summit Thailand 2025</h3>
-        <p>เข้าร่วมงานสัมมนาและ Mega Sales 2025 ของ TikTok — เรียนรู้กลยุทธ์ดันยอดในฤดูขายและการทำงานร่วมกับครีเอเตอร์</p>
-        <div class="tags"><span class="tag v">TikTok</span><span class="tag v">Summit 2025</span><span class="tag v">Mega Sales</span></div>
-      </div>
-    </article>
+    <div class="masonry">
+      <a class="m" data-full="img/raw/g4.jpg"><img src="img/raw/g4.jpg" loading="lazy" alt="Shopee Awards Thailand 2024"><span class="m-tag sp">Shopee Awards 2024</span></a>
+      <a class="m" data-full="img/raw/g5.jpg"><img src="img/raw/g5.jpg" loading="lazy" alt="Protriva ทีมงานในงานพาร์ทเนอร์"><span class="m-tag sp">Protriva · Event</span></a>
+      <a class="m" data-full="img/raw/g10.jpg"><img src="img/raw/g10.jpg" loading="lazy" alt="TikTok Creators & Creativity Summit Thailand 2025"><span class="m-tag tk">TikTok Summit 2025</span></a>
+      <a class="m" data-full="img/raw/g11.jpg"><img src="img/raw/g11.jpg" loading="lazy" alt="TikTok Mega Sales 2025"><span class="m-tag tk">TikTok Mega Sales</span></a>
+      <a class="m" data-full="img/raw/g12.jpg"><img src="img/raw/g12.jpg" loading="lazy" alt="TikTok Mega Sales 2025 on stage"><span class="m-tag tk">On Stage</span></a>
+      <a class="m" data-full="img/raw/g32.jpg"><img src="img/raw/g32.jpg" loading="lazy" alt="Step Up to Success event"><span class="m-tag tk">Step Up To Success</span></a>
+      <a class="m" data-full="img/raw/g8.jpg"><img src="img/raw/g8.jpg" loading="lazy" alt="งานสัมมนาแพลตฟอร์ม"><span class="m-tag">Seminar</span></a>
+      <a class="m" data-full="img/raw/g9.jpg"><img src="img/raw/g9.jpg" loading="lazy" alt="งานสัมมนาแพลตฟอร์ม"><span class="m-tag">Seminar</span></a>
+    </div>
   </div>
 </section>
 
@@ -330,7 +291,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
           <p style="font-size:13px;color:#b7acc2;margin-top:14px">* เป็นเวอร์ชันสาธิต ข้อมูลถูกปรับให้ไม่ใช่ตัวเลขจริงเพื่อความเป็นส่วนตัว</p>
         </div>
         <div class="feat-shot">
-          <div class="mock" data-full="img/slide-9.png"><img src="img/slide-9.png" alt="ระบบจัดการหลังบ้านและข้อมูลแคมเปญ" loading="lazy"></div>
+          <div class="mock" data-full="img/raw/g16.png"><img src="img/raw/g16.png" loading="lazy" alt="การบริหารข้อมูลหลังบ้านและแคมเปญ"></div>
         </div>
       </div>
     </div>
@@ -357,14 +318,12 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-// lightbox
 var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
 document.querySelectorAll('[data-full]').forEach(function(el){
   el.addEventListener('click',function(){lbi.src=el.getAttribute('data-full');lb.classList.add('open')});
 });
 lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src=''});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
-// scroll reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
