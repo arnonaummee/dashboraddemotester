@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>วิเคราะห์การยกเลิกคำสั่งซื้อ — Terry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6; --line:#e5e8ec; --line-2:#d3d8df;
+    --ink:#121619; --ink-2:#3b434c; --muted:#8a929c; --accent:#2563eb;
+    --good:#16a34a; --bad:#e11d48; --warn:#d97706; --purple:#8b5cf6;
+    --f:"Sarabun","TH Sarabun New","Segoe UI",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0f1317; --surface:#171c22; --surface-2:#1e242c; --line:#2a313a; --line-2:#394250;
+    --ink:#eef1f4; --ink-2:#c3cad2; --muted:#8893a0; --accent:#5b9bff;
+  }}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{flex:1;max-width:2100px;margin:0 auto;padding:16px 26px 72px}  /* fills the space next to the sidebar */
+  .muted{color:var(--muted)}
+  /* header */
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .head h1{font-size:21px;font-weight:800;margin:0;display:flex;align-items:center;gap:9px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--bad)}
+  .badge{font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:7px;padding:3px 9px}
+  .sub{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .btn{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{border-color:var(--ink-2);color:var(--ink)}
+  .btn.accent{border-color:var(--accent);color:var(--accent)}
+  .msg{margin:12px 0;font-size:13px;padding:10px 13px;border-radius:10px;background:var(--surface-2);color:var(--ink-2)}
+  .msg.err{background:color-mix(in oklab,var(--bad) 13%,var(--surface));color:var(--bad)}
+  /* filter chips */
+  .filtbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;min-height:4px}
+  .fchip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;background:color-mix(in oklab,var(--accent) 14%,var(--surface));color:var(--accent);border:1.5px solid color-mix(in oklab,var(--accent) 40%,transparent)}
+  .fchip b{font-weight:800}
+  .fchip button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;line-height:1;padding:0;opacity:.8}
+  .fchip button:hover{opacity:1}
+  .fclear{font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline;font-weight:600}
+  .seg{display:inline-flex;border:1.5px solid var(--line-2);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:var(--surface);color:var(--ink-2);font:inherit;font-weight:700;font-size:12.5px;padding:7px 13px;cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff}
+  .seg button.on.paid{background:var(--good)} .seg button.on.unpaid{background:var(--warn)}
+  .srch{flex:1;min-width:160px;max-width:280px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px}
+  /* KPI */
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px;margin:14px 0}
+  .ktile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+  .ktile.hl{border-color:color-mix(in oklab,var(--warn) 55%,var(--line))}
+  .ktile.hl2{border-color:color-mix(in oklab,var(--good) 55%,var(--line))}
+  .kk{font-size:11.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .kv{font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.01em;line-height:1.1}
+  .kv.sm{font-size:20px}
+  .ks{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .kv .cur{font-size:15px;font-weight:700;color:var(--muted);margin-right:1px}
+  /* section */
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+  @media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:16px}
+  .card h2{font-size:14.5px;font-weight:800;margin:0 0 3px;display:flex;align-items:center;gap:8px}
+  .card .cnote{font-size:11.5px;color:var(--muted);margin:0 0 12px}
+  /* bar rows */
+  .bars{display:flex;flex-direction:column;gap:3px}
+  .brow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:7px 9px;border-radius:9px;cursor:pointer;transition:background .1s}
+  .brow:hover{background:var(--surface-2)}
+  .brow.act{background:color-mix(in oklab,var(--accent) 12%,var(--surface))}
+  .blabel{font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;min-width:0}
+  .blabel .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bval{font-size:13px;font-weight:800;text-align:right;white-space:nowrap}
+  .bval small{font-weight:600;color:var(--muted);font-size:11px}
+  .btrack{grid-column:1/-1;height:7px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+  .bfill{height:100%;border-radius:5px;background:var(--accent)}
+  .splitbar{grid-column:1/-1;height:7px;border-radius:5px;overflow:hidden;display:flex;background:var(--surface-2)}
+  .splitbar .p{background:var(--good)} .splitbar .u{background:var(--warn)}
+  /* daily trend */
+  .trend{display:flex;align-items:flex-end;gap:2px;height:238px;margin-top:6px;overflow-x:auto;padding-bottom:2px}
+  .tcol{flex:1;min-width:20px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+  .tnum{font-size:11.5px;font-weight:800;color:var(--ink);height:15px;line-height:15px}
+  .tbarwrap{width:100%;height:188px;display:flex;align-items:flex-end;justify-content:center}
+  .tbar{width:88%;max-width:38px;border-radius:5px 5px 0 0;background:var(--accent);min-height:2px;transition:background .1s}
+  .tcol:hover .tbar{background:var(--accent)} .tcol.act .tbar{background:var(--bad)}
+  .tcol.weekend .tbar{opacity:.78}
+  .tlbl{font-size:9.5px;color:var(--muted);transform:rotate(-0deg);white-space:nowrap}
+  /* hour-of-day grouped chart */
+  .hleg{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;font-weight:700;margin:2px 0 8px}
+  .hleg span{display:inline-flex;align-items:center;gap:6px}
+  .hleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .hours{display:flex;align-items:flex-end;gap:2px;height:262px;overflow-x:auto;padding-bottom:2px}
+  .hcol{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .hnum{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:800;line-height:13px;height:28px}
+  .hbars{width:100%;height:190px;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+  .hbar{width:48%;max-width:26px;border-radius:4px 4px 0 0;min-height:2px}
+  .hbar.c{background:var(--accent)} .hbar.x{background:var(--warn)}
+  .hcol:hover .hbar{opacity:.78}
+  .hlbl{font-size:9.5px;color:var(--muted);white-space:nowrap}
+  .hcol.peakc .hbar.c,.hcol.peakx .hbar.x{outline:2px solid color-mix(in oklab,var(--ink) 25%,transparent);outline-offset:1px}
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--surface)}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:var(--surface-2)}
+  tbody tr.act{background:color-mix(in oklab,var(--accent) 12%,var(--surface))}
+  .tblwrap{max-height:430px;overflow:auto;border-radius:10px}
+  .pill{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff}
+  .pill.good{background:var(--good)} .pill.warn{background:var(--warn)} .pill.bad{background:var(--bad)}
+  .hidden{display:none}
+  .ovrsep{margin:22px 0 2px;font-size:14px;font-weight:800;color:var(--ink-2);border-top:2px solid var(--line);padding-top:14px}
+  #ovrSales .sline{font-size:13px;font-weight:800;margin-bottom:9px;border-top:1px solid var(--line);padding-top:12px}
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .stat{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+  .stat .sv{font-size:18px;font-weight:800;line-height:1.15}
+  .stat .sk{font-size:11px;color:var(--muted);margin-top:2px}
+  /* target vs actual */
+  #ovrTarget .tgt-h{font-size:13px;font-weight:800;margin-bottom:10px;border-top:1px solid var(--line);padding-top:12px}
+  .tgtgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+  .tgtfield{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+  .tgtfield .sk{font-size:11px;color:var(--muted);margin-bottom:4px}
+  .tgtfield .sv{font-size:19px;font-weight:800;line-height:1.1}
+  .tgtfield input{width:100%;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 9px;font:inherit;font-size:18px;font-weight:800}
+  .tgtfield.ach .sv{color:var(--good)} .tgtfield.ach.under .sv{color:var(--warn)}
+  .tgtbar{height:16px;border-radius:8px;background:var(--surface-2);overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+  .tgtbar>div{height:100%;border-radius:8px;background:var(--good);transition:width .2s}
+  .tgtbar>div.under{background:var(--warn)}
+  .tgtnote{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .foot{margin-top:18px;font-size:11px;color:var(--muted);line-height:1.6}
+  /* upload drop */
+  .drop{border:2px dashed var(--line-2);border-radius:12px;padding:10px 14px;font-size:12.5px;color:var(--muted);text-align:center;cursor:pointer}
+  .drop.over{border-color:var(--accent);color:var(--accent);background:color-mix(in oklab,var(--accent) 7%,var(--surface))}
+  /* ---- saved-datasets sidebar ---- */
+  .shell{display:flex;align-items:flex-start;min-height:100dvh}
+  .side{width:244px;flex:none;position:sticky;top:0;height:100dvh;overflow:auto;border-right:1px solid var(--line);background:var(--surface);padding:14px 12px}
+  .side h3{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:7px}
+  .addbtn{width:100%;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:14px}
+  .addbtn:hover{background:color-mix(in oklab,var(--accent) 8%,var(--surface))}
+  .dsgroup{margin-bottom:12px}
+  .dsgroup .gh{font-size:12px;font-weight:800;color:var(--ink-2);margin:0 0 5px;padding:2px 4px;display:flex;align-items:center;gap:7px}
+  .dsgroup .gh .gdot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dsitem{display:flex;align-items:center;gap:6px;border-radius:9px;padding:7px 9px;cursor:pointer;transition:background .1s}
+  .dsitem:hover{background:var(--surface-2)}
+  .dsitem.active{background:color-mix(in oklab,var(--accent) 14%,var(--surface))}
+  .dsitem .di-main{min-width:0;flex:1}
+  .dsitem .di-t{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dsitem.active .di-t{color:var(--accent)}
+  .dsitem .di-s{font-size:10.5px;color:var(--muted)}
+  .dsitem .di-del{opacity:0;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;flex:none}
+  .dsitem:hover .di-del{opacity:.65} .dsitem .di-del:hover{opacity:1;color:var(--bad)}
+  .side .empty{font-size:11.5px;color:var(--muted);padding:8px;line-height:1.55}
+  .sidetoggle{display:none}
+  .wrap{min-width:0}
+  @media(max-width:900px){
+    .shell{flex-direction:column}
+    .side{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line);max-height:46dvh}
+    .side.collapsed{display:none}
+    .sidetoggle{display:inline-flex}
+  }
+  /* ---- brand/platform picker modal ---- */
+  .modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal.hidden{display:none}   /* must beat .modal's display:flex so a hidden modal stays hidden */
+  .modal .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:450px;padding:20px 22px}
+  .modal .box h3{margin:0 0 4px;font-size:16px;font-weight:800}
+  .modal .mnote{font-size:12px;color:var(--muted);margin:0 0 6px}
+  .mlabel{font-size:12px;font-weight:800;color:var(--ink-2);margin:16px 0 8px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .opt:hover{border-color:var(--ink-2)} .opt.on{background:var(--accent);color:#fff;border-color:transparent}
+  .mrow{display:flex;gap:10px;margin-top:22px}
+  .mrow button{flex:1;border-radius:10px;padding:10px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2)}
+  .mrow button.pri{background:var(--accent);color:#fff;border-color:transparent}
+  .mrow button:disabled{opacity:.5;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side" id="side">
+  <button class="addbtn" id="sideAdd">⬆ โหลดไฟล์ใหม่</button>
+  <h3>📁 ชุดข้อมูลที่บันทึก</h3>
+  <div id="dsList"></div>
+</aside>
+<div class="wrap">
+  <div class="head">
+    <button class="btn sidetoggle" id="sideTog">☰ ชุดข้อมูล</button>
+    <h1><span class="dot"></span>วิเคราะห์การยกเลิกคำสั่งซื้อ <span class="badge" id="brandBadge">Terry</span></h1>
+    <span class="muted" style="font-size:12px" id="periodNote">—</span>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <button class="btn accent" id="headAdd">⬆ โหลดไฟล์ใหม่</button>
+      <input id="fileIn" type="file" accept=".xlsx,.xls,.csv" class="hidden">
+    </div>
+  </div>
+  <p class="sub">สาเหตุ · วันที่ · ยอดเงินที่ถูกยกเลิก — เจาะลึกได้โดยคลิกที่แถบ/แถวเพื่อกรองทุกส่วนพร้อมกัน · ไม่มีข้อมูลส่วนตัวลูกค้า</p>
+  <div class="msg" id="msg">กำลังโหลดข้อมูล…</div>
+
+  <div id="app" class="hidden">
+    <!-- controls -->
+    <div class="filtbar">
+      <div class="seg" id="paidSeg">
+        <button data-p="all" class="on">ทั้งหมด</button>
+        <button data-p="paid">ชำระแล้ว</button>
+        <button data-p="unpaid">ยังไม่ชำระ</button>
+      </div>
+      <div class="seg" id="bySeg">
+        <button data-b="all" class="on">ยกเลิกโดยทุกฝ่าย</button>
+        <button data-b="0">ลูกค้า</button>
+        <button data-b="1">ระบบ</button>
+        <button data-b="2">แอดมิน</button>
+      </div>
+      <input class="srch" id="srch" placeholder="ค้นหาสินค้า / SKU">
+    </div>
+    <div class="filtbar" id="chips"></div>
+
+    <div class="kpi" id="kpi"></div>
+
+    <div class="card" id="insightCard">
+      <h2>💡 ภาพรวม: ยกเลิกเพราะ “ยังไม่ชำระเงิน” เป็นหลัก</h2>
+      <p class="cnote" id="insightNote">—</p>
+      <div id="insight"></div>
+    </div>
+
+    <div class="card">
+      <h2>📅 การยกเลิกรายวัน</h2>
+      <p class="cnote">ตามวันที่ยกเลิก · ความสูง = จำนวนออเดอร์ · คลิกวันเพื่อกรอง</p>
+      <div class="trend" id="trend"></div>
+    </div>
+
+    <div class="card">
+      <h2>🕒 ช่วงเวลา (รายชั่วโมง) — สั่งซื้อเข้ามา vs กดยกเลิก</h2>
+      <p class="cnote" id="hoursNote">ตามออเดอร์ · เทียบเวลาที่ลูกค้าสั่งซื้อ (Created) กับเวลาที่ยกเลิก (Cancelled) ในรอบวัน 0–23 น.</p>
+      <div class="hleg">
+        <span><i style="background:var(--accent)"></i> สั่งซื้อเข้ามา (เวลาที่สร้างออเดอร์)</span>
+        <span><i style="background:var(--warn)"></i> กดยกเลิก (เวลาที่ยกเลิก)</span>
+      </div>
+      <div class="hours" id="hours"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="prodTitle">📦 สินค้าที่ถูกยกเลิก</h2>
+      <p class="cnote" id="prodNote">ตามจำนวนรายการสินค้า (SKU) ในออเดอร์ที่ยกเลิก · คลิกหัวคอลัมน์เพื่อเรียงลำดับ · คลิกแถวเพื่อกรอง</p>
+      <div class="tblwrap" style="max-height:640px"><table id="prodTbl"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>🛒 ตารางช่องทางขาย (แยกตามการชำระเงิน)</h2>
+      <p class="cnote">ออเดอร์ที่ยกเลิกแยกตามช่องทางขาย · ชำระแล้ว = ยอดเสียจริง · พร้อมสาเหตุหลักของแต่ละช่องทาง · คลิกแถวเพื่อกรอง</p>
+      <div class="tblwrap"><table id="chanTbl"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>🔎 ตารางสาเหตุแบบละเอียด</h2>
+      <p class="cnote">แยกชำระแล้ว/ยังไม่ชำระ เพื่อดูว่าสาเหตุไหนคือ “เสียยอดขายจริง”</p>
+      <div class="tblwrap"><table id="reasonTbl"></table></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card" style="margin-top:16px">
+        <h2>📋 สาเหตุการยกเลิก</h2>
+        <p class="cnote">ตามจำนวนออเดอร์ · แถบเขียว = ชำระแล้ว (เสียยอดจริง) / ส้ม = ยังไม่ชำระ · คลิกเพื่อกรอง</p>
+        <div class="bars" id="reasonBars"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>🙋 ยกเลิกโดยใคร</h2>
+        <p class="cnote">ลูกค้า / ระบบ (หมดเวลาชำระ) / แอดมิน · คลิกเพื่อกรอง</p>
+        <div class="bars" id="byBars"></div>
+        <h2 style="margin-top:18px">💳 วิธีชำระเงิน</h2>
+        <p class="cnote">ของออเดอร์ที่ยกเลิก · คลิกเพื่อกรอง</p>
+        <div class="bars" id="payBars"></div>
+        <h2 style="margin-top:18px">🛒 ช่องทางขาย (Order Channel)</h2>
+        <p class="cnote">LIVE / วิดีโอ / การ์ดสินค้า — ออเดอร์ที่ยกเลิกมาจากช่องทางไหน · คลิกเพื่อกรอง</p>
+        <div class="bars" id="chanBars"></div>
+      </div>
+    </div>
+
+    <p class="foot" id="foot"></p>
+  </div>
+</div>
+</div>
+
+<!-- after a file is read, ask which brand + platform to save it under -->
+<div class="modal hidden" id="saveModal">
+  <div class="box">
+    <h3>ไฟล์นี้เป็นของแบรนด์/แพลตฟอร์มไหน?</h3>
+    <p class="mnote" id="saveInfo">—</p>
+    <div class="mlabel">แบรนด์ <span class="muted" style="font-weight:400">(แยกข้อมูลแต่ละแบรนด์)</span></div>
+    <div class="opts" id="brandOpts"></div>
+    <div class="mlabel">แพลตฟอร์ม</div>
+    <div class="opts" id="platOpts"></div>
+    <div class="mrow">
+      <button id="saveCancel">ยกเลิก</button>
+      <button class="pri" id="saveConfirm" disabled>บันทึก &amp; ดูข้อมูล</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>{n=Math.round(+n||0);return n.toLocaleString('en-US');};
+const baht=n=>'<span class="cur"></span>'+fmt(n);
+const bahtT=n=>fmt(n);
+const pct=(a,b)=>b>0?Math.round(a/b*100):0;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TH_M=['','ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const dLabel=iso=>{const m=/^(\d+)-(\d+)-(\d+)/.exec(iso||'');return m?(+m[3])+' '+TH_M[+m[2]]:iso;};
+
+let ITEMS=[], BYLBL=['ลูกค้า','ระบบ','แอดมิน','อื่นๆ'];
+let OVERVIEW=null;   // all-orders summary (เข้ามา/ขายได้/ยกเลิก) when the file has all statuses
+let TARGETS={};      // per-dataset monthly unit target (manual now; sheet-fed later) keyed by dataset id
+function loadTargets(){ try{TARGETS=JSON.parse(localStorage.getItem('cancelTargets')||'{}')}catch{TARGETS={}} if(!TARGETS||typeof TARGETS!=='object')TARGETS={}; }
+function saveTargets(){ try{localStorage.setItem('cancelTargets',JSON.stringify(TARGETS))}catch{} }
+const CHLBL={'LIVE':'LIVE (ไลฟ์)','Videos':'วิดีโอ','Product cards':'การ์ดสินค้า'};
+let F={paid:'all', by:'all', reason:null, pay:null, chan:null, prod:null, prov:null, day:null, search:''};
+let prodSort={k:'ord', dir:-1};   // product table sort: ord/qty/sub/name, dir -1=desc 1=asc
+
+// ---- load baked snapshot (dictionary-encoded, PII-free) ----
+function decode(json){
+  const d=json.dict, out=[];
+  for(const r of json.rec){
+    out.push({ oid:d.oid[r[0]], by:r[1], reason:d.reason[r[2]], cancDate:d.date[r[3]], createDate:d.date[r[4]],
+      paid:r[5], pay:d.pay[r[6]], prov:d.prov[r[7]], sku:d.sku[r[8]], prod:d.prod[r[9]], cat:d.cat[r[10]],
+      qty:r[11], sub:r[12], oamt:r[13], refund:r[14], chan:d.chan[r[15]], pre:r[16],
+      cancHour:(r.length>17?r[17]:-1), createHour:(r.length>18?r[18]:-1) });
+  }
+  return out;
+}
+
+// ---- build ITEMS from a raw TikTok Shop export (upload) ----
+function buildFromRaw(rows){
+  const H=rows[0].map(x=>String(x||'').trim()); const ci=n=>H.indexOf(n);
+  const I={oid:ci('Order ID'),by:ci('Cancel By'),reason:ci('Cancel Reason'),canc:ci('Cancelled Time'),create:ci('Created Time'),
+    paid:ci('Paid Time'),pay:ci('Payment Method'),prov:ci('Province'),sku:ci('Seller SKU'),prod:ci('Product Name'),
+    cat:ci('Product Category'),qty:ci('Quantity'),sub:ci('SKU Subtotal After Discount'),oamt:ci('Order Amount'),
+    refund:ci('Order Refund Amount'),chan:ci('Order Channel'),pre:ci('Normal or Pre-order'),status:ci('Order Status')};
+  if(I.oid<0||I.reason<0||I.canc<0) throw new Error('ไฟล์นี้ไม่ใช่รายงานออเดอร์ TikTok (ไม่พบคอลัมน์ Order ID / Cancel Reason)');
+  const num=s=>{const v=parseFloat(String(s==null?'':s).replace(/[^0-9.\-]/g,''));return isNaN(v)?0:v;};
+  const toISO=s=>{const m=String(s==null?'':s).match(/(\d+)\/(\d+)\/(\d+)/);if(!m)return'';return `${m[3]}-${String(+m[2]).padStart(2,'0')}-${String(+m[1]).padStart(2,'0')}`;};
+  const toHour=s=>{const m=String(s==null?'':s).match(/\d+\/\d+\/\d+[\sT]+(\d+):/);return m?(+m[1]):-1;};
+  const byCode=s=>({'User':0,'System':1,'Operator':2}[String(s||'').trim()] ?? 3);
+  const out=[];
+  for(let i=1;i<rows.length;i++){ const r=rows[i]; if(!r||!String(r[I.oid]||'').trim())continue;
+    // only cancelled rows (if a Status column exists and this isn't cancelled, skip)
+    const canc=toISO(r[I.canc]); if(I.status>=0 && !canc) continue;
+    out.push({ oid:String(r[I.oid]).trim(), by:byCode(r[I.by]), reason:String(r[I.reason]||'(ไม่ระบุ)').trim()||'(ไม่ระบุ)',
+      cancHour:toHour(r[I.canc]), createHour:toHour(r[I.create]),
+      cancDate:canc, createDate:toISO(r[I.create]), paid:(r[I.paid]&&String(r[I.paid]).trim())?1:0,
+      pay:String(r[I.pay]||'(ไม่ระบุ)').trim()||'(ไม่ระบุ)', prov:String(r[I.prov]||'(ไม่ระบุ)').trim()||'(ไม่ระบุ)',
+      sku:String(r[I.sku]||r[I.prod]||'(ไม่ระบุ)').trim(), prod:String(r[I.prod]||'(ไม่ระบุ)').trim(),
+      cat:String(r[I.cat]||'(ไม่ระบุ)').trim(), qty:num(r[I.qty]), sub:num(r[I.sub]), oamt:num(r[I.oamt]),
+      refund:num(r[I.refund]), chan:String(r[I.chan]||'').trim(), pre:String(r[I.pre]||'').toLowerCase().includes('pre')?1:0 });
+  }
+  if(!out.length) throw new Error('ไม่พบออเดอร์ที่ยกเลิกในไฟล์นี้');
+  return out;
+}
+
+// ---- all-orders overview (เข้ามา/ขายได้/ยกเลิก) from the raw rows; null if no real statuses ----
+function computeOverview(rows){
+  const H=rows[0].map(x=>String(x||'').trim()); const ci=n=>H.indexOf(n);
+  const cS=ci('Order Status'), cO=ci('Order ID'), cA=ci('Order Amount'), cP=ci('Paid Time'), cC=ci('Created Time'), cR=ci('Order Refund Amount'), cQ=ci('Quantity'), cSub=ci('SKU Subtotal After Discount'), cShip=ci('Shipping Fee After Discount');
+  if(cS<0||cO<0) return null;
+  const num=s=>{const v=parseFloat(String(s==null?'':s).replace(/[^0-9.\-]/g,''));return isNaN(v)?0:v;};
+  const toISO=s=>{const m=String(s==null?'':s).match(/(\d+)\/(\d+)\/(\d+)/);return m?`${m[3]}-${String(+m[2]).padStart(2,'0')}-${String(+m[1]).padStart(2,'0')}`:'';};
+  const ord=new Map(), by=new Map(); let totAmt=0,totRefund=0,totUnits=0; const dates=[];
+  for(let i=1;i<rows.length;i++){ const r=rows[i]; const oid=r[cO]&&String(r[cO]).trim(); if(!oid)continue;
+    const st=String(r[cS]||'').trim(); if(!st||/current order status/i.test(st))continue;
+    let e=by.get(st); if(!e){e={orders:0,amt:0,paid:0,refund:0,units:0,sub:0,ship:0};by.set(st,e);}
+    e.units+=num(r[cQ]); e.sub+=cSub>=0?num(r[cSub]):0; e.ship+=cShip>=0?num(r[cShip]):0; totUnits+=num(r[cQ]);
+    if(!ord.has(oid)){ ord.set(oid,st); e.orders++; const a=num(r[cA]); e.amt+=a; totAmt+=a; const rf=cR>=0?num(r[cR]):0; e.refund+=rf; totRefund+=rf; if(r[cP]&&String(r[cP]).trim())e.paid++; const d=toISO(r[cC]); if(d)dates.push(d); } }
+  if(!ord.size) return null;
+  dates.sort();
+  const statuses=[...by.entries()].sort((a,b)=>b[1].orders-a[1].orders).map(([k,e])=>({status:k,orders:e.orders,amt:Math.round(e.amt),paid:e.paid,refund:Math.round(e.refund),units:Math.round(e.units),sub:Math.round(e.sub),ship:Math.round(e.ship)}));
+  // only meaningful if there's more than just the cancelled status
+  if(statuses.length<=1 && /ยกเลิก|cancel/i.test(statuses[0]?.status||'')) return null;
+  return { totalOrders:ord.size, totalAmt:Math.round(totAmt), totalRefund:Math.round(totRefund), totalUnits:Math.round(totUnits), from:dates[0], to:dates[dates.length-1], statuses };
+}
+
+// ---- filtering ----
+function matches(it){
+  if(F.paid==='paid'&&it.paid!==1)return false;
+  if(F.paid==='unpaid'&&it.paid!==0)return false;
+  if(F.by!=='all'&&String(it.by)!==String(F.by))return false;
+  if(F.reason!=null&&it.reason!==F.reason)return false;
+  if(F.pay!=null&&it.pay!==F.pay)return false;
+  if(F.chan!=null&&it.chan!==F.chan)return false;
+  if(F.prod!=null&&it.sku!==F.prod)return false;
+  if(F.prov!=null&&it.prov!==F.prov)return false;
+  if(F.day!=null&&it.cancDate!==F.day)return false;
+  if(F.search){const s=F.search.toLowerCase();if(!(it.prod.toLowerCase().includes(s)||it.sku.toLowerCase().includes(s)))return false;}
+  return true;
+}
+const filtered=()=>ITEMS.filter(matches);
+// unique orders from a list of sku-lines (order-level attrs are identical across a given order's lines)
+function orders(list){ const m=new Map(); for(const it of list){ if(!m.has(it.oid)) m.set(it.oid,it); } return [...m.values()]; }
+
+// ---- aggregation helpers ----
+function groupOrders(list,keyFn){ const m=new Map(); for(const o of orders(list)){ const k=keyFn(o); const e=m.get(k)||{orders:0,amt:0,paid:0,unpaid:0,paidAmt:0}; e.orders++; e.amt+=o.oamt; if(o.paid){e.paid++;e.paidAmt+=o.oamt;}else e.unpaid++; m.set(k,e); } return m; }
+
+// ---- rendering ----
+function renderOverview(){
+  const card=$('#ovrCard'), sep=$('#ovrSep');
+  if(!OVERVIEW||!OVERVIEW.statuses||!OVERVIEW.statuses.length){ card.classList.add('hidden'); sep.classList.add('hidden'); return; }
+  card.classList.remove('hidden'); sep.classList.remove('hidden');
+  const o=OVERVIEW, tot=o.totalOrders;
+  const S=k=>o.statuses.find(s=>new RegExp(k).test(s.status))||{orders:0,amt:0};
+  const done=S('เสร็จ|complete'), canc=S('ยกเลิก|cancel'), ship=S('จัดส่ง|ship|deliver');
+  const other=Math.max(0, tot-done.orders-canc.orders-ship.orders);
+  const otherAmt=Math.max(0, o.totalAmt-done.amt-canc.amt-ship.amt);
+  $('#ovrNote').innerHTML=`งวด ${esc(periodShort((o.from||'').slice(0,7)))} · ${esc(o.from||'')} ถึง ${esc(o.to||'')} · มูลค่าคำสั่งซื้อรวม <b>${fmt(o.totalAmt)}</b>`;
+  $('#ovrKpi').innerHTML =
+    tile('คำสั่งซื้อเข้ามา', fmt(tot), 'ทุกสถานะ · '+fmt(o.totalAmt),'')+
+    tile('ขายสำเร็จ', fmt(done.orders)+' <span class="ks" style="display:inline">('+pct(done.orders,tot)+'%)</span>', fmt(done.amt)+' · ยอดขายจริง','hl2')+
+    tile('ยกเลิก', fmt(canc.orders)+' <span class="ks" style="display:inline">('+pct(canc.orders,tot)+'%)</span>', fmt(canc.amt)+' · เจาะลึกด้านล่าง','hl')+
+    (ship.orders?tile('กำลังจัดส่ง', fmt(ship.orders), fmt(ship.amt),''):'')+
+    (other>0?tile('อื่นๆ', fmt(other), fmt(otherAmt),''):'');
+  const seg=(w,c,t)=>w>0?`<div style="width:${w}%;background:${c}" title="${t}"></div>`:'';
+  $('#ovrBar').innerHTML=`<div class="splitbar" style="height:24px;border-radius:7px">
+      ${seg(pct(done.amt,o.totalAmt),'var(--good)','ขายสำเร็จ')}${seg(pct(canc.amt,o.totalAmt),'var(--bad)','ยกเลิก')}${seg(pct(ship.amt,o.totalAmt),'var(--warn)','จัดส่ง')}${seg(pct(otherAmt,o.totalAmt),'var(--muted)','อื่นๆ')}</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;margin-top:7px;color:var(--muted)">
+      <span>🟩 ขายสำเร็จ ${fmt(done.amt)} (${pct(done.orders,tot)}%)</span>
+      <span>🟥 ยกเลิก ${fmt(canc.amt)} (${pct(canc.orders,tot)}%)</span>
+      ${ship.orders?`<span>🟧 จัดส่ง ${fmt(ship.amt)}</span>`:''}</div>`;
+  // extra sales totals from the sheet (shown when available)
+  const extra=$('#ovrSales'); if(extra){
+    if(done.units||done.sub){
+      const aov=done.orders?Math.round(done.amt/done.orders):0;
+      extra.classList.remove('hidden');
+      extra.innerHTML = `<div class="sline"><b>💰 สรุปยอดขาย (ขายสำเร็จ)</b></div>`+
+        `<div class="sgrid">`+
+        statTile('ยอดขายรวม (GMV)',fmt(done.amt))+
+        statTile('มูลค่าสินค้าสุทธิ',fmt(done.sub))+
+        statTile('ค่าจัดส่งที่เก็บได้',fmt(done.ship))+
+        statTile('ชิ้นที่ขายได้',fmt(done.units)+' ชิ้น')+
+        statTile('เฉลี่ย/ออเดอร์ (AOV)',fmt(aov))+
+        (o.totalUnits?statTile('ชิ้นที่สั่งทั้งหมด',fmt(o.totalUnits)+' ชิ้น'):'')+
+        `</div>`;
+    } else extra.classList.add('hidden');
+  }
+  renderTarget(done.units||0);
+}
+const statTile=(k,v)=>`<div class="stat"><div class="sv">${v}</div><div class="sk">${esc(k)}</div></div>`;
+// Target (จำนวนชิ้น) vs ขายได้จริง — manual now, sheet-fed later
+function renderTarget(actual){
+  const el=$('#ovrTarget'); if(!el) return;
+  el.classList.remove('hidden');
+  const t=(TARGETS[activeDsId]&&+TARGETS[activeDsId].units)||0;
+  const ach=t>0?Math.round(actual/t*100):0; const under=ach<100;
+  el.innerHTML = `<div class="tgt-h">🎯 เป้าหมายยอดขาย (ชิ้น) vs ขายได้จริง</div>
+    <div class="tgtgrid">
+      <div class="tgtfield"><div class="sk">Target จำนวนชิ้น (เดือนนี้)</div><input id="tgtIn" type="number" min="0" placeholder="ใส่เป้าหมาย…" value="${t||''}"></div>
+      <div class="tgtfield"><div class="sk">ขายได้จริง (ขายสำเร็จ)</div><div class="sv">${fmt(actual)} ชิ้น</div></div>
+      <div class="tgtfield ach ${under?'under':''}"><div class="sk">%Achieve</div><div class="sv">${t>0?ach+'%':'—'}</div></div>
+      <div class="tgtfield"><div class="sk">${t>0?(under?'ขาดอีก':'เกินเป้า'):'ส่วนต่าง'}</div><div class="sv">${t>0?fmt(Math.abs(t-actual))+' ชิ้น':'—'}</div></div>
+    </div>
+    <div class="tgtbar"><div class="${under?'under':''}" style="width:${t>0?Math.min(100,ach):0}%"></div></div>
+    <div class="tgtnote">${t>0?`เป้า ${fmt(t)} ชิ้น · ทำได้ ${fmt(actual)} ชิ้น (${ach}%)`:'ยังไม่ได้ตั้งเป้า — พิมพ์ Target ในช่องด้านบน (หรือรอเชื่อมจากชีต Revenue by monthly)'} · บันทึกต่อชุดข้อมูลในเครื่องนี้`;
+  const inp=$('#tgtIn'); if(inp) inp.onchange=()=>{ const v=Math.max(0,+inp.value||0); if(v)TARGETS[activeDsId]={units:v}; else delete TARGETS[activeDsId]; saveTargets(); renderTarget(actual); };
+}
+function render(){
+  const list=filtered(); const ords=orders(list);
+  const totOrders=ords.length, totLines=list.length;
+  let totAmt=0,totRefund=0,paidN=0,paidAmt=0,unpaidN=0,unpaidAmt=0;
+  for(const o of ords){ totAmt+=o.oamt; totRefund+=o.refund; if(o.paid){paidN++;paidAmt+=o.oamt;}else{unpaidN++;unpaidAmt+=o.oamt;} }
+  // KPI
+  $('#kpi').innerHTML =
+    tile('ออเดอร์ที่ยกเลิก', fmt(totOrders), totLines+' รายการสินค้า (SKU)','')+
+    tile('มูลค่ารวมที่ยกเลิก', baht(totAmt), 'Order Amount รวม','')+
+    tile('ยอดคืนเงินจริง', baht(totRefund), 'Order Refund Amount','')+
+    tile('ยังไม่ชำระเงิน', fmt(unpaidN)+' <span class="ks" style="display:inline">('+pct(unpaidN,totOrders)+'%)</span>', bahtT(unpaidAmt)+' · มักหมดเวลาชำระ/COD','hl')+
+    tile('ชำระแล้วแต่ยกเลิก', fmt(paidN)+' <span class="ks" style="display:inline">('+pct(paidN,totOrders)+'%)</span>', bahtT(paidAmt)+' · เสียยอดขายจริง','hl2')+
+    tile('เฉลี่ย/ออเดอร์', baht(totOrders?totAmt/totOrders:0), 'มูลค่าเฉลี่ยต่อออเดอร์','');
+  // insight panel: paid vs unpaid split
+  $('#insightNote').innerHTML = `จาก <b>${fmt(totOrders)}</b> ออเดอร์ที่ยกเลิก — <b style="color:var(--warn)">${fmt(unpaidN)} (${pct(unpaidN,totOrders)}%)</b> ยังไม่ได้ชำระเงิน (มูลค่า ${bahtT(unpaidAmt)}) ซึ่งส่วนใหญ่ไม่ใช่ยอดขายที่เสียจริง ส่วนที่ <b style="color:var(--good)">ชำระแล้ว ${fmt(paidN)} (${pct(paidN,totOrders)}%)</b> = ${bahtT(paidAmt)} คือยอดที่เสียไปจริง`;
+  $('#insight').innerHTML = `<div class="splitbar" style="height:22px;border-radius:7px">
+      <div class="u" style="width:${pct(unpaidAmt,totAmt)}%" title="ยังไม่ชำระ"></div>
+      <div class="p" style="width:${100-pct(unpaidAmt,totAmt)}%" title="ชำระแล้ว"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:6px;color:var(--muted)">
+      <span>🟧 ยังไม่ชำระ ${bahtT(unpaidAmt)}</span><span>🟩 ชำระแล้ว ${bahtT(paidAmt)}</span></div>`;
+
+  // reason bars (with paid/unpaid split)
+  const rg=groupOrders(list,o=>o.reason);
+  renderBars('#reasonBars', [...rg.entries()].sort((a,b)=>b[1].orders-a[1].orders), totOrders,
+    (k)=>k, F.reason, k=>toggle('reason',k), true);
+  // by whom
+  const bg=groupOrders(list,o=>o.by);
+  renderBars('#byBars', [...bg.entries()].sort((a,b)=>b[1].orders-a[1].orders), totOrders,
+    k=>BYLBL[k]||k, (F.by==='all'?null:F.by), k=>toggle('by',String(k)===String(F.by)?'all':String(k),true), false, '#8b5cf6');
+  // payment
+  const pg=groupOrders(list,o=>o.pay);
+  renderBars('#payBars', [...pg.entries()].sort((a,b)=>b[1].orders-a[1].orders).slice(0,8), totOrders,
+    k=>k, F.pay, k=>toggle('pay',k), false, '#0ea5e9');
+  // sales channel (Order Channel): LIVE / Videos / Product cards
+  const chg=groupOrders(list,o=>o.chan);
+  renderBars('#chanBars', [...chg.entries()].sort((a,b)=>b[1].orders-a[1].orders), totOrders,
+    k=>CHLBL[k]||k||'(ไม่ระบุ)', F.chan, k=>toggle('chan',k), false, '#14b8a6');
+
+  // daily trend — only the days of the uploaded month (e.g. ก.ย. 1–30)
+  const dg=groupOrders(list,o=>o.cancDate);
+  const pm=/(\d{4})-(\d{2})/.exec(PERIOD||'');
+  let days;
+  if(pm){ const y=+pm[1], m=+pm[2], dim=new Date(y,m,0).getDate(); days=[]; for(let d=1;d<=dim;d++) days.push(`${pm[1]}-${pm[2]}-${String(d).padStart(2,'0')}`); }
+  else days=[...dg.keys()].filter(Boolean).sort();
+  const maxD=Math.max(1,...days.map(d=>(dg.get(d)||{orders:0}).orders));
+  $('#trend').innerHTML = days.map(d=>{const e=dg.get(d)||{orders:0,amt:0};const h=Math.round(e.orders/maxD*182);
+    const wd=new Date(d).getDay(); const we=(wd===0||wd===6)?'weekend':'';
+    return `<div class="tcol ${we} ${F.day===d?'act':''}" data-d="${d}" title="${dLabel(d)} · ${e.orders} ออเดอร์ · ${bahtT(e.amt)}">
+      <div class="tnum">${e.orders||''}</div><div class="tbarwrap"><div class="tbar" style="height:${h}px"></div></div><div class="tlbl">${(+d.slice(-2))}</div></div>`;}).join('');
+  $('#trend').querySelectorAll('.tcol').forEach(c=>c.onclick=()=>toggle('day',c.dataset.d));
+
+  renderHours(list);
+
+  // products
+  const prodMap=new Map();
+  for(const it of list){ const e=prodMap.get(it.sku)||{sku:it.sku,prod:it.prod,lines:0,qty:0,sub:0,oids:new Set()}; e.lines++; e.qty+=it.qty; e.sub+=it.sub; e.oids.add(it.oid); prodMap.set(it.sku,e); }
+  const allProd=[...prodMap.values()].filter(e=>e.sub>0);   // ตัดสินค้าที่ยอดขาย 0 ออก (เช่น tester "Not For Sale")
+  const SK={name:e=>e.sku, ord:e=>e.oids.size, qty:e=>e.qty, sub:e=>e.sub};
+  allProd.sort((a,b)=>{ const va=SK[prodSort.k](a), vb=SK[prodSort.k](b);
+    const c = (prodSort.k==='name') ? String(va).localeCompare(String(vb),'th') : (va-vb); return c*prodSort.dir; });
+  const totQty=allProd.reduce((s,e)=>s+e.qty,0), totSub=allProd.reduce((s,e)=>s+e.sub,0);
+  const sortArrow=k=>prodSort.k===k?(prodSort.dir===-1?' ▼':' ▲'):' ⇅';
+  const th=(k,label,left)=>`<th data-sort="${k}" style="cursor:pointer;user-select:none;${left?'text-align:left':''}">${label}<span style="color:${prodSort.k===k?'var(--accent)':'var(--muted)'};font-size:10px">${sortArrow(k)}</span></th>`;
+  $('#prodTbl').innerHTML = `<thead><tr>${th('name','สินค้า (SKU)',1)}${th('ord','ออเดอร์')}${th('qty','ชิ้น')}${th('sub','ยอดขาย (SKU)')}</tr></thead><tbody>`+
+    allProd.map(e=>`<tr class="${F.prod===e.sku?'act':''}" data-k="${esc(e.sku)}"><td><b>${esc(e.sku)}</b><div class="muted" style="font-size:11px;max-width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(e.prod)}</div></td><td>${fmt(e.oids.size)}</td><td>${fmt(e.qty)}</td><td>${bahtT(e.sub)}</td></tr>`).join('')+`</tbody>`+
+    `<tfoot><tr style="font-weight:800;border-top:2px solid var(--line-2)"><td>รวม (${fmt(allProd.length)} SKU)</td><td>${fmt(totOrders)}</td><td>${fmt(totQty)}</td><td>${bahtT(totSub)}</td></tr></tfoot>`;
+  $('#prodTbl').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>toggle('prod',tr.dataset.k));
+  $('#prodTbl').querySelectorAll('th[data-sort]').forEach(h=>h.onclick=()=>{ const k=h.dataset.sort;
+    if(prodSort.k===k) prodSort.dir*=-1; else { prodSort.k=k; prodSort.dir=(k==='name')?1:-1; } render(); });
+  // day/filter context for the product window
+  const ctx=filterCtx();
+  $('#prodTitle').innerHTML = ctx ? `📦 สินค้าที่ถูกยกเลิก — <span style="color:var(--bad)">${esc(ctx)}</span>` : '📦 สินค้าที่ถูกยกเลิก';
+  $('#prodNote').innerHTML = ctx
+    ? `เฉพาะ <b>${esc(ctx)}</b> · ${fmt(totOrders)} ออเดอร์ · ${fmt(totLines)} รายการสินค้า · <b>มูลค่าออเดอร์ที่ยกเลิกรวม ${bahtT(totAmt)}</b> · คลิกหัวคอลัมน์เพื่อเรียง · คลิกแถวเพื่อกรองต่อ`
+    : 'ตามจำนวนรายการสินค้า (SKU) ในออเดอร์ที่ยกเลิก · คลิกหัวคอลัมน์เพื่อเรียงลำดับ · คลิกแถวเพื่อกรอง หรือคลิกวันในกราฟด้านบนเพื่อดูเฉพาะวันนั้น';
+
+  // detailed reason table
+  const rr=[...rg.entries()].sort((a,b)=>b[1].amt-a[1].amt);
+  $('#reasonTbl').innerHTML = `<thead><tr><th>สาเหตุ</th><th>ออเดอร์</th><th>มูลค่ารวม</th><th>ชำระแล้ว</th><th>ยอดเสียจริง</th><th>%ชำระแล้ว</th></tr></thead><tbody>`+
+    rr.map(([k,e])=>{const pr=pct(e.paid,e.orders);const cls=pr>=50?'bad':pr>=20?'warn':'good';
+      return `<tr class="${F.reason===k?'act':''}" data-k="${esc(k)}"><td>${esc(k)}</td><td>${fmt(e.orders)}</td><td>${bahtT(e.amt)}</td><td>${fmt(e.paid)}</td><td><b>${bahtT(e.paidAmt)}</b></td><td><span class="pill ${cls}">${pr}%</span></td></tr>`;}).join('')+`</tbody>`;
+  $('#reasonTbl').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>toggle('reason',tr.dataset.k));
+
+  // channel detail table (orders/amount/paid split + top reason per channel)
+  const chMap=new Map();
+  for(const o of ords){ const c=o.chan||'(ไม่ระบุ)'; const e=chMap.get(c)||{orders:0,amt:0,paid:0,paidAmt:0,unpaidAmt:0,reasons:new Map()};
+    e.orders++; e.amt+=o.oamt; if(o.paid){e.paid++;e.paidAmt+=o.oamt;}else e.unpaidAmt+=o.oamt;
+    e.reasons.set(o.reason,(e.reasons.get(o.reason)||0)+1); chMap.set(c,e); }
+  const chRows=[...chMap.entries()].sort((a,b)=>b[1].orders-a[1].orders);
+  $('#chanTbl').innerHTML = `<thead><tr><th>ช่องทางขาย</th><th>ออเดอร์</th><th>%</th><th>มูลค่ารวม</th><th>ยังไม่ชำระ</th><th>ยอดเสียจริง (ชำระแล้ว)</th><th>%ชำระแล้ว</th><th>สาเหตุหลัก</th></tr></thead><tbody>`+
+    chRows.map(([k,e])=>{const pr=pct(e.paid,e.orders); const top=[...e.reasons.entries()].sort((a,b)=>b[1]-a[1])[0]; const topTxt=top?`${top[0]} (${fmt(top[1])})`:'—';
+      return `<tr class="${F.chan===k?'act':''}" data-k="${esc(k)}"><td><b>${esc(CHLBL[k]||k)}</b></td><td>${fmt(e.orders)}</td><td class="muted">${pct(e.orders,totOrders)}%</td><td>${bahtT(e.amt)}</td><td>${bahtT(e.unpaidAmt)}</td><td><b>${bahtT(e.paidAmt)}</b></td><td><span class="pill ${pr>=50?'bad':pr>=20?'warn':'good'}">${pr}%</span></td><td style="text-align:left;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(topTxt)}</td></tr>`;}).join('')+`</tbody>`;
+  $('#chanTbl').querySelectorAll('tr[data-k]').forEach(tr=>tr.onclick=()=>toggle('chan',tr.dataset.k));
+
+  renderChips(); syncSegs();
+  $('#foot').innerHTML = `ที่มา: รายงานออเดอร์ TikTok Shop (เฉพาะที่ยกเลิก) · แบรนด์ Terry · งวด ${esc(PERIOD)} · ข้อมูลนี้ตัดชื่อ/เบอร์/ที่อยู่ลูกค้าออกทั้งหมด แสดงเฉพาะสาเหตุ·วันที่·ยอดเงิน·สินค้า·จังหวัด · มูลค่าระดับออเดอร์นับแบบไม่ซ้ำ (${fmt(ITEMS.length)} รายการสินค้า จาก ${fmt(orders(ITEMS).length)} ออเดอร์)`;
+}
+
+function tile(k,v,s,cls){ return `<div class="ktile ${cls||''}"><div class="kk">${k}</div><div class="kv">${v}</div><div class="ks">${esc(s)}</div></div>`; }
+
+function renderBars(sel,entries,tot,labelFn,activeKey,onClick,split,color){
+  const max=Math.max(1,...entries.map(([,e])=>e.orders));
+  $(sel).innerHTML = entries.map(([k,e])=>{
+    const w=Math.round(e.orders/max*100);
+    const bar = split
+      ? `<div class="splitbar"><div class="p" style="width:${pct(e.paid,e.orders)}%"></div><div class="u" style="width:${100-pct(e.paid,e.orders)}%"></div></div>`
+      : `<div class="btrack"><div class="bfill" style="width:${w}%;background:${color||'var(--accent)'}"></div></div>`;
+    return `<div class="brow ${String(activeKey)===String(k)?'act':''}" data-k="${esc(k)}">
+      <div class="blabel"><span class="nm">${esc(labelFn(k))}</span></div>
+      <div class="bval">${fmt(e.orders)} <small>(${pct(e.orders,tot)}%)</small><br><small>${bahtT(e.amt)}</small></div>
+      ${bar}</div>`;
+  }).join('');
+  $(sel).querySelectorAll('.brow').forEach(b=>b.onclick=()=>onClick(b.dataset.k));
+}
+
+const pad2=n=>String(n).padStart(2,'0');
+// readable label of the active filters (for the product window context)
+function filterCtx(){
+  const p=[];
+  if(F.day) p.push('วันที่ '+dLabel(F.day));
+  if(F.paid==='paid') p.push('ชำระแล้ว'); else if(F.paid==='unpaid') p.push('ยังไม่ชำระ');
+  if(F.by!=='all') p.push('ยกเลิกโดย'+(BYLBL[F.by]||F.by));
+  if(F.reason) p.push(F.reason);
+  if(F.pay) p.push(F.pay);
+  if(F.chan) p.push('ช่องทาง '+(CHLBL[F.chan]||F.chan));
+  if(F.prov) p.push(F.prov);
+  return p.join(' · ');
+}
+function renderHours(list){
+  const ords=orders(list);
+  const cre=Array(24).fill(0),can=Array(24).fill(0);
+  for(const o of ords){ if(o.createHour>=0&&o.createHour<24)cre[o.createHour]++; if(o.cancHour>=0&&o.cancHour<24)can[o.cancHour]++; }
+  const max=Math.max(1,...cre,...can);
+  const pkC=cre.indexOf(Math.max(...cre)), pkX=can.indexOf(Math.max(...can));
+  let html='';
+  for(let h=0;h<24;h++){
+    const hc=Math.round(cre[h]/max*182), hx=Math.round(can[h]/max*182);
+    html+=`<div class="hcol ${h===pkC?'peakc':''} ${h===pkX?'peakx':''}" title="${h}:00 น. · สั่งซื้อ ${cre[h]} · ยกเลิก ${can[h]}">
+      <div class="hnum"><span style="color:var(--accent)">${cre[h]||''}</span><span style="color:var(--warn)">${can[h]||''}</span></div>
+      <div class="hbars"><div class="hbar c" style="height:${hc}px"></div><div class="hbar x" style="height:${hx}px"></div></div>
+      <div class="hlbl">${h}</div></div>`;
+  }
+  $('#hours').innerHTML=html;
+  $('#hoursNote').innerHTML=`ตามออเดอร์ · <b>สั่งซื้อเข้ามามากสุด ${pad2(pkC)}:00 น.</b> (${fmt(cre[pkC])} ออเดอร์) · <b>ยกเลิกมากสุด ${pad2(pkX)}:00 น.</b> (${fmt(can[pkX])} ออเดอร์) — ช่วงไลฟ์เย็นเป็นทั้งจุดที่สั่งซื้อและยกเลิกสูงสุด`;
+}
+function toggle(key,val,noToggleOff){
+  if(key==='by'){ F.by=val; render(); return; }
+  F[key]=(!noToggleOff&&F[key]===val)?null:val;
+  render();
+}
+function renderChips(){
+  const ch=[];
+  if(F.paid!=='all') ch.push(['สถานะ', F.paid==='paid'?'ชำระแล้ว':'ยังไม่ชำระ', ()=>{F.paid='all';render();}]);
+  if(F.by!=='all') ch.push(['ยกเลิกโดย', BYLBL[F.by]||F.by, ()=>{F.by='all';render();}]);
+  if(F.reason!=null) ch.push(['สาเหตุ', F.reason, ()=>{F.reason=null;render();}]);
+  if(F.pay!=null) ch.push(['วิธีชำระ', F.pay, ()=>{F.pay=null;render();}]);
+  if(F.chan!=null) ch.push(['ช่องทางขาย', CHLBL[F.chan]||F.chan, ()=>{F.chan=null;render();}]);
+  if(F.prod!=null) ch.push(['สินค้า', F.prod, ()=>{F.prod=null;render();}]);
+  if(F.prov!=null) ch.push(['จังหวัด', F.prov, ()=>{F.prov=null;render();}]);
+  if(F.day!=null) ch.push(['วันที่', dLabel(F.day), ()=>{F.day=null;render();}]);
+  if(F.search) ch.push(['ค้นหา', F.search, ()=>{F.search='';$('#srch').value='';render();}]);
+  const el=$('#chips');
+  if(!ch.length){ el.innerHTML=''; return; }
+  el.innerHTML = ch.map((c,i)=>`<span class="fchip" data-i="${i}">${esc(c[0])}: <b>${esc(c[1])}</b> <button data-i="${i}">✕</button></span>`).join('')
+    + `<span class="fclear" id="clearAll">ล้างตัวกรองทั้งหมด</span>`;
+  el.querySelectorAll('.fchip button').forEach(b=>b.onclick=()=>ch[+b.dataset.i][2]());
+  $('#clearAll').onclick=()=>{ F={paid:'all',by:'all',reason:null,pay:null,chan:null,prod:null,prov:null,day:null,search:''}; $('#srch').value=''; render(); };
+}
+function syncSegs(){
+  $('#paidSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===F.paid));
+  $('#paidSeg').querySelector('[data-p="paid"]').classList.toggle('paid',F.paid==='paid');
+  $('#paidSeg').querySelector('[data-p="unpaid"]').classList.toggle('unpaid',F.paid==='unpaid');
+  $('#bySeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.b===String(F.by)));
+}
+
+// seg + search events
+$('#paidSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.paid=b.dataset.p;render();});
+$('#bySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.by=b.dataset.b;render();});
+let st; $('#srch').addEventListener('input',e=>{clearTimeout(st);st=setTimeout(()=>{F.search=e.target.value.trim();render();},180);});
+
+// ---- upload ----
+let xlsxP=null;
+function loadXLSX(){ if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(!xlsxP)xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>{xlsxP=null;rej(new Error('โหลดตัวอ่านไฟล์ไม่สำเร็จ'));};document.head.appendChild(s);});
+  return xlsxP; }
+// read + parse a file, then ask which brand/platform to save it under
+let pending=null;
+async function handleFile(f){
+  try{ showMsg('กำลังอ่านไฟล์ '+f.name+' …');
+    const XLSX=await loadXLSX();
+    const wb=/\.csv$/i.test(f.name)?XLSX.read(await f.text(),{type:'string',raw:true}):XLSX.read(await f.arrayBuffer(),{type:'array'});
+    let rows=null; for(const nm of wb.SheetNames){ const ws=wb.Sheets[nm]; rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''}); if(rows&&rows.length>1&&rows[0].includes('Order ID'))break; }
+    const items=buildFromRaw(rows);
+    const overview=computeOverview(rows);
+    pending={ items, overview, period:guessPeriod(items), fname:f.name };
+    hideMsg(); openSaveModal();
+  }catch(err){ showMsg('ผิดพลาด: '+(err&&err.message||err), true); }
+}
+function guessPeriod(items){ const m=new Map(); for(const it of items){ const k=(it.createDate||it.cancDate||'').slice(0,7); if(k)m.set(k,(m.get(k)||0)+1);} const top=[...m.entries()].sort((a,b)=>b[1]-a[1])[0]; return top?top[0]:'—'; }
+function resetF(){ F={paid:'all',by:'all',reason:null,pay:null,chan:null,prod:null,prov:null,day:null,search:''}; const s=$('#srch'); if(s)s.value=''; }
+const periodShort=p=>{ const m=/(\d{4})-(\d{2})/.exec(p||''); return m?(TH_M[+m[2]]+' '+m[1]):(p||'—'); };
+
+// ---- compact encoder (store PII-free, dictionary-encoded, in the browser) ----
+function encode(items){
+  const dict={reason:[],pay:[],prov:[],sku:[],prod:[],cat:[],chan:[],oid:[],date:[]};
+  const idx={}; for(const k in dict) idx[k]=new Map();
+  const di=(k,v)=>{ v=String(v==null?'':v); const m=idx[k]; if(m.has(v))return m.get(v); const i=dict[k].length; dict[k].push(v); m.set(v,i); return i; };
+  const rec=items.map(it=>[di('oid',it.oid),(it.by|0),di('reason',it.reason),di('date',it.cancDate),di('date',it.createDate),it.paid?1:0,di('pay',it.pay),di('prov',it.prov),di('sku',it.sku),di('prod',it.prod),di('cat',it.cat),+it.qty||0,+it.sub||0,+it.oamt||0,+it.refund||0,di('chan',it.chan),it.pre?1:0,(it.cancHour??-1),(it.createHour??-1)]);
+  return { dict, rec };
+}
+
+// ---- IndexedDB (saved datasets live only on this device) ----
+const DB='cancelTool', STORE='datasets'; let _db=null;
+function idb(){ if(_db)return Promise.resolve(_db); return new Promise((res,rej)=>{ const r=indexedDB.open(DB,1);
+  r.onupgradeneeded=()=>{ const db=r.result; if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE,{keyPath:'id'}); };
+  r.onsuccess=()=>{_db=r.result;res(_db);}; r.onerror=()=>rej(r.error); }); }
+function dbAll(){ return idb().then(db=>new Promise((res,rej)=>{ const rq=db.transaction(STORE,'readonly').objectStore(STORE).getAll(); rq.onsuccess=()=>res(rq.result||[]); rq.onerror=()=>rej(rq.error); })); }
+function dbGet(id){ return idb().then(db=>new Promise((res,rej)=>{ const rq=db.transaction(STORE,'readonly').objectStore(STORE).get(id); rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error); })); }
+function dbPut(rec){ return idb().then(db=>new Promise((res,rej)=>{ const tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).put(rec); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); })); }
+function dbDel(id){ return idb().then(db=>new Promise((res,rej)=>{ const tx=db.transaction(STORE,'readwrite'); tx.objectStore(STORE).delete(id); tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error); })); }
+
+// ---- brand / platform config ----
+const BRANDS=['Terry','Gala','Benutra'];
+const BRAND_C={Terry:'#2563eb',Gala:'#8b5cf6',Benutra:'#16a34a'};
+const PLATFORMS=['TikTok','Shopee','Lazada','Facebook','อื่นๆ'];
+
+// ---- sidebar ----
+let activeDsId=null;
+async function renderSidebar(){
+  let saved=[]; try{ saved=await dbAll(); }catch{ saved=[]; }
+  const all=[{id:'builtin',brand:'Terry',platform:'TikTok',period:'2026-09',builtin:true}, ...saved];
+  const groups=new Map();
+  for(const d of all){ if(!groups.has(d.brand))groups.set(d.brand,[]); groups.get(d.brand).push(d); }
+  const order=[...BRANDS, ...[...groups.keys()].filter(b=>!BRANDS.includes(b))];
+  let html='';
+  for(const b of order){ const items=groups.get(b); if(!items)continue;
+    items.sort((x,y)=>(y.period||'').localeCompare(x.period||'')||(x.platform||'').localeCompare(y.platform||''));
+    html+=`<div class="dsgroup"><div class="gh"><span class="gdot" style="background:${BRAND_C[b]||'#8a929c'}"></span>${esc(b)}</div>`
+      + items.map(dsItemHtml).join('') + `</div>`;
+  }
+  $('#dsList').innerHTML=html || '<div class="empty">ยังไม่มีชุดข้อมูล<br>กด “โหลดไฟล์ใหม่” เพื่อเพิ่ม</div>';
+  $('#dsList').querySelectorAll('.dsitem').forEach(el=>{
+    el.querySelector('.di-main').onclick=()=>loadDataset(el.dataset.id);
+    const del=el.querySelector('.di-del'); if(del) del.onclick=async ev=>{ ev.stopPropagation(); if(confirm('ลบชุดข้อมูลนี้ออกจากเครื่อง?')){ try{await dbDel(el.dataset.id);}catch{} if(activeDsId===el.dataset.id)activeDsId=null; renderSidebar(); } };
+  });
+  markActive();
+}
+function dsItemHtml(d){
+  return `<div class="dsitem ${activeDsId===d.id?'active':''}" data-id="${esc(d.id)}">
+    <div class="di-main"><div class="di-t">${esc(d.platform||'')} · ${esc(periodShort(d.period))}</div>
+    <div class="di-s">${d.builtin?'ตัวอย่างในระบบ':fmt(d.count||0)+' รายการ'}</div></div>
+    ${d.builtin?'':'<button class="di-del" title="ลบ">🗑</button>'}</div>`;
+}
+function markActive(){ document.querySelectorAll('#dsList .dsitem').forEach(el=>el.classList.toggle('active',el.dataset.id===activeDsId)); }
+
+let _builtin=null;
+async function loadBuiltin(){
+  if(!_builtin){ _builtin=await (await fetch('cancel-terry-2026-09.json?cb='+Date.now())).json(); }
+  ITEMS=decode(_builtin); OVERVIEW=_builtin.overview||null; PERIOD=_builtin.period||'2026-09';
+  $('#brandBadge').textContent=_builtin.brand||'Terry';
+  $('#periodNote').textContent='Terry · TikTok · งวด '+PERIOD+' (เดือน 9) · ตัวอย่างในระบบ';
+  activeDsId='builtin'; resetF(); hideMsg(); render(); markActive();
+}
+async function loadDataset(id){
+  if(id==='builtin'){ await loadBuiltin(); return; }
+  let d; try{ d=await dbGet(id); }catch{} if(!d)return;
+  ITEMS=decode(d.enc); OVERVIEW=d.overview||null; PERIOD=d.period||'—';
+  $('#brandBadge').textContent=d.brand;
+  $('#periodNote').textContent=`${d.brand} · ${d.platform} · งวด ${periodShort(d.period)} · ${fmt(ITEMS.length)} รายการ · บันทึกในเครื่อง`;
+  activeDsId=id; resetF(); hideMsg(); render(); markActive();
+  if(innerWidth<=900) $('#side').classList.add('collapsed');
+}
+
+// ---- after parsing, ask brand + platform, then save ----
+let selBrand=null, selPlat=null;
+function guessPlat(name){ return /tiktok|tt/i.test(name)?'TikTok' : /shopee|sp/i.test(name)?'Shopee' : /lazada|lzd/i.test(name)?'Lazada' : /facebook|fb/i.test(name)?'Facebook' : null; }
+function openSaveModal(){
+  selBrand=null; selPlat=guessPlat(pending.fname);
+  $('#saveInfo').innerHTML=`ไฟล์: <b>${esc(pending.fname)}</b> · งวด <b>${esc(periodShort(pending.period))}</b> · ${fmt(pending.items.length)} รายการ · เลือกแบรนด์และแพลตฟอร์มเพื่อบันทึก`;
+  $('#brandOpts').innerHTML=BRANDS.map(b=>`<button class="opt" data-b="${b}">${b}</button>`).join('');
+  $('#platOpts').innerHTML=PLATFORMS.map(p=>`<button class="opt ${selPlat===p?'on':''}" data-p="${p}">${p}</button>`).join('');
+  $('#brandOpts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ selBrand=o.dataset.b; $('#brandOpts').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o)); syncSaveBtn(); });
+  $('#platOpts').querySelectorAll('.opt').forEach(o=>o.onclick=()=>{ selPlat=o.dataset.p; $('#platOpts').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o)); syncSaveBtn(); });
+  syncSaveBtn(); $('#saveModal').classList.remove('hidden');
+}
+function syncSaveBtn(){ $('#saveConfirm').disabled=!(selBrand&&selPlat&&pending); }
+function closeSaveModal(){ $('#saveModal').classList.add('hidden'); }
+async function doSave(){
+  if(!(pending&&selBrand&&selPlat))return;
+  const id='ds_'+selBrand+'_'+selPlat+'_'+pending.period;
+  const rec={ id, brand:selBrand, platform:selPlat, period:pending.period, count:pending.items.length, savedAt:Date.now(), enc:encode(pending.items), overview:pending.overview||null };
+  try{ await dbPut(rec); }catch(e){ alert('บันทึกไม่สำเร็จ (พื้นที่เครื่องเต็มหรือเบราว์เซอร์ไม่รองรับ): '+(e&&e.message||e)); return; }
+  pending=null; closeSaveModal(); await renderSidebar(); await loadDataset(id);
+}
+$('#saveConfirm').addEventListener('click',doSave);
+$('#saveCancel').addEventListener('click',()=>{ pending=null; closeSaveModal(); });
+$('#saveModal').addEventListener('click',e=>{ if(e.target.id==='saveModal'){ pending=null; closeSaveModal(); } });
+
+// upload triggers — open the file picker directly; ask brand/platform AFTER the file is read
+$('#fileIn').addEventListener('change',e=>{ const f=e.target.files[0]; if(f)handleFile(f); e.target.value=''; });
+$('#headAdd').addEventListener('click',()=>$('#fileIn').click());
+$('#sideAdd').addEventListener('click',()=>$('#fileIn').click());
+$('#sideTog').addEventListener('click',()=>$('#side').classList.toggle('collapsed'));
+['dragover','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();}));
+document.addEventListener('drop',e=>{ const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f)handleFile(f); });
+
+function showMsg(t,err){ const m=$('#msg'); m.className='msg'+(err?' err':''); m.textContent=t; m.style.display=''; }
+function hideMsg(){ $('#msg').style.display='none'; $('#app').classList.remove('hidden'); }
+
+let PERIOD='2026-09';
+(async()=>{ try{
+    loadTargets();
+    await renderSidebar();
+    await loadBuiltin();
+  }catch(err){ showMsg('โหลดข้อมูลเริ่มต้นไม่สำเร็จ — อัปโหลดไฟล์รายงานออเดอร์ (.xlsx/.csv) เพื่อเริ่มใช้งาน', true); $('#app').classList.remove('hidden'); $('#kpi').innerHTML=''; }
+})();
+</script>
+</body>
+</html>

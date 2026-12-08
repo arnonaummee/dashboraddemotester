@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โปรโมชัน Terry — ราคาแต่ละแคมเปญ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f1f3f6; --line:#e5e8ec; --line-2:#d3d8df;
+    --ink:#121619; --ink-2:#3b434c; --muted:#8a929c; --accent:#2563eb;
+    --good:#16a34a; --bad:#e11d48; --warn:#d97706;
+    --f:"Sarabun","TH Sarabun New","Segoe UI",system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#0f1317; --surface:#171c22; --surface-2:#1e242c; --line:#2a313a; --line-2:#394250;
+    --ink:#eef1f4; --ink-2:#c3cad2; --muted:#8893a0; --accent:#5b9bff;
+  }}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1560px;margin:0 auto;padding:16px 24px 64px}  /* centered / symmetric */
+  a{color:inherit;text-decoration:none}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);border:1.5px solid var(--line-2);border-radius:9px;padding:6px 11px;margin-bottom:14px}
+  .back:hover{background:var(--surface-2);color:var(--ink)}
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  .head h1{font-size:22px;font-weight:800;margin:0;display:flex;align-items:center;gap:9px}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--accent)}
+  .muted{color:var(--muted)} .sub{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .monthsel{margin-left:auto;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  .monthsel:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .msg{margin:12px 0;font-size:13px;padding:10px 13px;border-radius:10px;background:var(--surface-2);color:var(--ink-2)}
+  .msg.err{background:color-mix(in oklab,var(--bad) 13%,var(--surface));color:var(--bad)}
+
+  /* ---- seller-center left sidebar ---- */
+  .app{display:flex;align-items:flex-start;max-width:1800px;margin:0 auto}
+  .app .wrap{max-width:none;margin:0;flex:1;min-width:0;padding:16px 24px 64px}
+  .side{position:sticky;top:0;align-self:stretch;min-height:100dvh;width:238px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:2px;z-index:5}
+  .sbrand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+  .sbrand .slogo{width:36px;height:36px;border-radius:11px;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+  .sbrand .stt{font-size:14.5px;font-weight:800;line-height:1.15}
+  .sbrand .sss{font-size:11px;color:var(--muted);line-height:1.15}
+  .sidesec{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:13px 8px 4px}
+  .sitem{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:13.5px;font-weight:600;text-align:left;border-radius:10px;padding:9px 10px;cursor:pointer;transition:background .12s,transform .12s,color .12s}
+  .sitem:hover{background:var(--surface-2);transform:translateX(2px);color:var(--ink)}
+  .sitem.on{background:var(--surface-2);color:var(--ink);font-weight:800;box-shadow:inset 3px 0 0 var(--accent)}
+  .sitem .sic{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 0 3px color-mix(in oklab,currentColor 0%,transparent)}
+  .sitem .semoji{width:20px;text-align:center;flex:none;font-size:15px}
+  .sidefoot{margin-top:auto;padding-top:12px}
+  .side .back{margin:0;width:100%;justify-content:center}
+  #newBasket,#newPromo{display:none}  /* moved into the sidebar */
+  @media(max-width:860px){
+    .app{flex-direction:column}
+    .side{position:static;min-height:0;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);gap:6px;padding:10px 14px}
+    .sbrand{width:100%;padding:0 2px 6px}
+    .sidesec{display:none}
+    .sitem{width:auto;padding:7px 12px;border:1.5px solid var(--line-2);border-radius:999px}
+    .sitem:hover{transform:none}
+    .sitem.on{box-shadow:none;border-color:var(--accent);color:var(--accent)}
+    .sidefoot{margin:0 0 0 auto;padding:0}
+    .side .back{width:auto}
+  }
+
+  /* campaign chips */
+  .seclbl{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 15px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:all .12s}
+  .chip:hover{border-color:var(--ink-2)}
+  .chip .cdot{width:9px;height:9px;border-radius:50%}
+  .chip.on{color:#fff;border-color:transparent}
+  .chip .cnt{font-size:11px;opacity:.75;font-weight:600}
+  .tog{display:inline-flex;border:1.5px solid var(--line-2);border-radius:10px;overflow:hidden}
+  .tog button{border:0;background:var(--surface);color:var(--ink-2);font:inherit;font-weight:700;font-size:12.5px;padding:7px 14px;cursor:pointer}
+  .tog button.on{background:var(--accent);color:#fff}
+  .ctrls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+
+  /* product cards — symmetric, image on top */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(223px,1fr));grid-auto-rows:1fr;align-items:stretch;gap:13px;margin-top:12px}
+  .grid.sets{grid-template-columns:repeat(auto-fill,minmax(223px,1fr))}
+  /* set components (what's inside the basket) */
+  .parts{margin-top:4px;border-top:1px dashed var(--line);padding-top:9px}
+  .parts-h{font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.02em}
+  .parts-list{display:flex;flex-wrap:wrap;gap:9px}
+  .part{display:flex;flex-direction:column;align-items:center;width:60px}
+  .part-img{width:56px;height:56px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .part-img img{width:100%;height:100%;object-fit:cover}
+  .part-nm{font-size:9.5px;line-height:1.2;text-align:center;margin-top:4px;max-height:23px;overflow:hidden;color:var(--ink-2)}
+  .part-q{font-size:10px;font-weight:800;color:var(--accent);margin-top:1px}
+  /* grouping: drag-to-group + options (ตัวเลือก) under a main basket */
+  .grpchip{position:absolute;left:8px;bottom:8px;border-radius:7px;padding:3px 8px;font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.6)}
+  .pc.grouped{outline:2px solid color-mix(in oklab,var(--accent) 45%,transparent);outline-offset:-2px}
+  .pc[draggable]{cursor:grab}
+  .pc.dragging{opacity:.4}
+  .pc.dragover{outline:2px dashed var(--accent);outline-offset:2px;box-shadow:0 0 0 4px color-mix(in oklab,var(--accent) 18%,transparent)}
+  .plats{display:flex;gap:5px;margin-top:4px}
+  .plat{flex:1;text-align:center;font-size:10px;font-weight:800;border-radius:7px;padding:4px 5px;text-decoration:none;border:1.5px solid var(--line-2);color:var(--muted);transition:.1s}
+  .plat.exact{color:#fff;border-color:transparent}
+  .plat.tk.exact{background:#111} .plat.sp.exact{background:#ee4d2d} .plat.lz.exact{background:#1420a8}
+  .plat:hover{filter:brightness(1.1);border-color:var(--ink-2)}
+  .opts2{margin-top:8px;border-top:1px dashed var(--line);padding-top:9px}
+  .opts2-h{display:flex;align-items:center;gap:6px;width:100%;font-size:10.5px;font-weight:800;color:var(--muted);margin:0;border:1px solid var(--line-2);background:var(--surface-2);border-radius:8px;padding:6px 9px;cursor:pointer;text-align:left}
+  .opts2-h:hover{border-color:var(--accent);color:var(--ink)}
+  .opts2-tog{margin-left:auto;color:var(--accent);font-weight:800}
+  .opts2-list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+  .opt2{position:relative;display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:11px;padding:7px 9px;cursor:pointer;transition:all .1s}
+  .opt2:hover{border-color:var(--line-2);background:var(--surface-2)}
+  .opt2.on{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 10%,var(--surface))}
+  .opt2-img{width:44px;height:44px;flex:none;border-radius:8px;background:var(--surface-2);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .opt2-img img{width:100%;height:100%;object-fit:cover}
+  .opt2-nm{flex:1;min-width:0;font-size:11.5px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .opt2-pr{font-size:13px;font-weight:800;white-space:nowrap}
+  .opt2-x{border:0;background:var(--surface-2);color:var(--muted);border-radius:6px;width:22px;height:22px;cursor:pointer;flex:none;font-size:11px}
+  .opt2-x:hover{background:color-mix(in oklab,var(--bad) 15%,var(--surface));color:var(--bad)}
+  .opt2-main{font-size:9.5px;font-weight:800;color:var(--accent);flex:none}
+  /* per-card promo (campaign) assignment bar at the bottom of the image */
+  .pbar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:3}
+  /* stacked campaign chips (a basket can be copied to several promos) */
+  .campchips{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:4px;max-width:72%;z-index:2}
+  .campchips .campchip{position:static}
+  /* price bar shown when copying a basket to a campaign — large & clear, two rows */
+  .pricebar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:9px;z-index:5;background:rgba(10,12,18,.9);padding:12px;border-radius:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
+  .pricebar .pbrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pricebar .pbrow2{display:flex;align-items:center;gap:8px}
+  .pricebar .pblbl{flex:1;min-width:0;font-size:12.5px;font-weight:800;color:#fff;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pricebar .pbbaht{font-size:20px;font-weight:800;color:#fff;flex:none}
+  .pricebar .pbin{flex:1;min-width:0;border:0;border-radius:10px;padding:12px 12px;font:inherit;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .pricebar .pbbtn{border:0;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+  .pricebar .pbbtn.ok{background:#10b981;color:#fff;padding:12px 16px;font-size:14px;flex:none}
+  .pricebar .pbbtn.no{background:rgba(255,255,255,.22);color:#fff;padding:6px 11px;font-size:13px;flex:none}
+  .assignsel{flex:1;min-width:0;max-width:170px;border:0;border-radius:8px;background:rgba(0,0,0,.66);color:#fff;font:inherit;font-size:11px;font-weight:700;padding:6px 8px;cursor:pointer}
+  .assignsel option{color:#111}
+  .pbar .edit{position:static !important;opacity:1 !important;flex:none}
+  .pc{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .12s,transform .12s}
+  .pc:hover{box-shadow:0 10px 24px -14px rgba(0,0,0,.35);transform:translateY(-2px)}
+  .pimg{position:relative;width:100%;aspect-ratio:1/1;background:var(--surface-2)}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .pimg .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted)/*;*/;font-size:12px;gap:6px}
+  .pimg .campchip{position:absolute;left:8px;top:8px;border-radius:7px;padding:3px 9px;font-size:10.5px;font-weight:800;color:#fff;box-shadow:0 2px 8px -2px rgba(0,0,0,.4)}
+  .pimg .edit{position:absolute;right:8px;bottom:8px;border:0;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:11px;font-weight:700;padding:5px 9px;cursor:pointer;display:inline-flex;gap:4px;align-items:center;opacity:0;transition:opacity .12s}
+  .pc:hover .pimg .edit,.pimg:not(:has(img)) .edit{opacity:1}
+  .pimg .edit:hover{background:rgba(0,0,0,.82)}
+  .pimg .edit.del{right:auto;left:8px;background:rgba(190,30,60,.82)}
+  .pimg .edit.del:hover{background:rgba(190,30,60,.95)}
+  .pimg .hidebtn{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:11px;font-weight:700;padding:4px 9px;cursor:pointer}
+  .pimg .hidebtn:hover{background:rgba(0,0,0,.8)}
+  .pc.closed{opacity:.55}
+  .pc.closed .pimg .hidebtn{background:var(--good)}
+  .pbody{padding:9px 11px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .nm{font-size:12.5px;font-weight:700;line-height:1.3;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .sku{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums}
+  .typ{font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px}
+  .typ.set{background:color-mix(in oklab,var(--accent) 14%,var(--surface));color:var(--accent)}
+  .typ.single{background:var(--surface-2);color:var(--ink-2)}
+  .prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:1px}
+  .pnow{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+  .pfull{font-size:13.5px;color:var(--muted);text-decoration:line-through;font-variant-numeric:tabular-nums}
+  .save{display:inline-block;font-size:11px;font-weight:800;color:var(--good);background:color-mix(in oklab,var(--good) 14%,var(--surface));border-radius:6px;padding:2px 7px}
+  .campstrip{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .campchip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:var(--cc);background:color-mix(in oklab,var(--cc) 14%,var(--surface));border:1px solid color-mix(in oklab,var(--cc) 40%,transparent);border-radius:999px;padding:2px 4px 2px 9px;line-height:1.5}
+  .campx{border:0;background:color-mix(in oklab,var(--cc) 22%,transparent);color:var(--cc);width:15px;height:15px;border-radius:50%;font-size:10px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .campx:hover{background:var(--cc);color:#fff}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:2px}
+  .tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;display:inline-flex;align-items:center;gap:4px}
+  .tag.gwp{background:color-mix(in oklab,var(--warn) 15%,var(--surface));color:var(--warn)}
+  .tag.rm{background:var(--surface-2);color:var(--ink-2)}
+  .tag.live{background:color-mix(in oklab,var(--bad) 13%,var(--surface));color:var(--bad)}
+  .tag.best{background:color-mix(in oklab,var(--good) 16%,var(--surface));color:var(--good)}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}
+
+  /* top row: campaign pills + search */
+  .toprow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 12px}
+  .toprow .chips{flex:1;min-width:240px}
+  .main-srch{min-width:230px;flex:none}
+  .chip .chint{font-size:10px;opacity:.6;font-weight:600;margin-left:1px}
+  .chip .cx{display:inline-flex;align-items:center;justify-content:center;margin-left:5px;width:15px;height:15px;border-radius:50%;background:rgba(0,0,0,.14);color:inherit;font-size:9px;font-weight:800}
+  .chip .cx:hover{background:var(--bad,#ef4444);color:#fff}
+  .chip.addcamp{border-style:dashed;color:var(--accent);font-weight:800;background:transparent}
+  .chip.addcamp:hover{background:color-mix(in oklab,var(--accent) 10%,var(--surface))}
+  .compmodes{display:flex;gap:6px;padding:2px 16px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .compmodes button{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .compmodes button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  /* KPI tiles */
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-bottom:12px}
+  .ktile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+  .ktile .kk{font-size:11px;color:var(--muted);font-weight:600}
+  .ktile .kv{font-size:23px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .ktile .ks{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* grouped row list */
+  .grp{margin-top:16px}
+  .grp-h{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;margin-bottom:8px}
+  .grp-h span{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .rowtbl{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .rhead,.rrow{display:grid;grid-template-columns:minmax(0,1fr) 128px 140px 150px 48px;align-items:center;gap:12px;padding:11px 16px}
+  .rhead{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--surface-2)}
+  .rhead span:nth-child(n+2),.rrow>div:nth-child(n+2){text-align:right}
+  .rrow{border-top:1px solid var(--line)}
+  .rrow:hover{background:color-mix(in oklab,var(--accent) 4%,var(--surface))}
+  .rrow.closed{opacity:.5}
+  .rprod{display:flex;align-items:center;gap:11px;min-width:0}
+  .rthumb{position:relative;width:54px;height:54px;flex:none;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface-2);cursor:pointer;padding:0}
+  .rthumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .rthumb .rph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--muted);font-size:16px}
+  .rthumb .rdel{position:absolute;right:0;top:0;background:rgba(190,30,60,.92);color:#fff;font-size:10px;line-height:1;padding:2px 3px;border-bottom-left-radius:6px}
+  .rinfo{min-width:0}
+  .rname{font-size:13px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+  .rfull{font-size:16px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .rfull.strike{text-decoration:line-through;color:var(--muted);font-weight:500}
+  .rnow{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .rsave{font-variant-numeric:tabular-nums}
+  .ract{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+  .rcopy{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .rcopy:hover{border-color:var(--ink-2)} .rcopy.done{background:color-mix(in oklab,var(--good) 16%,var(--surface));color:var(--good);border-color:transparent}
+  .rhide{border:1.5px solid var(--line-2);background:var(--surface);color:var(--muted);border-radius:8px;width:30px;height:30px;font-size:13px;cursor:pointer;flex:none}
+  .rhide:hover{border-color:var(--ink-2);color:var(--ink)}
+  @media(max-width:760px){ .grp{overflow-x:auto} .rowtbl{min-width:680px} }
+
+  /* create-promo composer */
+  .compbody{display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:auto}
+  .compleft{padding:16px 18px;border-right:1px solid var(--line)}
+  .compright{padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+  .complbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:9px}
+  .crow{display:grid;grid-template-columns:1fr 74px;gap:8px;margin-bottom:8px}
+  .crow select,.crow input,.cf input,.cf select{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px;width:100%}
+  .cf select{font-weight:700}
+  .cf{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink-2);font-weight:600}
+  .cprev{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);min-height:70px;margin-bottom:4px}
+  .cprevcard{display:flex;gap:11px;align-items:center;padding:11px}
+  .cprevcard img{width:58px;height:58px;object-fit:cover;border-radius:9px;flex:none;background:#fff}
+  .cprevcard .cph{width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#fff;color:var(--muted);flex:none}
+  .cpn{font-size:13px;font-weight:700;line-height:1.3}
+  .cpp{font-size:18px;font-weight:800;margin-top:3px} .cpp s{font-size:13px;font-weight:400}
+  .cadd{border:0;border-radius:10px;background:var(--accent);color:#fff;font:inherit;font-size:13.5px;font-weight:800;padding:10px;cursor:pointer;margin-top:4px}
+  .cadd:hover{opacity:.92}
+  /* composer centered on screen (symmetric) — uses the standard .modal centering */
+  #composer .sheet{box-shadow:0 18px 60px rgba(0,0,0,.28)}
+  /* wizard */
+  .wizprog{display:flex;gap:6px;padding:12px 18px 4px}
+  .wizprog .wstep{flex:1;height:5px;border-radius:999px;background:var(--line-2);transition:.15s}
+  .wizprog .wstep.on{background:var(--accent)}
+  .wizprog .wstep.done{background:var(--accent);opacity:.5}
+  .wizbody{flex:1;min-height:0;overflow-y:auto;padding:14px 18px}
+  .wizfoot{display:flex;gap:10px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+  .wizbtn-back{min-width:120px}
+  .wizbtn-next{flex:1;justify-content:center;font-size:15px;padding:11px}
+  .wsel{display:flex;flex-direction:column;gap:8px}
+  .wprod{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line-2);border-radius:12px;padding:8px 10px;cursor:pointer;transition:all .1s}
+  .wprod.on{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 8%,var(--surface))}
+  .wprod .wimg{width:44px;height:44px;border-radius:9px;background:var(--surface-2);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid var(--line)}
+  .wprod .wnm{flex:1;min-width:0;font-size:13.5px;font-weight:700}
+  .wprod .wqty{display:flex;align-items:center;gap:5px}
+  .wprod .wqty button{width:27px;height:27px;border-radius:7px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer;line-height:1}
+  .wprod .wqty input{width:40px;text-align:center;border:1.5px solid var(--line-2);border-radius:7px;padding:5px 2px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
+  .wcheck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+  .wprod.on .wcheck{background:var(--accent);border-color:var(--accent)}
+  .wf{display:block;margin-bottom:14px}
+  .wf>span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .wf input,.wf select{width:100%;border:1.5px solid var(--line-2);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:var(--surface);color:var(--ink)}
+  .wgift{display:flex;align-items:center;gap:12px;margin-top:2px}
+  .wgift img{width:62px;height:62px;border-radius:11px;object-fit:cover;border:1px solid var(--line)}
+  .wgift .ph{width:62px;height:62px;border-radius:11px;border:1.5px dashed var(--line-2);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--muted)}
+  .wbig{font-size:24px;font-weight:800;margin-top:4px}.wbig s{font-size:15px;font-weight:400}
+  .gwpimg{width:22px;height:22px;border-radius:5px;object-fit:cover;border:1px solid var(--line);vertical-align:middle}
+  .cgrid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cbody2{display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:0;overflow:hidden}
+  .ccol{padding:14px 18px;overflow-y:auto}
+  .ccol:first-child{border-right:1px solid var(--line)}
+  @media(max-width:720px){ .cbody2{grid-template-columns:1fr;overflow-y:auto} .ccol{overflow:visible} .ccol:first-child{border-right:0;border-bottom:1px solid var(--line)} }
+  .crow2{display:flex;gap:7px;align-items:center;margin-bottom:8px}
+  .crow2 select,.crow2 .mtext{flex:1;min-width:0;border:1.5px solid var(--line-2);border-radius:9px;padding:9px 10px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+  .crow2 .cq{width:54px;text-align:center;border:1.5px solid var(--line-2);border-radius:9px;padding:9px 3px;font:inherit;font-size:14px;background:var(--surface);color:var(--ink)}
+  .crow2 .rx{border:0;background:var(--surface-2);color:var(--muted);border-radius:8px;width:30px;height:36px;cursor:pointer;flex:none;font-size:13px}
+  .caddbtns{display:flex;gap:8px;margin-top:4px}
+  #composer .sheet{position:relative}
+  .selrow2{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line-2);border-radius:11px;padding:6px 8px;margin-bottom:8px}
+  .selrow2 .wimg{width:42px;height:42px;border-radius:8px;overflow:hidden;background:var(--surface-2);flex:none;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .selrow2 .wimg img{width:100%;height:100%;object-fit:cover}
+  .selrow2 .snm{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .selrow2 .cq{width:48px;text-align:center;border:1.5px solid var(--line-2);border-radius:8px;padding:7px 3px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
+  .selrow2 .rx{border:0;background:var(--surface-2);color:var(--muted);border-radius:8px;width:28px;height:32px;cursor:pointer;flex:none}
+  .pkov{position:absolute;inset:0;background:var(--surface);z-index:5;display:flex;flex-direction:column;border-radius:16px}
+  .pkhead{display:flex;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .pkgrid{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-content:start}
+  .pkcard{width:150px;flex:none;border:1.5px solid var(--line-2);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--surface);transition:.1s;position:relative}
+  .pkcard:hover{border-color:var(--accent)}
+  .pkcard.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 35%,transparent)}
+  .pkimg{position:relative;width:100%;padding-top:100%;background:var(--surface-2);overflow:hidden}
+  .pkimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pkimg .pkemoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--muted)}
+  .pknm{font-size:11px;font-weight:700;line-height:1.25;padding:6px 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:33px}
+  .pkchk{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .pkfoot{padding:12px 16px;border-top:1px solid var(--line)}
+  .pklbl{font-size:9.5px;font-weight:800;color:var(--muted);padding:0 7px 2px}
+  .pkopts{display:flex;flex-wrap:wrap;gap:4px;padding:0 7px 8px}
+  .pkopt{border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:7px;padding:3px 7px;font:inherit;font-size:10px;font-weight:700;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pkopt.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  @media(max-width:640px){ .compbody{grid-template-columns:1fr} .compleft{border-right:0;border-bottom:1px solid var(--line)} }
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:12px}
+  .sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;width:100%;max-width:1480px;height:94vh;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+  .sheet .sh-top{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .sheet .sh-top b{font-size:15px}
+  .sheet .sh-top .who{font-size:12px;color:var(--muted);flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srch{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:9px;padding:7px 11px;font:inherit;font-size:13px;min-width:180px}
+  .xbtn{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;width:30px;height:30px;font-size:16px;cursor:pointer;color:var(--muted)}
+  .sh-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 16px;border-bottom:1px solid var(--line)}
+  .sh-tabs button{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .sh-tabs button.on{background:var(--accent);color:#fff;border-color:transparent}
+  .sh-tabs button span{opacity:.7;font-size:11px}
+  .sh-tabs .sh-hint{margin-left:auto;font-size:11px;color:var(--muted)}
+  .sh-foot{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line);font-size:12.5px}
+  .sh-foot button{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:9px;padding:6px 14px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .sh-foot button:hover:not(:disabled){border-color:var(--ink-2)}
+  .sh-foot button:disabled{opacity:.4;cursor:default}
+  .sh-foot .pg{color:var(--muted);font-weight:600;min-width:120px;text-align:center}
+  .pgrid{overflow-y:auto;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;align-content:start}
+  .pitem{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:border-color .1s,transform .1s,box-shadow .1s}
+  .pitem:hover{box-shadow:0 8px 20px -12px rgba(0,0,0,.35)}
+  .pitem.off{opacity:.5}
+  .pitem .ph{width:100%;aspect-ratio:1/1;background:#fff;cursor:pointer;position:relative;flex:none}
+  .pitem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pitem .ph:hover{box-shadow:inset 0 0 0 3px var(--accent)}
+  .pitem .pn{font-size:11.5px;line-height:1.35;padding:7px 9px 4px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+  .pitem .tgl{margin:0 8px 8px;border:1px solid var(--line-2);border-radius:8px;padding:6px 0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;background:var(--surface)}
+  .pitem .tgl.on{background:color-mix(in oklab,var(--good) 15%,var(--surface));color:var(--good);border-color:transparent}
+  .pitem .tgl.offb{background:color-mix(in oklab,#64748b 15%,var(--surface));color:var(--ink-2);border-color:transparent}
+  .btnghost{border:1.5px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .btnghost:hover{border-color:var(--ink-2)}
+  .btnghost.on{background:var(--accent);color:#fff;border-color:transparent}
+
+  /* full table */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line-2);border-radius:14px;margin-top:16px;background:var(--surface)}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;white-space:nowrap}
+  th,td{border:1px solid var(--line);padding:10px 15px;text-align:right;font-variant-numeric:tabular-nums}
+  th{font-weight:800;font-size:13px;color:var(--ink);background:var(--surface-2)}
+  td.l,th.l{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+  th.l{background:var(--surface-2);z-index:2}
+  tr:hover td{background:color-mix(in oklab,var(--accent) 5%,var(--surface))}
+  td.cheap{font-weight:800;color:var(--good)}
+  /* main-basket row stands out; its options nest beneath */
+  tr.mainrow td{border-top:2px solid var(--line-2)}
+  tr.optlabel td{background:var(--surface-2);font-weight:800;font-size:12px;color:var(--muted);padding:5px 15px;letter-spacing:.2px}
+  tr.subrow td{background:color-mix(in oklab,var(--accent) 4%,var(--surface))}
+  tr.subrow td.l{background:color-mix(in oklab,var(--accent) 4%,var(--surface))}
+  tr.subrow:hover td{background:color-mix(in oklab,var(--accent) 9%,var(--surface))}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="sbrand"><span class="slogo">▦</span><div><div class="stt">โปรโมชัน</div><div class="sss">Terry Perfect</div></div></div>
+  <div class="sidesec">แบรนด์</div>
+  <a class="sitem on" href="promo-board.html"><span class="sic" style="background:#2563eb"></span>Terry</a>
+  <a class="sitem" href="promo-catalog.html?brand=benutra"><span class="sic" style="background:#16a34a"></span>Benutra</a>
+  <a class="sitem" href="promo-catalog.html?brand=gala"><span class="sic" style="background:#e11d48"></span>Gala</a>
+  <div class="sidesec">โปรโมชัน</div>
+  <a class="sitem on" href="promo-board.html"><span class="semoji">🏷️</span>บอร์ดราคาโปรฯ</a>
+  <button class="sitem" type="button" onclick="openComposer('promo')"><span class="semoji">➕</span>สร้าง / บันทึกโปรฯ</button>
+  <div class="sidefoot"><a class="back" href="./">‹ หน้าหลัก</a></div>
+</aside>
+<div class="wrap">
+  <div class="head">
+    <a class="back" href="./" style="display:inline-flex;align-items:center;margin-bottom:8px;font-weight:700">‹ กลับหน้าหลัก</a>
+    <h1><span class="dot"></span>โปรโมชัน Terry</h1>
+    <span class="muted" style="font-size:12px">ราคาโปรแต่ละแคมเปญ · อ่านสดจาก Master Promotion Plan + Promotion TT (รูปสินค้าแมพอัตโนมัติ)</span>
+    <select id="monthSel" class="monthsel hidden" title="เลือกเดือนของโปรโมชัน"></select>
+  </div>
+  <p class="sub" id="sub">เลือกแคมเปญเพื่อดูราคาโปรของแต่ละรายการ · ลากตะกร้าไปวางบนอีกตะกร้าเพื่อรวมเป็น “ตัวเลือก” ใต้ตะกร้าหลัก</p>
+  <div class="msg" id="msg">กำลังโหลดข้อมูลโปรโมชัน…</div>
+
+  <div id="result" hidden>
+    <div class="toprow">
+      <div class="chips" id="camps"></div>
+      <input class="srch main-srch" id="mainSrch" placeholder="ค้นหาสินค้า เช่น 50ml, สลีปปิ้ง">
+    </div>
+
+    <div class="ctrls">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="tog" id="typeTog">
+          <button data-t="all" class="on">ทั้งหมด</button>
+          <button data-t="single">ชิ้นเดียว</button>
+          <button data-t="set">เซ็ต/ตะกร้า</button>
+        </div>
+        <button class="btnghost" id="hiddenBtn" title="แสดง/ซ่อนตะกร้าที่ปิดไว้">👁 ที่ปิดไว้ <span id="hiddenCount"></span></button>
+        <button class="btnghost" id="newBasket" style="border-color:var(--accent);color:var(--accent)">🧺 สร้างตะกร้า</button>
+        <button class="btnghost" id="newPromo" style="border-color:var(--accent);color:var(--accent)">🏷️ สร้างโปรโมชัน</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btnghost" id="exportBtn" title="คัดลอกรูปที่เลือกไปฝังถาวร">💾 รูปที่เลือก <span id="imgCount"></span></button>
+        <div class="tog" id="viewTog">
+          <button data-v="cards" class="on">รายการ</button>
+          <button data-v="table">ตารางเต็มทุกแคมเปญ</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cards"></div>
+    <div id="table" class="hidden"></div>
+  </div>
+</div>
+</div>
+
+<!-- create-promo modal (single page) -->
+<div class="modal hidden" id="composer">
+  <div class="sheet" style="max-width:1000px;height:auto;max-height:92vh">
+    <div class="sh-top"><b id="compTitle">สร้างโปรโมชัน</b><span class="who" id="compSub">เลือก/กรอกสินค้า → ตั้งราคา → เพิ่มลงบอร์ด</span><button class="xbtn" id="compX">✕</button></div>
+    <div class="compmodes" id="compModes">
+      <button type="button" data-cm="promo" class="on">🏷️ สร้างโปรโมชัน</button>
+      <button type="button" data-cm="basket">🧺 ตะกร้า / เซ็ต</button>
+      <button type="button" data-cm="record">🗓️ บันทึกช่วงโปร (ปฏิทิน)</button>
+    </div>
+    <div class="cbody2" id="compBody"><div class="ccol" id="ccolL"></div><div class="ccol" id="ccolR"></div></div>
+    <div id="compRec" class="hidden" style="height:72vh;padding:0 16px 14px"><iframe id="recFrame2" title="บันทึกช่วงโปร" style="width:100%;height:100%;border:0;border-radius:12px;display:block"></iframe></div>
+    <div class="wizfoot" id="compFoot"><button class="cadd wizbtn-next" id="cAdd">➕ เพิ่มลงบอร์ด</button></div>
+  </div>
+</div>
+
+<!-- image picker modal -->
+<div class="modal hidden" id="picker">
+  <div class="sheet">
+    <div class="sh-top">
+      <b>เลือกรูปสินค้า</b>
+      <span class="who" id="pickFor"></span>
+      <input class="srch" id="pickSrch" placeholder="ค้นหาชื่อสินค้า…">
+      <label class="btnghost" for="pickUpload" style="border-color:var(--accent);color:var(--accent);white-space:nowrap">⬆ อัปโหลดจากเครื่อง</label>
+      <input id="pickUpload" type="file" accept="image/*" class="hidden">
+      <button class="xbtn" id="pickX">✕</button>
+    </div>
+    <div class="sh-tabs" id="pickTabs">
+      <button data-f="on" class="on">เปิด <span id="cntOn"></span></button>
+      <button data-f="off">ปิด <span id="cntOff"></span></button>
+      <button data-f="all">ทั้งหมด <span id="cntAll"></span></button>
+      <span class="sh-hint">กดรูปเพื่อเลือก · กดปุ่มใต้รูปเพื่อเปิด/ปิด</span>
+    </div>
+    <div class="pgrid" id="pickGrid"></div>
+    <div class="sh-foot" id="pickFoot"></div>
+  </div>
+</div>
+
+<!-- record-promo popup (embeds the บันทึกโปรโมชัน tool — no page navigation) -->
+<div class="modal hidden" id="recModal">
+  <div class="sheet" style="max-width:1120px;width:96vw;height:92vh;padding:0;overflow:hidden">
+    <div class="sh-top" style="padding:10px 14px"><b>🗓️ บันทึกโปรโมชัน</b><span class="who">บันทึกช่วงโปรแต่ละแบรนด์ — ไปขึ้นเป็นแถบบนกราฟ GMV</span><button class="xbtn" id="recX">✕</button></div>
+    <iframe id="recFrame" title="บันทึกโปรโมชัน" style="width:100%;height:calc(92vh - 48px);border:0;display:block"></iframe>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function openRecord(){ const fr=document.getElementById('recFrame'); if(!fr.getAttribute('src')) fr.setAttribute('src','index.html?tool=promos&embed=1'); document.getElementById('recModal').classList.remove('hidden'); }
+function closeRecord(){ document.getElementById('recModal').classList.add('hidden'); }
+document.getElementById('recX').addEventListener('click',closeRecord);
+document.getElementById('recModal').addEventListener('click',e=>{ if(e.target.id==='recModal')closeRecord(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeRecord(); });
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=Number(String(v==null?'':v).replace(/[,฿\s]/g,''));return isNaN(n)?0:n;};
+const fmt=v=>v>0?v.toLocaleString('th-TH'):'—';
+// Shopee serves a light 320px thumbnail when the file id ends with "_tn" — use it for grids
+const thumbUrl=s=>(/(cf\.shopee|susercontent)/i.test(s)&&/\/file\//.test(s)&&!/_tn(\?|$)/.test(s))?s+'_tn':s;
+// <img> that tries the thumbnail, falls back to the full image on error
+const imgTag=(src,cls,eager)=>`<img class="${cls||''}" src="${esc(thumbUrl(src))}" data-full="${esc(src)}" ${eager?'':'loading="lazy"'} onerror="if(this.src!==this.dataset.full){this.src=this.dataset.full}">`;
+function parseCSV(t){const R=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const h=t[i];if(q){if(h==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=h}else{if(h==='"')q=true;else if(h===','){r.push(c);c=""}else if(h==='\n'){r.push(c);R.push(r);r=[];c=""}else if(h==='\r'){}else c+=h}}if(c!==""||r.length){r.push(c);R.push(r)}return R}
+
+const PROMO_SHEET='1A9zb0Duv4xj8-JGflSgbtD2NhpoO9Xa4sAgMWyrcfyc';   // Terry Promotion&Budget plan 2026 → "Master Promotion Plan" tab (SET components SKU1..5+QTY · Name · SKU · ราคาเต็ม · AWO · Double Day · Mid Month · Pay Day · flash sale CEO live)
+const GID_MASTER=280317179;                          // Master Promotion Plan tab — real baskets with component columns
+const COVER_SHEET='1Omn_T1Y3UUnP9d5IcVXnhL2TsXD9AI3IB3A80IUoKqY';
+const COVER_TABS=[720887439,919830494];            // Terry tiktok, Terry Shopee (code→image)
+// Terry single-product images (from the "Terry" image tab, gid=455187715): master product name → TikTok Product ID.
+// The image itself is resolved LIVE from the cover sheet by this Product ID. Only single products are overridden;
+// sets and custom/other-month promos are untouched (the Master plan loads one month at a time).
+const TERRY_SINGLE_PID={
+  'กันแดดหนมปัง20ml':'1731186913826539668',  // (กันแดดหนมปัง) Watery Bomb 20 ml.
+  'กันแดดหนมปัง50ml':'1730139596818057364',  // (กันแดดหนมปังไซส์ใหญ่) Watery Bomb 50 ml.
+  'กันแดดแรปผิว':'1732916914711266452',       // UV Defense Double Shield
+  'กันแดดโทนอัพ':'1735176679486424212',       // (กันแดดฟ้าโทนอัพ) Tone Up Routine
+  'ลิปบาล์ม01':'1731284818143709332',         // (ลิปบาล์ม) Moisture Blend Retinoid Lip Balm
+  'ลิปบาล์ม02':'1731284818143709332',
+  'ลิปบาล์ม03':'1731284818143709332',
+  'สลีปปิ้งมาสก์':'1731773966167869588',       // (สลีปปิ้งมาส์ก) Recovery Cloud Sleeping Mask
+  'serum':'1731186904519575700',              // เซรั่ม
+};
+async function csvTab(id,gid){ const t=await (await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=csv&gid=${gid}&cb=${Date.now()}`)).text(); return t.trim().startsWith('<')?[]:parseCSV(t); }
+const normSku=s=>String(s||'').toUpperCase().replace(/\s+/g,'');
+const normNm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
+const firstHttp=row=>{ for(let i=1;i<row.length;i++){ const v=String(row[i]||'').trim(); if(/^https?:\/\//.test(v)) return v; } return ''; };
+// platform product links — synced from the product master (catalog-links.json). Exact link when the
+// product code is found (TikTok also uses the basket's Product ID); otherwise a platform search.
+const LINKS_BRAND='Terry', SHOP_ID='973865329';
+let LINKS=null;
+const normL=s=>String(s||'').toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9ก-๙]/g,'');
+function platTags(name,pid){ const L=(LINKS&&LINKS[LINKS_BRAND])||{tiktok:{},shopee:{},lazada:{}}; const n=normL(name); const q=encodeURIComponent(String(name||'').slice(0,70));
+  let tkC=L.tiktok[n]||pid||'', spC=L.shopee[n]||'', lzC=L.lazada[n]||'';
+  if((!spC||!lzC)&&pid){ for(const k in (L.tiktok||{})){ if(String(L.tiktok[k])===String(pid)){ spC=spC||L.shopee[k]||''; lzC=lzC||L.lazada[k]||''; break; } } }   // pid → product name → Shopee/Lazada code
+  const tk=tkC?`https://shop.tiktok.com/view/product/${tkC}`:`https://www.tiktok.com/search?q=${q}`;
+  const sp=spC?`https://shopee.co.th/product/${SHOP_ID}/${spC}`:`https://shopee.co.th/search?keyword=${q}`;
+  const lz=lzC?`https://www.lazada.co.th/products/-i${lzC}.html`:`https://www.lazada.co.th/catalog/?q=${q}`;
+  const a=(cls,ex,href,lab)=>`<a class="plat ${cls}${ex?' exact':''}" href="${href}" target="_blank" rel="noopener" title="เปิดบน ${lab}${ex?'':' (ค้นหา)'}" onclick="event.stopPropagation()">${lab}</a>`;
+  return `<div class="plats">${a('tk',!!tkC,tk,'TikTok')}${a('sp',!!spC,sp,'Shopee')}${a('lz',!!lzC,lz,'Lazada')}</div>`; }
+// campaign columns are offsets from the "Name" column (base)
+const CAMP=[
+  {k:'AWO',               c:'#8b5cf6', off:3, hint:'ราคาปกติ'},
+  {k:'Double Day',        c:'#0ea5e9', off:4, hint:'5–10'},
+  {k:'Mid Month (14-16)', c:'#f59e0b', off:5, hint:'14–16'},
+  {k:'Pay Day',           c:'#10b981', off:6, hint:'25–31'},
+  {k:'flash sale CEO live',c:'#ef4444', off:7, hint:'ไลฟ์'},
+];
+// user-added campaigns (เผื่อมีโปรแทรก) — name+color only, no sheet column; price มาจากที่ตั้งต่อตะกร้า
+const CAMP_PALETTE=['#ec4899','#14b8a6','#6366f1','#f97316','#84cc16','#06b6d4','#a855f7','#eab308','#db2777','#0891b2'];
+let CUSTOM_CAMP=[]; // [{k,c}] (localStorage 'promoCamps')
+function loadCamps(){ try{CUSTOM_CAMP=JSON.parse(localStorage.getItem('promoCamps')||'[]')}catch{CUSTOM_CAMP=[]} if(!Array.isArray(CUSTOM_CAMP))CUSTOM_CAMP=[]; }
+function saveCamps(){ try{localStorage.setItem('promoCamps',JSON.stringify(CUSTOM_CAMP))}catch{} }
+const allCamps=()=>[...CAMP, ...CUSTOM_CAMP];                       // built-in + custom (for UI)
+const isCustomCamp=k=>CUSTOM_CAMP.some(c=>c.k===k);
+function addCamp(){ const name=(prompt('ชื่อหัวข้อโปรใหม่ (เช่น 11.11, Payday พิเศษ, Flash เสริม)')||'').trim(); if(!name)return;
+  if(allCamps().some(c=>c.k===name)){ alert('มีหัวข้อนี้อยู่แล้ว'); return; }
+  const used=new Set(allCamps().map(c=>c.c)); const col=CAMP_PALETTE.find(c=>!used.has(c))||CAMP_PALETTE[CUSTOM_CAMP.length%CAMP_PALETTE.length];
+  CUSTOM_CAMP.push({k:name,c:col}); saveCamps(); SEL=name; renderChips(); renderCards(); }
+function removeCamp(k){ if(!isCustomCamp(k))return; if(!confirm('ลบหัวข้อโปร "'+k+'" ?\n(ตะกร้าที่อยู่ในโปรนี้จะกลับไป AWO)'))return;
+  CUSTOM_CAMP=CUSTOM_CAMP.filter(c=>c.k!==k); saveCamps();
+  Object.keys(ASSIGN).forEach(u=>{ if(ASSIGN[u]&&ASSIGN[u][k]!=null){ delete ASSIGN[u][k]; if(!Object.keys(ASSIGN[u]).length) delete ASSIGN[u]; } }); saveAssign();
+  if(SEL===k)SEL='AWO'; renderChips(); renderCards(); }
+let ITEMS=[], SEL=CAMP[0].k, TYPE='all', VIEW='cards', SRCH='';
+
+// ---- month dimension: keep each month's promos separate ----
+const MTH_ABBR={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const MTH_TH=['','มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const monthKey=(y,m)=>y+'-'+String(m).padStart(2,'0');
+const monthLabel=key=>{ const [y,m]=String(key).split('-').map(Number); return (MTH_TH[m]||key)+' '+y; };
+let MONTH='', SHEET_MONTH='';
+const availMonths=()=>[...new Set(ITEMS.map(it=>it.month).filter(Boolean))].sort();
+
+// user-picked product images. PROMO_IMG = baked defaults (for permanent/public images);
+// localStorage holds this device's picks and overrides. Keyed by product name.
+const PROMO_IMG = {};
+let IMG={}, CAT=null, pickKey=null;
+// picker library curation: mark catalog images เปิด/ปิด + filter (per-device)
+let pickFilter='on', PST={}, pickPage=1; const PAGE_SIZE=40;
+function loadPST(){ try{PST=JSON.parse(localStorage.getItem('promoPickStatus')||'{}')}catch{PST={}} }
+function savePST(){ try{localStorage.setItem('promoPickStatus',JSON.stringify(PST))}catch{} }
+const pstKey=p=>String(p.code||p.image);
+const isOn=p=>PST[pstKey(p)]!=='off';
+const imgKey=it=>it.uid||it.name;   // unique per row (duplicate names must not share state)
+// ── live cover maps (straight from the TikTok/Shopee cover tabs) — Product ID & image come from the sheet,
+// so no Product IDs are hard-coded: a product's image/ID stay correct even when the team edits the sheet. ──
+let COVER_PID=new Map();   // Product ID → image URL
+let COVER_NAME=[];         // [{k, pid, img}] — name-keyed, for products whose SKU→ID link is missing/stale
+const IMG_ALIAS=[['serum','เซรั่ม'],['moist','มอยส'],['sleeping','มาส'],['mask','มาส'],['sunscreen','กันแดด']];
+const nkImg=s=>String(s||'').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/terry|เทอร์รี่|official|store/g,'').replace(/[^a-z0-9ก-๙]/g,'');
+function coverMatchByName(name){ if(!COVER_NAME.length)return null; const k=nkImg(name); if(!k)return null;
+  const keys=[k]; for(const[en,th]of IMG_ALIAS){ if(k.includes(en)&&!keys.includes(k.replace(en,th))) keys.push(k.replace(en,th)); }
+  for(const kk of keys){ const ex=COVER_NAME.find(r=>r.k===kk&&r.img); if(ex)return ex; }               // exact
+  let best=null; for(const kk of keys){ for(const r of COVER_NAME){ if(r.img&&r.k&&(r.k.includes(kk)||kk.includes(r.k))){ if(!best||r.k.length>best.k.length)best=r; } } }  // longest overlap
+  return best; }
+const coverImgByName=name=>{ const m=coverMatchByName(name); return m?m.img:''; };
+// fallback image resolver — when the cover sheet has no image for a product, reuse that product's OWN
+// image from the local catalog (catalog-terry.json) matched by TikTok Product ID or by name (via
+// catalog-links.json); and for a set with no image of its own, show its lead component's image.
+// Every image here is a real product image from the sheet/catalog — nothing invented.
+const _catImgCache=new Map();
+function catalogImg(name,pid){
+  const ck=(pid||'')+'|'+(name||''); if(_catImgCache.has(ck))return _catImgCache.get(ck);
+  let out=''; const CL=CAT||[];
+  if(CL.length){
+    const L=(LINKS&&LINKS[LINKS_BRAND])||null;
+    const byCode=o=>{ if(!o)return''; const s=String(o); for(const c of CL){ if(String(c.code)===s&&c.image) return c.image; } return''; };
+    out=byCode(pid);                                                       // 1) pid used directly as a catalog code
+    if(!out&&L){ const n=normL(name); for(const plat of ['shopee','lazada','tiktok']){ const im=byCode(L[plat]&&L[plat][n]); if(im){out=im;break;} } }   // 2) name → code → image
+    if(!out&&L&&pid){ let nm=''; for(const[k,v]of Object.entries(L.tiktok||{})){ if(String(v)===String(pid)){nm=k;break;} } if(nm){ for(const plat of ['shopee','lazada']){ const im=byCode(L[plat]&&L[plat][nm]); if(im){out=im;break;} } } }   // 3) pid → tiktok name → other-platform code → image
+  }
+  _catImgCache.set(ck,out); return out;
+}
+const firstPartImg=it=>{ if(!it.parts)return''; for(const p of it.parts){ if(p.img)return p.img; } for(const p of it.parts){ const im=catalogImg(p.name,''); if(im)return im; } return ''; };
+const displayImg=it=>IMG[imgKey(it)]||it.autoImg||(it.isSet?'':coverImgByName(it.name))||catalogImg(it.name,it.pid)||(it.isSet?firstPartImg(it):'')||'';   // manual override → sheet cover(ID) → sheet cover(name) → catalog fallback → set's lead-item image
+// hidden promo baskets (ปิดตะกร้าโปร) — per device
+let PHID={}, showHidden=false;
+function loadPHID(){ try{PHID=JSON.parse(localStorage.getItem('promoHidden')||'{}')}catch{PHID={}} }
+function savePHID(){ try{localStorage.setItem('promoHidden',JSON.stringify(PHID))}catch{} }
+const isHidden=it=>!!PHID[imgKey(it)];
+// user-created promos (per device)
+let CUSTOM=[], COMPBASE=[];
+function loadCustom(){ try{CUSTOM=JSON.parse(localStorage.getItem('promoCustom')||'[]')}catch{CUSTOM=[]} if(!Array.isArray(CUSTOM))CUSTOM=[]; }
+function saveCustom(){ try{localStorage.setItem('promoCustom',JSON.stringify(CUSTOM))}catch{} }
+function loadImg(){ let ls={}; try{ls=JSON.parse(localStorage.getItem('promoImgTerry')||'{}')}catch{} IMG={...PROMO_IMG,...ls}; }
+function saveImg(){ const ls={}; for(const k in IMG){ if(IMG[k]!==PROMO_IMG[k]) ls[k]=IMG[k]; } try{localStorage.setItem('promoImgTerry',JSON.stringify(ls))}catch{} updateCount(); }
+function updateCount(){ const n=Object.keys(IMG).filter(k=>IMG[k]).length; $('#imgCount')&&($('#imgCount').textContent=n?'('+n+')':''); }
+function rerender(){ VIEW==='cards'?renderCards():renderTable(); }
+
+async function load(){
+  // pull the promo plan (Sheet 1) + the Terry cover tabs (Sheet 2, code→image) together (all live)
+  const [gM,...covG]=await Promise.all([ csvTab(PROMO_SHEET,GID_MASTER), ...COVER_TABS.map(gid=>csvTab(COVER_SHEET,gid)) ]);
+  if(!gM.length) throw new Error('อ่านชีตไม่ได้ (ตรวจการแชร์)');
+  // cover tabs now carry a "SKU ของผู้ขาย" (seller SKU) column that matches Sheet 1's SKU exactly →
+  // build: seller SKU → {img,pid} (primary match), TikTok Product ID → img, and name → img (fallback)
+  const cover=new Map(), coverBySku=new Map(); COVER_NAME=[];
+  for(const g of covG){ if(!g.length)continue;
+    const Hc=g[0]; const skuC=Hc.findIndex(c=>/SKU\s*ของผู้ขาย/i.test(String(c))); const imgC=Hc.findIndex(c=>/ภาพ/.test(String(c))); const varC=Hc.findIndex(c=>/ตัวเลือกสินค้า/.test(String(c)));
+    for(let i=1;i<g.length;i++){ const row=g[i]; const code=String(row[0]||'').trim(); const nm=String(row[1]||'').trim();
+      const img=(imgC>=0?String(row[imgC]||'').trim():'')||firstHttp(row); if(!/^https?:\/\//.test(img))continue;
+      const pid=/^\d{10,}$/.test(code)?code:''; const variant=varC>=0?String(row[varC]||'').trim():'';
+      if(code&&!cover.has(code)) cover.set(code,img);
+      const ssku=skuC>=0?normSku(row[skuC]):''; if(ssku&&!coverBySku.has(ssku)) coverBySku.set(ssku,{img,pid,variant});
+      COVER_NAME.push({ k:nkImg(nm), pid, img }); } }
+  COVER_PID=cover;
+  // Sheet 1 rows (the display data)
+  const hr=gM.findIndex(r=>r.includes('Name')&&r.some(c=>/ราคาเต็ม/.test(c)));
+  if(hr<0) throw new Error('ไม่พบหัวตาราง (Name / ราคาเต็ม)');
+  const H=gM[hr], base=H.indexOf('Name');
+  // the Product-ID column (matches Sheet 2) — match by header only (avoid the "TikTok Price" column)
+  let pidCol=H.findIndex(c=>/product\s*id|รหัส\s*tiktok|รหัสสินค้า/i.test(String(c)));
+  // SET-component columns: SKU1..SKU5 each followed by its QTY (contents of each basket) → รายการในตะกร้า
+  const compCols=[]; for(let c=0;c<base;c++){ if(/^SKU\s*\d+$/i.test(String(H[c]||'').trim())){ const qn=/qty|จำนวน/i.test(String(H[c+1]||''))?c+1:-1; compCols.push({nameCol:c, qtyCol:qn}); } }
+  const partImg=nm=>{ const cm=coverMatchByName(nm); if(cm&&cm.img)return cm.img; const pid=TERRY_SINGLE_PID[normNm(nm)]; if(pid&&COVER_PID.get(pid))return COVER_PID.get(pid); return ''; };
+  SHEET_MONTH = monthKey(new Date().getFullYear(), new Date().getMonth()+1);
+  const occ=new Map();   // disambiguate duplicate (name|sku) rows so each gets a unique uid
+  for(let i=hr+1;i<gM.length;i++){const r=gM[i];const name=String(r[base]||'').trim();if(!name||name==='Name')continue;
+    const prices={}; CAMP.forEach(cp=>prices[cp.k]=num(r[base+cp.off]));
+    const full=num(r[base+2]); const sku=String(r[base+1]||'').trim();
+    // basket contents from the SKU1..5 component columns (name + qty + image)
+    const parts=[]; for(const cc of compCols){ const pn=String(r[cc.nameCol]||'').trim(); if(!pn)continue; const q=cc.qtyCol>=0?(num(r[cc.qtyCol])||1):1; parts.push({name:pn, qty:q, img:partImg(pn)}); }
+    // basket/set if it has >1 component, or the name shows a bundle (+, x2, x3)
+    const isSet = parts.length>1 || /\+|x\s*\d|เซ็ต|ตะกร้า/i.test(name);
+    // image match: seller SKU (exact, works for singles AND baskets) → optional "รหัส TikTok" col → name fallback
+    const bySku = coverBySku.get(normSku(sku));
+    let pid = (bySku&&bySku.pid) || (pidCol>=0 ? String(r[pidCol]||'').trim() : '');
+    if(!/^\d{10,}$/.test(pid)) pid = (bySku&&bySku.pid) || '';
+    const cm = (!bySku && !isSet) ? coverMatchByName(name) : null;
+    if(!pid && cm&&cm.pid) pid=cm.pid;
+    if(!pid && !isSet) pid = TERRY_SINGLE_PID[normNm(name)]||'';
+    const autoImg = (bySku&&bySku.img) || (pid && cover.get(pid)) || (cm&&cm.img) || '';
+    const variant = (bySku&&bySku.variant) || '';   // ตัวเลือกย่อย label (ตัวเลือกสินค้า from Sheet 2)
+    const gpid = (bySku&&bySku.pid) || '';           // group ONLY by exact seller-SKU listing (never fuzzy name → no mis-group)
+    const bk=name+'|'+sku; const n=occ.get(bk)||0; occ.set(bk,n+1); const uid=bk+'|'+n;
+    ITEMS.push({ uid, name, sku, full, prices, tiktok:0, gwp:'', remark:'', isSet, pid, gpid, variant, autoImg, month:SHEET_MONTH, parts });
+  }
+}
+
+const inMonth=it=>!MONTH||it.month===MONTH;
+// ---- grouping: drag a basket onto another → it becomes an option (ตัวเลือก) under that main basket ----
+let GROUP={};  // childUid -> parentUid (per device)
+let ACTIVE={}; // mainUid -> currently-shown member uid (session only)
+let OPTOPEN={}; // mainUid -> options strip expanded? (session only; collapsed by default)
+function loadGroups(){ try{GROUP=JSON.parse(localStorage.getItem('promoGroups')||'{}')}catch{GROUP={}} if(!GROUP||typeof GROUP!=='object')GROUP={}; }
+function saveGroups(){ try{localStorage.setItem('promoGroups',JSON.stringify(GROUP))}catch{} }
+// ---- AUTO-grouping (like Benutra/Gala, but data-driven): items that share the SAME TikTok listing
+// (same cover Product ID = real online variants, e.g. ลิปบาล์ม 01/02/03, กันแดดหนมปัง 1/3 ชิ้น)
+// collapse into ONE card with a "ตัวเลือก" dropdown. No name-guessing → no messy baskets. ----
+let AUTOG={};   // childUid -> mainUid
+function buildAutoG(){ AUTOG={}; const byPid=new Map();
+  for(const it of ITEMS){ if(!it.gpid||!inMonth(it))continue; if(!byPid.has(it.gpid))byPid.set(it.gpid,[]); byPid.get(it.gpid).push(it); }
+  for(const arr of byPid.values()){ if(arr.length<2)continue;
+    arr.sort((a,c)=>((a.isSet?1:0)-(c.isSet?1:0))||((a.full||0)-(c.full||0))||String(a.name).localeCompare(String(c.name),'th'));
+    const main=arr[0].uid; for(let i=1;i<arr.length;i++) AUTOG[arr[i].uid]=main; } }
+const effParent=uid=>GROUP[uid]||AUTOG[uid];   // manual drag-group wins over auto (by listing)
+// campaign copy: AWO = home (always shows EVERY basket). Copying a basket to a campaign ADDS it there
+// (it stays on AWO too) and can carry its own price for that campaign.
+let ASSIGN={}; // uid -> { campaignKey: price }  (price 0/empty = use the sheet price for that campaign)
+let PENDING=null; // {uid,camp} while a copy-to-campaign price bar is open
+function loadAssign(){ try{ASSIGN=JSON.parse(localStorage.getItem('promoAssign')||'{}')}catch{ASSIGN={}} if(!ASSIGN||typeof ASSIGN!=='object')ASSIGN={};
+  for(const u in ASSIGN){ const v=ASSIGN[u];                            // migrate old format (uid -> "campaign" string)
+    if(typeof v==='string') ASSIGN[u]=(v&&v!=='AWO')?{[v]:0}:null;
+    if(!ASSIGN[u]||typeof ASSIGN[u]!=='object') delete ASSIGN[u]; } }
+function saveAssign(){ try{localStorage.setItem('promoAssign',JSON.stringify(ASSIGN))}catch{} }
+const campsOf=uid=>{ const m=ASSIGN[uid]; return m?Object.keys(m):[]; };
+const isBuiltinCamp=k=>CAMP.some(c=>c.k===k);
+// AWO = all baskets. A built-in campaign (Double Day / Mid Month / Pay Day / flash) shows every basket
+// that has a price in THAT campaign's column in the sheet (data-driven) — plus any manually copied in.
+const inCampaign=it=> SEL==='AWO' ? true : (campsOf(it.uid).includes(SEL) || (isBuiltinCamp(SEL) && (it.prices[SEL]||0)>0));
+// price for a basket under a campaign: its custom price wins, else the sheet price for that campaign
+function campPrice(it,camp){ const m=ASSIGN[it.uid]; const c=m&&+m[camp]; return c>0?c:(it.prices[camp]||it.prices.AWO||0); }
+const uidOf=u=>ITEMS.find(x=>x.uid===u);
+const childrenOf=main=>ITEMS.filter(x=>effParent(x.uid)===main.uid && inMonth(x));
+function groupUnder(childUid, targetUid){
+  if(childUid===targetUid) return;
+  const main = GROUP[targetUid] || targetUid;          // if target is itself an option, use its main
+  if(main===childUid) return;                          // don't nest a main under its own option
+  ITEMS.forEach(x=>{ if(GROUP[x.uid]===childUid) GROUP[x.uid]=main; });  // flatten: move child's own options up
+  GROUP[childUid]=main; saveGroups();
+  ACTIVE[main]=childUid;                                // show the one you just dropped
+  rerender();
+}
+function filtered(){
+  return ITEMS.filter(it=>inMonth(it) && !effParent(it.uid) && (TYPE==='all'||(TYPE==='set'?it.isSet:!it.isSet)) && (showHidden || !isHidden(it)));
+}
+function campCount(k){ if(k==='AWO') return ITEMS.filter(it=>inMonth(it)&&!effParent(it.uid)).length;
+  const bi=isBuiltinCamp(k);
+  return ITEMS.filter(it=>inMonth(it)&&!effParent(it.uid)&&(campsOf(it.uid).includes(k)||(bi&&(it.prices[k]||0)>0))).length; }
+
+function renderChips(){
+  buildAutoG();
+  const chips=allCamps().map(cp=>{const on=cp.k===SEL; const custom=isCustomCamp(cp.k);
+    return `<button class="chip ${on?'on':''}" data-k="${esc(cp.k)}" style="${on?`background:${cp.c}`:''}">
+      <span class="cdot" style="background:${cp.c}"></span>${esc(cp.k)} <span class="cnt">${campCount(cp.k)}</span>${custom?`<span class="cx" data-delcamp="${esc(cp.k)}" title="ลบหัวข้อโปรนี้">✕</span>`:''}</button>`;}).join('');
+  $('#camps').innerHTML=chips;   // "เพิ่มหัวข้อโปร" moved into สร้างโปรโมชัน (composer → หัวข้อโปร)
+  $('#camps').querySelectorAll('.chip').forEach(b=>b.onclick=(e)=>{
+    if(e.target.closest('[data-delcamp]')){ e.stopPropagation(); removeCamp(e.target.closest('[data-delcamp]').dataset.delcamp); return; }
+    SEL=b.dataset.k;PENDING=null;renderChips();renderCards();});
+}
+
+function renderMonthSel(){ const sel=$('#monthSel'); if(!sel)return;
+  const yr=+((SHEET_MONTH||MONTH||'2026-01').slice(0,4))||2026;
+  const months=[]; for(let m=1;m<=12;m++) months.push(monthKey(yr,m));   // all 12 months of the year
+  availMonths().forEach(k=>{ if(!months.includes(k)) months.push(k); });  // + any custom months from other years
+  months.sort();
+  sel.classList.remove('hidden');
+  sel.innerHTML=months.map(k=>`<option value="${k}" ${k===MONTH?'selected':''}>📅 ${esc(monthLabel(k))}</option>`).join('');
+}
+// composer month options: active month + sheet month + next 12 months, de-duped & sorted
+function cMonthOptions(){ const now=new Date(); const set=new Set([MONTH,SHEET_MONTH].filter(Boolean));
+  for(let i=0;i<12;i++){ const d=new Date(now.getFullYear(),now.getMonth()+i,1); set.add(monthKey(d.getFullYear(),d.getMonth()+1)); }
+  return [...set].sort(); }
+const baseOf=it=>it.full>0?it.full:(it.prices.AWO||0);          // reference price: full, else AWO
+const saveOf=it=>{const b=baseOf(it),n=it.prices[SEL];return b>0&&n>0?b-n:0;};
+const tile=(k,v,s)=>`<div class="ktile"><div class="kk">${esc(k)}</div><div class="kv">${v}</div><div class="ks" title="${esc(s)}">${esc(s)}</div></div>`;
+function renderKPI(){
+  const monthItems=ITEMS.filter(inMonth);
+  const avail=monthItems.filter(it=>it.prices[SEL]>0);
+  const onlyLive=avail.filter(it=>/only live/i.test(it.remark)).length;
+  let maxS=0,maxN='',minP=Infinity,minN='';
+  avail.forEach(it=>{const s=saveOf(it),n=it.prices[SEL]; if(s>maxS){maxS=s;maxN=it.name;} if(n>0&&n<minP){minP=n;minN=it.name;}});
+  $('#kpi').innerHTML =
+    tile('รายการที่มีโปรช่วงนี้', fmt(avail.length), 'จากทั้งหมด '+monthItems.length+' รายการ')+
+    tile('เฉพาะในไลฟ์', fmt(onlyLive), 'รายการ Only Live')+
+    tile('ประหยัดสูงสุด', maxS>0?fmt(maxS):'—', maxN||'—')+
+    tile('ราคาเริ่มต้น', minP<Infinity?fmt(minP):'—', minN||'—');
+}
+function rowHtml(it,cp){
+  const now=it.prices[SEL], base=baseOf(it), save=saveOf(it), pct=base>0?Math.round(save/base*100):0;
+  const liveRm=/only live|live/i.test(it.remark);
+  const allP=Object.values(it.prices).filter(v=>v>0); const minP=allP.length?Math.min(...allP):0; const best=now>0&&now===minP&&allP.length>1;
+  const k=esc(imgKey(it)), lbl=esc(it.name), img=displayImg(it), manual=!!IMG[imgKey(it)], closed=isHidden(it);
+  return `<div class="rrow ${closed?'closed':''}">
+    <div class="rprod">
+      <button class="rthumb" data-act="pick" data-k="${k}" data-label="${lbl}" title="เลือก/เปลี่ยนรูป">${img?imgTag(img,'',true):'<span class="rph">📷</span>'}${manual?`<span class="rdel" data-act="delimg" data-k="${k}" title="ลบรูป">🗑</span>`:''}</button>
+      <div class="rinfo">
+        <div class="rname" title="${lbl}">${esc(it.name)}</div>
+        <div class="rtags">${it.sku?`<span class="sku">${esc(it.sku)}</span>`:''}</div>
+      </div>
+    </div>
+    <div>${it.full>0?`<span class="rfull strike">${fmt(it.full)}</span>`:(it.prices.AWO>0?`<span class="rfull">AWO ${fmt(it.prices.AWO)}</span>`:'<span class="muted">—</span>')}</div>
+    <div class="rnow" style="color:${cp.c}">${fmt(now)}</div>
+    <div>${save>0?`<span class="save">-${fmt(save)} · ${pct}%</span>`:'<span class="muted">–</span>'}</div>
+    <div class="ract">
+      <button class="rhide" data-act="${it.custom?'delpromo':'hide'}" data-k="${k}" title="${it.custom?'ลบโปรฯ นี้':(closed?'เปิดตะกร้า':'ปิดตะกร้า')}">${it.custom?'🗑':(closed?'↺':'✕')}</button>
+    </div>
+  </div>`;
+}
+// big-image product card. If the item has options grouped under it, show the active option
+// big + an "ตัวเลือก" strip (SET A/B/C style). Cards are draggable → drop onto another to group.
+function cardHtml(it,cp){
+  const members=[it,...childrenOf(it)]; const grouped=members.length>1;
+  const aUid = grouped ? (members.some(m=>m.uid===ACTIVE[it.uid])?ACTIVE[it.uid]:it.uid) : it.uid;
+  const act = members.find(m=>m.uid===aUid)||it;
+  const camps=campsOf(it.uid);   // campaigns this basket has been copied to
+  let now; if(SEL==='AWO'){ now=act.prices.AWO||0; } else { const cm=ASSIGN[it.uid], cx=cm&&+cm[SEL]; now=cx>0?cx:(act.prices[SEL]||act.prices.AWO||0); }
+  const base=baseOf(act), save=(base>now&&now>0)?base-now:0, pct=(base>0&&save>0)?Math.round(save/base*100):0;
+  const k=esc(imgKey(act)), lbl=esc(act.name), img=displayImg(act), manual=!!IMG[imgKey(act)], closed=isHidden(act);
+  const liveRm=/only live|live/i.test(act.remark);
+  const allP=Object.values(act.prices).filter(v=>v>0); const minP=allP.length?Math.min(...allP):0; const best=now>0&&now===minP&&allP.length>1;
+  const parts = act.isSet && act.parts && act.parts.length
+    ? `<div class="parts"><div class="parts-h">🧺 ในตะกร้า · ${act.parts.length} อย่าง</div><div class="parts-list">${act.parts.map(p=>`<div class="part" title="${esc(p.name)} ×${fmt(p.qty)}"><div class="part-img">${p.img?`<img src="${esc(thumbUrl(p.img))}" loading="lazy">`:'<span>📦</span>'}</div><div class="part-nm">${esc(p.name)}</div><div class="part-q">×${fmt(p.qty)}</div></div>`).join('')}</div></div>`
+    : '';
+  const optOpen=!!OPTOPEN[it.uid];
+  const optStrip = grouped
+    ? `<div class="opts2"><button class="opts2-h" data-optexp="${esc(it.uid)}">🧩 ตัวเลือก (${members.length}) · กดเพื่อสลับ <span class="opts2-tog">${optOpen?'ย่อ ▲':'ขยาย ▼'}</span></button>${optOpen?`<div class="opts2-list">${members.map(m=>{const mp=m.prices[SEL], mi=displayImg(m); return `<div class="opt2 ${m.uid===aUid?'on':''}" data-optsel="${esc(m.uid)}" data-main="${esc(it.uid)}" title="${esc(m.name)}"><div class="opt2-img">${mi?imgTag(mi,'',true):'<span>📦</span>'}</div><div class="opt2-nm">${esc(m.variant||m.name)}</div><div class="opt2-pr" style="color:${cp.c}">${mp>0?fmt(mp):'—'}</div>${m.uid!==it.uid?`<button class="opt2-x" data-act="ungroup" data-k="${esc(m.uid)}" title="เอาออกจากกลุ่ม">✕</button>`:'<span class="opt2-main">หลัก</span>'}</div>`;}).join('')}</div>`:''}</div>`
+    : '';
+  return `<div class="pc ${closed?'closed':''} ${grouped?'grouped':''}" draggable="true" data-uid="${esc(it.uid)}">
+    <div class="pimg">
+      ${img?imgTag(img,'',true):'<span class="ph">📷 ไม่มีรูป</span>'}
+      ${grouped?`<span class="grpchip">🧩 ${members.length} ตัวเลือก</span>`:''}
+      <button class="hidebtn" data-act="hide" data-k="${k}" title="${closed?'เปิดสินค้า (แสดง)':'ปิดสินค้า (ซ่อน)'}">${closed?'↺ เปิด':'🙈 ปิด'}</button>
+      ${ (PENDING&&PENDING.uid===it.uid)
+        ? `<div class="pricebar" draggable="false">
+             <div class="pbrow">
+               <span class="pblbl" style="background:${(allCamps().find(c=>c.k===PENDING.camp)||cp).c}" title="${esc(PENDING.camp)}">💰 ราคา ${esc(PENDING.camp)}</span>
+               <button class="pbbtn no" data-act="pbcancel" title="ยกเลิก">✕</button>
+             </div>
+             <div class="pbrow2">
+               <span class="pbbaht"></span>
+               <input type="number" class="pbin" min="0" step="1" value="${esc(String(campPrice(it,PENDING.camp)||''))}" placeholder="กรอกราคา">
+               <button class="pbbtn ok" data-act="pbok" data-k="${esc(it.uid)}" data-camp="${esc(PENDING.camp)}">✓ บันทึก</button>
+             </div>
+           </div>`
+        : `<div class="pbar" draggable="false">
+             <select class="assignsel" data-assign="${esc(it.uid)}" title="ใส่สินค้านี้เข้าแคมเปญโปรฯ (ตั้งราคาต่อแคมเปญ)" draggable="false">
+               <option value="">➕ ใส่ในแคมเปญ…</option>
+               ${allCamps().filter(c=>c.k!=='AWO').map(c=>`<option value="${esc(c.k)}">${camps.includes(c.k)?'✅ ':'➕ '}${esc(c.k)}${camps.includes(c.k)?' · อยู่แล้ว (แก้ราคา)':''}</option>`).join('')}
+             </select>
+             ${SEL!=='AWO'?`<button class="edit" data-act="editprice" data-k="${esc(it.uid)}" data-camp="${esc(SEL)}" title="แก้ราคาโปรฯ นี้">✎ </button><button class="edit del" data-act="rmcamp" data-k="${esc(it.uid)}" data-camp="${esc(SEL)}" title="เอาออกจากโปรฯ นี้">✕ โปร</button>`:''}
+             ${(act.custom&&closed)?`<button class="edit del" data-act="delpromo" data-k="${k}" title="ลบโปรฯ นี้ถาวร">🗑 ลบถาวร</button>`:''}
+             <button class="edit" data-act="pick" data-k="${k}" data-label="${lbl}">✎ รูป</button>
+           </div>`
+      }
+    </div>
+    <div class="pbody">
+      <div class="nm" title="${lbl}">${esc(act.name)}</div>
+      <div class="row1">${act.sku?`<span class="sku">${esc(act.sku)}</span>`:''}<span class="typ ${act.isSet?'set':'single'}">${act.isSet?'เซ็ต/ตะกร้า':'ชิ้นเดียว'}</span>${best?'<span class="tag best">ถูกสุด</span>':''}</div>
+      <div class="prices"><span class="pnow" style="color:${cp.c}">${fmt(now)}</span>${act.full>0&&act.full>now?`<span class="pfull">${fmt(act.full)}</span>`:''}${save>0?`<span class="save">-${pct}%</span>`:''}</div>
+      ${camps.filter(c=>c!=='AWO').length?`<div class="campstrip" title="แคมเปญที่สินค้านี้อยู่">${camps.filter(c=>c!=='AWO').map(ck=>{const c=allCamps().find(x=>x.k===ck)||cp;return `<span class="campchip" style="--cc:${c.c}">${esc(ck)}<button class="campx" data-act="rmcamp" data-k="${esc(it.uid)}" data-camp="${esc(ck)}" title="เอาออกจากแคมเปญ ${esc(ck)}">✕</button></span>`;}).join('')}</div>`:''}
+      ${!act.isSet?platTags(act.name,act.pid):''}
+      ${parts}
+      ${(act.gwp||liveRm||act.giftImg||act.start||act.topic)?`<div class="meta">${act.topic?`<span class="tag" style="background:color-mix(in oklab, var(--accent) 16%, var(--surface));color:var(--accent);font-weight:800">🏷️ ${esc(act.topic)}</span>`:''}${act.giftImg?`<img src="${act.giftImg}" class="gwpimg" title="รูปของแถม">`:''}${act.start?`<span class="tag rm">📅 ${dRange(act.start,act.end)}</span>`:''}${act.gwp?`<span class="tag gwp">🎁 ${esc(act.gwp)}</span>`:''}${liveRm?'<span class="tag live">LIVE</span>':''}</div>`:''}
+      ${optStrip}
+    </div>
+  </div>`;
+}
+function renderCards(){
+  buildAutoG();
+  const cp=allCamps().find(c=>c.k===SEL)||CAMP[0];
+  const s=SRCH.trim().toLowerCase();
+  const list=filtered().filter(it=>inCampaign(it) && (!s||it.name.toLowerCase().includes(s)||it.sku.toLowerCase().includes(s)));
+  if(!list.length){ const monthHas=ITEMS.some(it=>inMonth(it));
+    $('#cards').innerHTML=`<div class="empty">${!monthHas?('ยังไม่มีโปรโมชันสำหรับ'+esc(monthLabel(MONTH))+' — กด “🧺 สร้างตะกร้า” หรือ “🏷️ สร้างโปรโมชัน” เพื่อเพิ่ม'):(s?'ไม่พบรายการที่ค้นหา':(SEL==='AWO'?'ยังไม่มีตะกร้า':'ยังไม่มีสินค้าในโปรฯ นี้ — ไปที่ AWO แล้วกด “➕ เพิ่มไปแคมเปญ” ที่การ์ด เพื่อคัดลอกสินค้ามาที่นี่'))}</div>`; return; }
+  const srt=(a,b)=>saveOf(b)-saveOf(a) || a.prices[SEL]-b.prices[SEL];
+  const singles=list.filter(it=>!it.isSet).sort(srt), sets=list.filter(it=>it.isSet).sort(srt);
+  let html='';
+  if(singles.length) html+=`<div class="grp"><div class="grp-h">🧴 สินค้าเดี่ยว <span>${singles.length} รายการ</span></div><div class="grid">${singles.map(it=>cardHtml(it,cp)).join('')}</div></div>`;
+  if(sets.length) html+=`<div class="grp"><div class="grp-h">🧺 เซ็ต / ตะกร้า <span>${sets.length} รายการ</span></div><div class="grid sets">${sets.map(it=>cardHtml(it,cp)).join('')}</div></div>`;
+  $('#cards').innerHTML=html;
+}
+function copyScript(it){
+  const now=it.prices[SEL], base=baseOf(it), save=saveOf(it), pct=base>0?Math.round(save/base*100):0;
+  let s=`🛍️ ${it.name}\n💰 ${SEL}: ${fmt(now)} บาท`;
+  if(save>0) s+=` (ปกติ ${fmt(base)} ลด ${fmt(save)} บาท ${pct}%)`;
+  if(it.gwp) s+=`\n🎁 แถม: ${it.gwp}`;
+  if(it.sku) s+=`\n#${it.sku}`;
+  try{ navigator.clipboard.writeText(s); }catch{}
+}
+
+function renderTable(){
+  buildAutoG();
+  const list=filtered();
+  const head=`<tr><th class="l">สินค้า</th><th>SKU</th><th>ราคาเต็ม</th>`+
+    allCamps().map(c=>`<th style="color:${c.c}">${esc(c.k)}</th>`).join('')+
+    `<th>GWP</th><th class="l" style="left:auto;position:static">Remark</th></tr>`;
+  const rowHtml=(it,child)=>{
+    const allP=Object.values(it.prices).filter(v=>v>0); const minP=allP.length?Math.min(...allP):0;
+    const timg=displayImg(it); const sz=child?28:36;
+    const nm = child
+      ? `<span style="color:var(--muted);font-weight:700;margin:0 6px 0 16px">↳</span>${esc(it.name)}`
+      : `<strong>${esc(it.name)}</strong>`;
+    return `<tr class="${child?'subrow':'mainrow'}"><td class="l" style="text-align:left">${timg?`<img src="${esc(thumbUrl(timg))}" loading="lazy" style="width:${sz}px;height:${sz}px;object-fit:cover;vertical-align:middle;margin-right:9px;border-radius:7px">`:''}${nm}</td>`+
+      `<td style="text-align:left">${esc(it.sku)||'—'}</td>`+
+      `<td class="muted">${it.full>0?fmt(it.full):'—'}</td>`+
+      allCamps().map(c=>{const cust=ASSIGN[it.uid]&&+ASSIGN[it.uid][c.k]; const v=cust>0?cust:(it.prices[c.k]||0); const cz=cust>0?' style="font-weight:800"':''; return `<td class="${v>0&&v===minP&&allP.length>1?'cheap':''}"${cz}>${v>0?fmt(v):'—'}</td>`;}).join('')+
+      `<td style="text-align:left">${esc(it.gwp)||'—'}</td>`+
+      `<td style="text-align:left">${esc(it.remark)||'—'}</td></tr>`;
+  };
+  const span=allCamps().length+5;
+  const body=list.map(it=>{
+    const kids=childrenOf(it);
+    let s=rowHtml(it,false);
+    if(kids.length){
+      s+=`<tr class="optlabel"><td colspan="${span}" style="text-align:left">🧩 ตัวเลือก (${kids.length}) — ตัวเลือกย่อยของตะกร้าหลักนี้</td></tr>`;
+      s+=kids.map(k=>rowHtml(k,true)).join('');
+    }
+    return s;
+  }).join('');
+  $('#table').innerHTML=`<div class="tblwrap"><table>${head}${body}</table></div>
+    <div class="muted" style="font-size:11px;margin-top:8px">* ช่องสีเขียว = ราคาถูกสุดของรายการนั้น · อ่านสดจากชีต Master Promotion Plan</div>`;
+}
+
+function applyView(){
+  const cards=VIEW==='cards';
+  $('#cards').classList.toggle('hidden',!cards);
+  $('#table').classList.toggle('hidden',cards);
+  // campaign pills + KPI are campaign-specific → only in the list view
+  document.querySelector('.toprow').style.display=cards?'':'none';
+  $('#kpi').style.display=cards?'':'none';
+  if(cards)renderCards(); else renderTable();
+}
+
+/* ---- image picker (names from catalog, cover images synced LIVE from the cover sheet) ---- */
+async function ensureCat(){ if(CAT)return CAT;
+  try{ CAT=await (await fetch('catalog-terry.json?cb='+Date.now())).json(); }catch{ CAT=[]; }
+  try{ const cm=new Map();
+    await Promise.all(COVER_TABS.map(async gid=>{
+      const t=await (await fetch(`https://docs.google.com/spreadsheets/d/${COVER_SHEET}/export?format=csv&gid=${gid}&cb=${Date.now()}`)).text();
+      const g=parseCSV(t);
+      for(let i=1;i<g.length;i++){ const code=String(g[i][0]||'').trim(); const img=firstHttp(g[i]); if(code&&img) cm.set(code,img); }
+    }));
+    CAT.forEach(p=>{ if(p.code&&cm.has(p.code)) p.image=cm.get(p.code); });  // live cover overrides
+  }catch{/* keep baked images */}
+  return CAT;
+}
+function renderPickGrid(q){ const cat=CAT||[]; const s=(q||'').trim().toLowerCase();
+  const scope=s?cat.filter(p=>p.name.toLowerCase().includes(s)):cat;
+  const nOn=scope.filter(isOn).length;
+  $('#cntOn').textContent=nOn; $('#cntOff').textContent=scope.length-nOn; $('#cntAll').textContent=scope.length;
+  let f=scope; if(pickFilter==='on') f=scope.filter(isOn); else if(pickFilter==='off') f=scope.filter(p=>!isOn(p));
+  const total=f.length, pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
+  pickPage=Math.min(Math.max(1,pickPage),pages);
+  const pageItems=f.slice((pickPage-1)*PAGE_SIZE, pickPage*PAGE_SIZE);
+  $('#pickGrid').innerHTML = pageItems.length ? pageItems.map(p=>{ const on=isOn(p); const k=esc(pstKey(p));
+    return `<div class="pitem ${on?'':'off'}">
+      <div class="ph" data-pick="${esc(p.image)}">${imgTag(p.image,'',true)}</div>
+      <div class="pn" title="${esc(p.name)}">${esc(p.name)}</div>
+      <button class="tgl ${on?'on':'offb'}" data-tgl="${k}">${on?'● เปิด':'○ ปิด'}</button>
+    </div>`; }).join('') : '<div class="empty" style="grid-column:1/-1">ไม่พบสินค้าในหมวดนี้</div>';
+  $('#pickFoot').innerHTML = total>PAGE_SIZE
+    ? `<button id="pgPrev" ${pickPage<=1?'disabled':''}>‹ ก่อนหน้า</button><span class="pg">หน้า ${pickPage} / ${pages} · ${total} รูป</span><button id="pgNext" ${pickPage>=pages?'disabled':''}>ถัดไป ›</button>`
+    : (total?`<span class="pg">${total} รูป</span>`:'');
+  $('#pickGrid').scrollTop=0; }
+async function openPicker(key,label){ pickKey=key; pickPage=1; $('#pickFor').textContent='สำหรับ: '+(label||''); $('#pickSrch').value=''; $('#picker').classList.remove('hidden'); $('#pickGrid').innerHTML='<div class="empty" style="grid-column:1/-1">กำลังโหลดรายการสินค้า…</div>'; await ensureCat(); renderPickGrid(''); setTimeout(()=>$('#pickSrch').focus(),50); }
+function closePicker(){ $('#picker').classList.add('hidden'); pickKey=null; }
+// upload an image from the computer (resized so it fits in local storage), used when the product isn't in the catalog
+function fileToResizedDataURL(file, maxDim, quality){ return new Promise((res,rej)=>{
+  const fr=new FileReader();
+  fr.onload=()=>{ const img=new Image();
+    img.onload=()=>{ let w=img.width,h=img.height; const sc=Math.min(1,maxDim/Math.max(w,h)); w=Math.max(1,Math.round(w*sc)); h=Math.max(1,Math.round(h*sc));
+      const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+      try{ res(c.toDataURL('image/jpeg',quality)); }catch(e){ rej(e); } };
+    img.onerror=()=>rej(new Error('ไฟล์รูปไม่ถูกต้อง')); img.src=fr.result; };
+  fr.onerror=()=>rej(new Error('อ่านไฟล์ไม่ได้')); fr.readAsDataURL(file);
+}); }
+$('#pickUpload').addEventListener('change', async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f||!pickKey)return;
+  if(!/^image\//.test(f.type)){ alert('กรุณาเลือกไฟล์รูปภาพ'); return; }
+  try{ const url=await fileToResizedDataURL(f,520,0.82); IMG[pickKey]=url; saveImg(); closePicker(); rerender(); }
+  catch(err){ alert('อัปโหลดรูปไม่สำเร็จ: '+((err&&err.message)||err)); } });
+$('#pickX').addEventListener('click',closePicker);
+$('#picker').addEventListener('click',e=>{ if(e.target.id==='picker')closePicker(); });
+$('#pickSrch').addEventListener('input',e=>{pickPage=1;renderPickGrid(e.target.value);});
+$('#pickTabs').addEventListener('click',e=>{ const b=e.target.closest('button[data-f]'); if(!b)return; pickFilter=b.dataset.f; pickPage=1; [...$('#pickTabs').querySelectorAll('button[data-f]')].forEach(x=>x.classList.toggle('on',x===b)); renderPickGrid($('#pickSrch').value); });
+$('#pickFoot').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; if(b.id==='pgPrev')pickPage--; else if(b.id==='pgNext')pickPage++; renderPickGrid($('#pickSrch').value); });
+$('#pickGrid').addEventListener('click',e=>{
+  const tg=e.target.closest('[data-tgl]');
+  if(tg){ const k=tg.dataset.tgl; if(PST[k]==='off') delete PST[k]; else PST[k]='off'; savePST(); renderPickGrid($('#pickSrch').value); return; }
+  const ph=e.target.closest('[data-pick]');
+  if(ph&&pickKey){ IMG[pickKey]=ph.dataset.pick; saveImg(); closePicker(); rerender(); }
+});
+$('#cards').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(b){ const key=b.dataset.k; const act=b.dataset.act;
+    if(act==='pbok'){ const inp=document.querySelector('.pbin'); const val=inp?Math.max(0,Math.round(+inp.value||0)):0; (ASSIGN[key]||(ASSIGN[key]={}))[b.dataset.camp]=val; PENDING=null; saveAssign(); renderChips(); renderCards(); return; }
+    else if(act==='pbcancel'){ PENDING=null; renderCards(); return; }
+    else if(act==='editprice'){ PENDING={uid:key,camp:b.dataset.camp}; renderCards(); setTimeout(()=>{const i=document.querySelector('.pbin'); if(i){i.focus();i.select();}},30); return; }
+    else if(act==='rmcamp'){ if(ASSIGN[key]){ delete ASSIGN[key][b.dataset.camp]; if(!Object.keys(ASSIGN[key]).length) delete ASSIGN[key]; saveAssign(); renderChips(); renderCards(); } return; }
+    else if(act==='delimg'){ delete IMG[key]; saveImg(); rerender(); }
+    else if(act==='delpromo'){ const it=ITEMS.find(x=>imgKey(x)===key&&x.custom); if(it&&confirm('ลบโปรฯ นี้?')){ delete GROUP[it.uid]; Object.keys(GROUP).forEach(c=>{ if(GROUP[c]===it.uid) delete GROUP[c]; }); saveGroups(); CUSTOM=CUSTOM.filter(c=>c!==it); saveCustom(); ITEMS=ITEMS.filter(x=>x!==it); renderChips(); renderCards(); } }
+    else if(act==='hide'){ if(PHID[key]) delete PHID[key]; else PHID[key]=1; savePHID(); updateHiddenBtn(); rerender(); }
+    else if(act==='ungroup'){ delete GROUP[key]; saveGroups(); rerender(); }
+    else if(act==='copy'){ const it=ITEMS.find(x=>imgKey(x)===key); if(it){ copyScript(it); const t=b.textContent; b.textContent='✓ คัดลอกแล้ว'; b.classList.add('done'); setTimeout(()=>{b.textContent=t;b.classList.remove('done');},1400); } }
+    else openPicker(key,b.dataset.label||key);
+    return; }
+  const oe=e.target.closest('[data-optexp]');
+  if(oe){ const u=oe.dataset.optexp; OPTOPEN[u]=!OPTOPEN[u]; renderCards(); return; }
+  const os=e.target.closest('[data-optsel]');
+  if(os){ ACTIVE[os.dataset.main]=os.dataset.optsel; rerender(); }
+});
+// drag a card onto another → group it as an option under that main basket
+let dragUid=null;
+$('#cards').addEventListener('dragstart',e=>{ const c=e.target.closest('.pc[data-uid]'); if(!c)return; dragUid=c.dataset.uid; c.classList.add('dragging'); try{ e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',dragUid); }catch{} });
+$('#cards').addEventListener('dragover',e=>{ if(!dragUid)return; const c=e.target.closest('.pc[data-uid]'); document.querySelectorAll('.pc.dragover').forEach(x=>x.classList.remove('dragover')); if(c&&c.dataset.uid!==dragUid){ e.preventDefault(); c.classList.add('dragover'); } });
+$('#cards').addEventListener('drop',e=>{ const c=e.target.closest('.pc[data-uid]'); if(c&&dragUid&&c.dataset.uid!==dragUid){ e.preventDefault(); groupUnder(dragUid,c.dataset.uid); } document.querySelectorAll('.pc.dragover').forEach(x=>x.classList.remove('dragover')); dragUid=null; });
+$('#cards').addEventListener('dragend',()=>{ document.querySelectorAll('.pc.dragging,.pc.dragover').forEach(x=>x.classList.remove('dragging','dragover')); dragUid=null; });
+// copy a basket to a promo (campaign) via the per-card dropdown → opens a price bar (basket stays on AWO)
+$('#cards').addEventListener('change',e=>{ const sel=e.target.closest('select[data-assign]'); if(!sel)return; const uid=sel.dataset.assign; const camp=sel.value; if(!camp)return;
+  PENDING={uid,camp}; renderCards(); setTimeout(()=>{ const i=document.querySelector('.pbin'); if(i){i.focus();i.select();} },30); });
+// Enter saves the price bar, Esc cancels it
+$('#cards').addEventListener('keydown',e=>{ if(!PENDING)return; const inp=e.target.closest('.pbin'); if(!inp)return;
+  if(e.key==='Enter'){ e.preventDefault(); const ok=inp.parentElement.querySelector('[data-act="pbok"]'); if(ok)ok.click(); }
+  else if(e.key==='Escape'){ e.preventDefault(); PENDING=null; renderCards(); } });
+$('#mainSrch').addEventListener('input',e=>{ SRCH=e.target.value; renderCards(); });
+$('#hiddenBtn').addEventListener('click',()=>{ showHidden=!showHidden; $('#hiddenBtn').classList.toggle('on',showHidden); rerender(); });
+function updateHiddenBtn(){ const n=ITEMS.filter(it=>inMonth(it)&&isHidden(it)).length; const el=$('#hiddenCount'); if(el) el.textContent=n?'('+n+')':''; }
+$('#exportBtn').addEventListener('click',()=>{ const ls={}; for(const k in IMG){ if(IMG[k]&&IMG[k]!==PROMO_IMG[k]) ls[k]=IMG[k]; }
+  const json=JSON.stringify(ls); if(navigator.clipboard)navigator.clipboard.writeText(json).catch(()=>{});
+  alert('คัดลอกรูปที่เลือก '+Object.keys(ls).length+' รายการแล้ว\n\nส่งข้อความด้านล่างนี้ให้ผม แล้วผมจะฝังให้ถาวร (คนอื่นจะเห็นรูปด้วย):\n\n'+json); });
+
+/* ---- create-promo composer ---- */
+// atomic base products (same set as the sheet's SKU dropdown); prices/images come from matching single items
+const BASE_NAMES=['กันแดดหนมปัง 20ML','กันแดดหนมปัง 50Ml','กันแดดโทนอัพ','กันแดดแรปผิว','สลีปปิ้งมาสก์','ลิปบาล์ม 01','ลิปบาล์ม 02','ลิปบาล์ม 03','Moist','Serum'];
+function baseList(){ return BASE_NAMES.map(bn=>{ const nb=normNm(bn);
+  const it=ITEMS.find(x=>!x.custom&&normNm(x.name)===nb)||ITEMS.find(x=>!x.custom&&normNm(x.name).includes(nb));
+  const nm=it?it.name:bn; return { family:nm, variant:'', name:nm, full: it?(it.full||0):0, awo: it?(it.prices.AWO||0):0, img: it?displayImg(it):'' }; }); }
+// ── create-promo composer (2-col, modern image picker) ──
+let WZ=null;
+function dRange(s,e){ const f=x=>{ if(!x)return''; const p=x.split('-'); return p.length===3?(+p[2]+'/'+ +p[1]):x; }; if(!s)return''; return (e&&e!==s)?f(s)+'–'+f(e):f(s); }
+function injectDateStyle(){ if(document.getElementById('cdateStyle'))return; const s=document.createElement('style'); s.id='cdateStyle'; s.textContent=`
+.cdwrap{position:relative;width:100%}
+.cdwrap input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;margin:0;border:0;padding:0}
+.cdwrap input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer;opacity:0}
+.cdface{display:flex;align-items:center;min-height:46px;border:1.5px solid var(--line-2);border-radius:12px;padding:0 42px 0 14px;background:var(--surface);color:var(--ink);font-size:14.5px;font-weight:700;transition:border-color .15s,box-shadow .15s}
+.cdwrap:hover .cdface{border-color:var(--accent)}
+.cdwrap input[type=date]:focus + .cdface{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.cdface.ph{color:var(--muted);font-weight:500}
+.cdico{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;z-index:1;opacity:.9}
+`; document.head.appendChild(s); }
+function faceText(id){ const inp=document.getElementById(id), face=document.getElementById(id+'Face'); if(!inp||!face)return; const v=inp.value;
+  if(!v){ face.textContent='เลือกวันที่'; face.classList.add('ph'); return; } face.classList.remove('ph');
+  const p=v.split('-'), mm=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  face.textContent = p.length===3 ? (+p[2]+' '+mm[+p[1]-1]+' '+p[0]) : v; }
+function wireDate(id){ const inp=document.getElementById(id); if(!inp)return; const open=()=>{ try{ inp.showPicker&&inp.showPicker(); }catch(e){} };
+  inp.addEventListener('click',open);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  inp.addEventListener('change',()=>{ faceText(id); renderPrev(); });
+  inp.addEventListener('input',()=>{ faceText(id); renderPrev(); });
+  faceText(id); }
+function closeComposer(){ const ov=document.getElementById('pkov'); if(ov)ov.remove(); $('#composer').classList.add('hidden'); }
+function compItems(){ return WZ.items.filter(it=> it.manual ? (it.name||'').trim() : true).map(it=>({name:(it.name||'').trim(),full:it.full||0,awo:it.awo||0,img:it.img||'',qty:Math.max(1,it.qty||1),manual:it.manual})); }
+const compName=items=>items.map(p=>`${p.name} x${p.qty}`).join(' + ');
+const compSums=items=>({ full:items.reduce((s,p)=>s+(p.full||0)*p.qty,0), awo:items.reduce((s,p)=>s+(p.awo||0)*p.qty,0) });
+function openComposer(mode){
+  mode = mode || 'promo';
+  document.querySelectorAll('#compModes button').forEach(b=>b.classList.toggle('on', b.dataset.cm===mode));
+  $('#composer').classList.remove('hidden');
+  const body=$('#compBody'), foot=$('#compFoot'), rec=$('#compRec');
+  if(mode==='record'){   // บันทึกช่วงโปร — embed the promo-log tool (no separate page)
+    $('#compTitle').textContent='บันทึกช่วงโปรโมชัน';
+    $('#compSub').textContent='ลงช่วงโปร/แคมเปญของแต่ละแบรนด์ → ไปขึ้นเป็นแถบบนกราฟ GMV';
+    body.classList.add('hidden'); foot.classList.add('hidden'); rec.classList.remove('hidden');
+    const fr=$('#recFrame2'); if(fr && !fr.getAttribute('src')) fr.setAttribute('src','index.html?tool=promos&embed=1');
+    return;
+  }
+  body.classList.remove('hidden'); foot.classList.remove('hidden'); rec.classList.add('hidden');
+  WZ={ base:baseList(), items:[], giftImg:'', scope:'items', mode };
+  const T=$('#compTitle'); if(T)T.textContent = mode==='basket' ? 'สร้างตะกร้า / เซ็ต' : 'สร้างโปรโมชัน';
+  const S=$('#compSub'); if(S)S.textContent = mode==='basket' ? 'เลือกสินค้า → ตั้งราคา → เพิ่มลงบอร์ด (ตะกร้า/เซ็ต)' : 'เลือกหัวข้อโปร → เลือก/กรอกสินค้า → ตั้งราคา → เพิ่มลงบอร์ด';
+  $('#ccolR').innerHTML=`
+    ${mode==='promo'?`<div class="complbl">หัวข้อโปร (แคมเปญ)</div><label class="wf"><span>โปรนี้อยู่ในแคมเปญไหน</span><select id="cTopic"></select></label>`:''}
+    <div class="complbl">2. ราคา</div>
+    <div class="cgrid2"><label class="wf" style="margin:0"><span>ราคาเต็มรวม (บาท)</span><input id="cFull" type="number" min="0"></label><label class="wf" style="margin:0"><span>ราคาโปร (บาท)</span><input id="cPromo" type="number" min="0"></label></div>
+    <div class="muted" style="font-size:11px;margin:5px 0 13px">เว้นว่างได้ ระบบใช้ราคารวมจากสินค้าที่เลือกให้</div>
+    <label class="wf"><span>ของแถม (GWP) — ไม่บังคับ</span><input id="cGwp" type="text" placeholder="เช่น ซื้อครบ 499 แถม sticker 1 ชิ้น"></label>
+    <div class="wf"><span>รูปของแถม — ไม่บังคับ</span><div class="wgift" id="giftWrap"></div></div>
+    <label class="wf"><span>หมายเหตุ — ไม่บังคับ</span><input id="cRemark" type="text" placeholder="เช่น only live"></label>
+    <div class="complbl">3. ช่วงเวลาโปรโมชัน</div>
+    <label class="wf"><span>เดือนที่แสดงบนบอร์ด</span><select id="cMonth"></select></label>
+    <div class="cgrid2"><label class="wf" style="margin:0"><span>วันเริ่ม — ไม่บังคับ</span><div class="cdwrap" id="cStartWrap"><input id="cStart" type="date"><span class="cdface" id="cStartFace"></span><span class="cdico">📅</span></div></label><label class="wf" style="margin:0"><span>วันสิ้นสุด — ไม่บังคับ</span><div class="cdwrap" id="cEndWrap"><input id="cEnd" type="date"><span class="cdface" id="cEndFace"></span><span class="cdico">📅</span></div></label></div>
+    <div class="complbl">ตัวอย่างโปรฯ</div><div id="cpv"></div>`;
+  injectDateStyle();
+  $('#cMonth').innerHTML=cMonthOptions().map(k=>`<option value="${k}" ${k===(MONTH||SHEET_MONTH)?'selected':''}>${esc(monthLabel(k))}</option>`).join('');
+  $('#cFull').addEventListener('input',renderPrev); $('#cPromo').addEventListener('input',renderPrev); $('#cGwp').addEventListener('input',renderPrev);
+  wireDate('cStart'); wireDate('cEnd');
+  if(mode==='promo'){ const sel=$('#cTopic'); const fill=()=>{ sel.innerHTML=allCamps().map(c=>`<option value="${esc(c.k)}">${esc(c.k)}</option>`).join('')+`<option value="__new__">＋ เพิ่มหัวข้อใหม่…</option>`; };
+    fill(); sel.value=(SEL&&SEL!=='AWO')?SEL:((allCamps().find(c=>c.k!=='AWO')||{}).k||'AWO');
+    sel.addEventListener('change',()=>{ if(sel.value==='__new__'){ const name=(prompt('ชื่อหัวข้อโปรใหม่ (เช่น 11.11, Flash เสริม)')||'').trim();
+      if(name&&!allCamps().some(c=>c.k===name)){ const used=new Set(allCamps().map(c=>c.c)); const col=CAMP_PALETTE.find(c=>!used.has(c))||CAMP_PALETTE[CUSTOM_CAMP.length%CAMP_PALETTE.length]; CUSTOM_CAMP.push({k:name,c:col}); saveCamps(); fill(); sel.value=name; }
+      else { fill(); sel.value=name&&allCamps().some(c=>c.k===name)?name:((allCamps().find(c=>c.k!=='AWO')||{}).k||'AWO'); } } }); }
+  renderLeft(); renderGift(); renderPrev();
+  $('#composer').classList.remove('hidden');
+}
+function renderLeft(){ const el=$('#ccolL'); const store=WZ.scope==='store';
+  const onCss='background:var(--accent);color:#fff;border-color:var(--accent)';
+  const tog=`<div class="complbl">1. ขอบเขตโปรโมชัน</div><div class="caddbtns" style="margin-bottom:11px"><button class="btnghost" id="scStore" style="${store?onCss:''}">🛍️ ทั้งร้าน</button><button class="btnghost" id="scItems" style="${!store?onCss:''}">🧺 เลือกสินค้า</button></div>`;
+  if(store){
+    el.innerHTML=tog+`<div class="muted" style="font-size:12.5px;line-height:1.65;border:1px dashed var(--line);border-radius:12px;padding:14px">🛍️ โปรนี้ใช้กับ <b style="color:var(--ink)">ทั้งร้าน</b> — ไม่ต้องเลือกสินค้า<br>แค่ตั้ง <b>ราคา/ส่วนลด</b> · ของแถม · <b>ช่วงเวลา</b> ทางด้านขวา แล้วกด “เพิ่มลงบอร์ด”<br><span style="font-size:11.5px;opacity:.85">เช่น “ลดทั้งร้าน 15%” · “ซื้อครบ 499 ลด 50” · “ส่งฟรีทั้งร้าน”</span></div>`;
+  }else{
+    el.innerHTML=tog+`<div class="complbl">เลือกสินค้า (สูงสุด 5)</div>`+
+      (WZ.items.length ? WZ.items.map((it,i)=> it.manual
+        ? `<div class="crow2"><input class="mtext" data-mi="${i}" value="${esc(it.name)}" placeholder="พิมพ์ชื่อสินค้าเอง..."><input class="cq" type="number" min="1" data-q="${i}" value="${it.qty}"><button class="rx" data-rm="${i}">✕</button></div>`
+        : `<div class="selrow2"><div class="wimg">${it.img?`<img src="${esc(thumbUrl(it.img))}">`:'📷'}</div><div class="snm">${esc(it.name)}</div><input class="cq" type="number" min="1" data-q="${i}" value="${it.qty}"><button class="rx" data-rm="${i}">✕</button></div>`
+      ).join('') : '<div class="muted" style="font-size:12px;margin-bottom:10px">ยังไม่ได้เลือกสินค้า — กด “🖼️ เลือกสินค้า” เพื่อเลือกจากรูป</div>')+
+      `<div class="caddbtns">${WZ.items.length<5?'<button class="btnghost" id="addPick">🖼️ เลือกสินค้า</button><button class="btnghost" id="addManualRow">✏️ กรอกเอง</button>':'<span class="muted" style="font-size:11.5px">ครบ 5 รายการแล้ว</span>'}</div>`;
+    el.querySelectorAll('[data-q]').forEach(q=>q.addEventListener('input',()=>{ WZ.items[+q.dataset.q].qty=Math.max(1,+q.value||1); renderPrev(); }));
+    el.querySelectorAll('[data-mi]').forEach(t=>t.addEventListener('input',()=>{ WZ.items[+t.dataset.mi].name=t.value; renderPrev(); }));
+    el.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{ WZ.items.splice(+b.dataset.rm,1); renderLeft(); renderPrev(); }));
+    const ap=$('#addPick'); if(ap)ap.addEventListener('click',openCompPick);
+    const am=$('#addManualRow'); if(am)am.addEventListener('click',()=>{ WZ.items.push({name:'',qty:1,manual:true}); renderLeft(); const ms=$('#ccolL').querySelectorAll('.mtext'); if(ms.length)ms[ms.length-1].focus(); });
+  }
+  const ss=$('#scStore'); if(ss)ss.addEventListener('click',()=>{ WZ.scope='store'; renderLeft(); renderPrev(); });
+  const si=$('#scItems'); if(si)si.addEventListener('click',()=>{ WZ.scope='items'; renderLeft(); renderPrev(); });
+}
+function openCompPick(){
+  const ov=document.createElement('div'); ov.className='pkov'; ov.id='pkov';
+  ov.innerHTML=`<div class="pkhead"><b style="font-size:14px;white-space:nowrap">เลือกสินค้า</b><input id="pkSearch" class="srch" style="flex:1" placeholder="🔍 ค้นหาสินค้า..."><button class="xbtn" id="pkX">✕</button></div><div class="pkgrid" id="pkGrid"></div><div class="pkfoot"><button class="cadd" id="pkDone" style="width:100%">เสร็จ (เลือกแล้ว <span id="pkCnt">0</span>)</button></div>`;
+  $('#composer .sheet').appendChild(ov);
+  $('#pkSearch').addEventListener('input',renderPkGrid);
+  $('#pkX').addEventListener('click',closeCompPick); $('#pkDone').addEventListener('click',closeCompPick);
+  renderPkGrid(); $('#pkSearch').focus();
+}
+function closeCompPick(){ const ov=$('#pkov'); if(ov)ov.remove(); renderLeft(); renderPrev(); }
+function pkGroups(){ const sb=$('#pkSearch'); const q=((sb&&sb.value)||'').trim().toLowerCase();
+  const map=new Map();
+  WZ.base.forEach(p=>{ if(q && !((p.name||'').toLowerCase().includes(q) || (p.family||'').toLowerCase().includes(q))) return;
+    const k=p.family||p.name; if(!map.has(k)) map.set(k,{family:k,img:'',variants:[]}); const g=map.get(k); if(!g.img&&p.img)g.img=p.img; g.variants.push(p); });
+  return [...map.values()]; }
+function togglePick(name){ const p=WZ.base.find(x=>x.name===name); if(!p)return; const ex=WZ.items.find(it=>!it.manual&&it.name===name);
+  if(ex){ WZ.items=WZ.items.filter(x=>x!==ex); } else { if(WZ.items.length>=5){alert('เลือกได้สูงสุด 5 รายการ');return;} WZ.items.push({name:p.name,full:p.full,awo:p.awo,img:p.img,qty:1}); }
+  renderPkGrid(); }
+function renderPkGrid(){ const groups=pkGroups(); const shown=groups.slice(0,120);
+  const sel=new Set(WZ.items.filter(it=>!it.manual).map(it=>it.name)); const cnt=$('#pkCnt'); if(cnt)cnt.textContent=WZ.items.length;
+  $('#pkGrid').innerHTML=shown.map(g=>{
+    const imgTag=g.img?`<img src="${esc(thumbUrl(g.img))}" loading="lazy">`:'<span class="pkemoji">📷</span>';
+    if(g.variants.length===1){ const v=g.variants[0], on=sel.has(v.name);
+      return `<div class="pkcard ${on?'on':''}" data-name="${esc(v.name)}"><div class="pkimg">${imgTag}</div><div class="pknm">${esc(g.family)}</div>${on?'<div class="pkchk">✓</div>':''}</div>`; }
+    const anySel=g.variants.some(v=>sel.has(v.name));
+    return `<div class="pkcard ${anySel?'on':''}"><div class="pkimg">${imgTag}</div><div class="pknm">${esc(g.family)}</div><div class="pklbl">ตัวเลือก (${g.variants.length})</div><div class="pkopts">${g.variants.map(v=>{const on=sel.has(v.name); const lab=v.variant||'เลือก'; return `<button class="pkopt ${on?'on':''}" data-name="${esc(v.name)}" title="${esc(v.variant||v.name)}">${on?'✓ ':''}${esc(lab)}</button>`;}).join('')}</div></div>`;
+  }).join('') + (!groups.length?'<div class="muted" style="flex-basis:100%;width:100%;padding:12px">ไม่พบสินค้า</div>':(groups.length>shown.length?`<div class="muted" style="flex-basis:100%;width:100%;font-size:11px;padding:4px">แสดง 120 จาก ${groups.length} กลุ่ม — พิมพ์ค้นหาเพื่อแคบลง</div>`:''));
+  $('#pkGrid').querySelectorAll('.pkcard[data-name]').forEach(c=>c.addEventListener('click',()=>togglePick(c.dataset.name)));
+  $('#pkGrid').querySelectorAll('.pkopt[data-name]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();togglePick(b.dataset.name);}));
+}
+function renderGift(){ const el=$('#giftWrap'); el.innerHTML=`${WZ.giftImg?`<img src="${WZ.giftImg}">`:'<div class="ph">🎁</div>'}<label class="btnghost" style="cursor:pointer">${WZ.giftImg?'เปลี่ยนรูป':'อัปโหลดรูป'}<input id="cGiftFile" type="file" accept="image/*" style="display:none"></label>${WZ.giftImg?'<button class="btnghost" id="cGiftDel">ลบรูป</button>':''}`;
+  $('#cGiftFile').addEventListener('change',giftUpload); const d=$('#cGiftDel'); if(d)d.addEventListener('click',()=>{WZ.giftImg='';renderGift();renderPrev();}); }
+function giftUpload(e){ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(!f)return; const url=URL.createObjectURL(f), img=new Image();
+  img.onload=()=>{ URL.revokeObjectURL(url); let w=img.width,h=img.height,mx=360; if(w>h&&w>mx){h=Math.round(h*mx/w);w=mx;}else if(h>=w&&h>mx){w=Math.round(w*mx/h);h=mx;} const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h); try{WZ.giftImg=c.toDataURL('image/jpeg',0.82);}catch{} renderGift();renderPrev(); };
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('อัปโหลดรูปไม่สำเร็จ ลองไฟล์อื่น');}; img.src=url; }
+function renderPrev(){ const store=WZ.scope==='store'; const items=compItems(); const {full:sF,awo:sA}=compSums(items); const fIn=$('#cFull'),pIn=$('#cPromo'); if(fIn)fIn.placeholder=store?0:(sF||0); if(pIn)pIn.placeholder=store?0:(sA||0);
+  const gwp=(($('#cGwp')||{}).value||'').trim(); const rg=dRange(($('#cStart')||{}).value,($('#cEnd')||{}).value);
+  if(store){
+    const full=num(fIn?fIn.value:0), promo=num(pIn?pIn.value:0), sv=full>promo?full-promo:0, pct=full>0?Math.round(sv/full*100):0;
+    const nm=(($('#cRemark')||{}).value||'').trim()||'โปรทั้งร้าน';
+    const priceTxt = promo>0 ? fmt(promo)+(full>promo?` <s class="muted">${fmt(full)}</s> <span class="save">-${pct}%</span>`:'') : (pct>0?`ลด ${pct}%`:'โปรทั้งร้าน');
+    $('#cpv').innerHTML=`<div class="cprevcard" style="border:1px solid var(--line);border-radius:12px;background:var(--surface-2)"><div class="cph">🛍️</div><div style="flex:1;min-width:0"><div class="cpn">ทั้งร้าน · ${esc(nm)}</div><div class="cpp" style="color:var(--accent)">${priceTxt}</div>${rg?`<div class="muted" style="font-size:12px;margin-top:3px">📅 ${esc(rg)}</div>`:''}${gwp?`<div class="muted" style="font-size:12px;margin-top:3px">🎁 ${esc(gwp)}</div>`:''}</div>${WZ.giftImg?`<img src="${WZ.giftImg}" style="width:48px;height:48px;border-radius:9px;object-fit:cover">`:''}</div>`;
+    return;
+  }
+  const full=num(fIn?fIn.value:0)||sF, promo=num(pIn?pIn.value:0)||sA, sv=full>promo?full-promo:0, pct=full>0?Math.round(sv/full*100):0, img=items[0]&&items[0].img;
+  $('#cpv').innerHTML = items.length
+    ? `<div class="cprevcard" style="border:1px solid var(--line);border-radius:12px;background:var(--surface-2)">${img?`<img src="${esc(thumbUrl(img))}">`:'<div class="cph">📷</div>'}<div style="flex:1;min-width:0"><div class="cpn">${esc(compName(items))}</div><div class="cpp" style="color:var(--accent)">${fmt(promo)} ${full>promo?`<s class="muted">${fmt(full)}</s> <span class="save">-${pct}%</span>`:''}</div>${rg?`<div class="muted" style="font-size:12px;margin-top:3px">📅 ${esc(rg)}</div>`:''}${gwp?`<div class="muted" style="font-size:12px;margin-top:3px">🎁 ${esc(gwp)}</div>`:''}</div>${WZ.giftImg?`<img src="${WZ.giftImg}" style="width:48px;height:48px;border-radius:9px;object-fit:cover">`:''}</div>`
+    : '<div class="muted" style="padding:14px">เลือก/กรอกสินค้าอย่างน้อย 1 รายการ</div>'; }
+function addComposer(){ const store=WZ.scope==='store'; const items=compItems();
+  if(!store && !items.length){ alert('เลือก/กรอกสินค้าอย่างน้อย 1 รายการ'); return; }
+  const gwp=$('#cGwp').value.trim(), remark=$('#cRemark').value.trim();
+  const {full:sF,awo:sA}=compSums(items); const full=num($('#cFull').value)||(store?0:sF), promo=num($('#cPromo').value)||(store?0:sA);
+  if(store && promo<=0 && full<=0 && !gwp && !remark){ alert('ใส่ราคา/ส่วนลด หรือของแถม/หมายเหตุ สำหรับโปรทั้งร้าน'); return; }
+  const prices={}; CAMP.forEach(c=>prices[c.k]=promo); const cid='c'+Date.now(), mon=$('#cMonth').value||MONTH||SHEET_MONTH;
+  const nm = store ? ('🛍️ '+(remark||'โปรทั้งร้าน')) : compName(items);
+  const topic = (WZ.mode==='promo' && $('#cTopic')) ? $('#cTopic').value : '';
+  const tTag = (topic && topic!=='__new__' && topic!=='AWO') ? topic : '';
+  const item={ uid:cid, name:nm, storeWide:store, scope: store?'store':'items', kind: WZ.mode==='promo'?'promo':'basket', topic:tTag, sku:'', full, prices, gwp, remark, giftImg:WZ.giftImg||'', start:$('#cStart').value||'', end:$('#cEnd').value||'',
+    isSet: store?true:(items.length>1||items[0].qty>1), pid:'', autoImg: store?'':(items[0].img||''), custom:true, cid, month:mon,
+    parts: store?[]:items.map(p=>({name:p.name,qty:p.qty,img:p.img||''})) };
+  CUSTOM.push(item); saveCustom(); ITEMS.push(item);
+  if(tTag){ ASSIGN[item.uid]=Object.assign({}, ASSIGN[item.uid], {[tTag]: promo||0}); saveAssign(); SEL=tTag; }
+  MONTH=mon; closeComposer(); renderMonthSel(); renderChips(); renderCards(); }
+$('#newBasket').addEventListener('click',()=>openComposer('basket'));
+$('#newPromo').addEventListener('click',()=>openComposer('promo'));
+document.querySelectorAll('#compModes button').forEach(b=>b.addEventListener('click',()=>openComposer(b.dataset.cm)));
+$('#compX').addEventListener('click',closeComposer);
+$('#composer').addEventListener('click',e=>{ if(e.target.id==='composer')closeComposer(); });
+$('#cAdd').addEventListener('click',addComposer);
+
+$('#typeTog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  TYPE=b.dataset.t;[...$('#typeTog').children].forEach(x=>x.classList.toggle('on',x===b));
+  renderChips();VIEW==='cards'?renderCards():renderTable();});
+$('#viewTog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  VIEW=b.dataset.v;[...$('#viewTog').children].forEach(x=>x.classList.toggle('on',x===b));applyView();});
+$('#monthSel').addEventListener('change',e=>{ MONTH=e.target.value; updateHiddenBtn(); renderChips(); VIEW==='cards'?renderCards():renderTable(); });
+
+(async()=>{try{ try{LINKS=await (await fetch('catalog-links.json?cb='+Date.now())).json();}catch{LINKS={};}
+  await load(); loadImg(); loadPST(); loadPHID(); loadCustom(); loadGroups(); loadAssign(); loadCamps();
+  CUSTOM.forEach(c=>{ if(!c.uid) c.uid=c.cid||('c'+Math.random().toString(36).slice(2)); if(!c.month) c.month=SHEET_MONTH; });   // backfill uid+month for older saved promos
+  if(CUSTOM.length)ITEMS.push(...CUSTOM);
+  if(!ITEMS.length){$('#msg').className='msg err';$('#msg').textContent='ไม่พบรายการโปรโมชันในชีต';return;}
+  MONTH=SHEET_MONTH;   // start on the sheet's month
+  // default to the campaign with the most prices
+  SEL='AWO';   // first page = AWO
+  $('#sub').textContent=`สรุปราคาโปรสำหรับไลฟ์ · เลือกช่วงแคมเปญด้านล่างเพื่อดูราคาของช่วงนั้น · กด "คัดลอกคำพูด" ไว้ใช้พูดตอนไลฟ์`;
+  renderMonthSel();renderChips();renderCards();updateCount();updateHiddenBtn();
+  $('#msg').style.display='none';$('#result').hidden=false;
+  // load the product catalog in the background, then repaint so catalog-fallback images fill in
+  ensureCat().then(()=>{ _catImgCache.clear(); rerender(); }).catch(()=>{});
+}catch(e){$('#msg').className='msg err';$('#msg').textContent='ผิดพลาด: '+((e&&e.message)||e);}})();
+</script>
+</body>
+</html>
