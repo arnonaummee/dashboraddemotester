@@ -44,7 +44,34 @@ a{color:inherit;text-decoration:none}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 60% at 85% 10%,rgba(229,72,77,.12),transparent 60%),
   radial-gradient(50% 50% at 10% 90%,rgba(124,58,237,.10),transparent 60%);pointer-events:none}
-.hero .wrap{position:relative}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+.name-tag{display:inline-flex;align-items:center;gap:11px;margin-bottom:20px}
+.name-tag .av{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 8px 18px -6px rgba(229,72,77,.6)}
+.name-tag b{font-weight:700;font-size:15.5px;display:block;line-height:1.2}
+.name-tag span{color:var(--muted);font-size:12.5px}
+/* hero art */
+.hero-art{position:relative;min-height:470px;display:flex;align-items:center;justify-content:center}
+@media(max-width:920px){.hero-art{min-height:430px;margin-top:4px}}
+.hero-art .blob{position:absolute;border-radius:50%;filter:blur(48px);z-index:0;pointer-events:none}
+.hero-art .blob.b1{width:300px;height:300px;background:radial-gradient(circle,rgba(255,159,69,.55),transparent 70%);top:-6px;right:34px}
+.hero-art .blob.b2{width:250px;height:250px;background:radial-gradient(circle,rgba(229,72,77,.45),transparent 70%);bottom:4px;left:40px}
+.hero-art .blob.b3{width:220px;height:220px;background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);bottom:46px;right:4px}
+.phone{position:relative;z-index:2;width:236px;height:478px;border-radius:40px;background:linear-gradient(160deg,#1c1824,#2a2130);padding:9px;box-shadow:0 44px 90px -26px rgba(30,20,40,.55),0 0 0 1px rgba(0,0,0,.05);transform:rotate(-4deg);transition:transform .55s ease}
+.phone:hover{transform:rotate(-2deg) translateY(-5px)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#fff}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.fcard{position:absolute;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:15px;box-shadow:var(--shadow-lg);padding:11px 15px;line-height:1.35}
+.fcard.top{top:30px;left:-10px;animation:float1 5s ease-in-out infinite}
+.fcard.bot{bottom:48px;right:-16px;animation:float2 6s ease-in-out infinite}
+@keyframes float1{50%{transform:translateY(-9px)}}
+@keyframes float2{50%{transform:translateY(8px)}}
+.fcard b{font-weight:700;font-size:13.5px}
+.fcard small{color:var(--muted);font-size:11.5px}
+.pdot{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pdot.sp{background:#ee4d2d}.pdot.lz{background:#0f146d}.pdot.tk{background:#111}
+.pdots{display:flex;margin-bottom:7px}.pdots .pdot:not(:first-child){margin-left:-6px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:pulse 1.8s infinite}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--brand);background:#fff;border:1px solid #ffe0d6;padding:7px 15px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:22px}
 .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
@@ -211,18 +238,36 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 
 <header id="top" class="hero">
   <div class="wrap">
-    <span class="eyebrow"><span class="pulse"></span> E-Commerce · Marketplace · Online Growth</span>
-    <h1>บริหารแบรนด์ให้เติบโตบน <span class="g">Shopee · Lazada · TikTok Shop</span></h1>
-    <p class="lead">ผลงานการดูแลร้านค้า Official Store, วางแคมเปญ &amp; ดีล, ออกแบบครีเอทีฟ และวิเคราะห์ข้อมูลยอดขายแบบครบวงจร ให้กับหลายแบรนด์ความงามและสุขภาพ — พร้อมแดชบอร์ด BI ที่ใช้งานจริง</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="./demo/" target="_blank" rel="noopener">▶ เปิด Dashboard Demo</a>
-      <a class="btn btn-ghost" href="#exp-protriva">ดูผลงาน ↓</a>
+    <div class="hero-copy">
+      <div class="name-tag">
+        <span class="av">AK</span>
+        <span><b>Anon Kongdee</b><span>E-Commerce &amp; Marketplace Specialist</span></span>
+      </div>
+      <span class="eyebrow"><span class="pulse"></span> E-Commerce · Marketplace · Online Growth</span>
+      <h1>บริหารแบรนด์ให้เติบโตบน <span class="g">Shopee · Lazada · TikTok Shop</span></h1>
+      <p class="lead">ดูแลร้านค้า Official Store, วางแคมเปญ &amp; ดีล, ออกแบบครีเอทีฟ และวิเคราะห์ข้อมูลยอดขายแบบครบวงจร ให้กับหลายแบรนด์ความงามและสุขภาพ — พร้อมแดชบอร์ด BI ที่ใช้งานจริง</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./demo/" target="_blank" rel="noopener">▶ เปิด Dashboard Demo</a>
+        <a class="btn btn-ghost" href="#exp-protriva">ดูผลงาน ↓</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hm"><b>3</b><span>แพลตฟอร์มหลัก</span></div>
+        <div class="hm"><b>6</b><span>แบรนด์ที่ดูแล</span></div>
+        <div class="hm"><b>11.11 · 12.12</b><span>Mega Campaign</span></div>
+        <div class="hm"><b>Live + BI</b><span>ครบตั้งแต่ขายถึงวิเคราะห์</span></div>
+      </div>
     </div>
-    <div class="hero-meta">
-      <div class="hm"><b>3</b><span>แพลตฟอร์มหลัก</span></div>
-      <div class="hm"><b>6</b><span>แบรนด์ที่ดูแล</span></div>
-      <div class="hm"><b>11.11 · 12.12</b><span>Mega Campaign</span></div>
-      <div class="hm"><b>Live + BI</b><span>ครบตั้งแต่ขายถึงวิเคราะห์</span></div>
+    <div class="hero-art" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="phone"><div class="screen"><img src="img/canva/p08_f0e906fd.jpg" alt=""></div></div>
+      <div class="fcard top">
+        <div class="pdots"><span class="pdot sp"></span><span class="pdot lz"></span><span class="pdot tk"></span></div>
+        <b>3 Marketplaces</b><br><small>Shopee · Lazada · TikTok</small>
+      </div>
+      <div class="fcard bot">
+        <div style="display:flex;align-items:center;gap:7px"><span class="livedot"></span><b>LIVE · CEO On Air</b></div>
+        <small>ดันยอดช่วงแคมเปญ 11.11</small>
+      </div>
     </div>
   </div>
 </header>
