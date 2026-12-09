@@ -124,6 +124,30 @@ section.alt{background:var(--bg2)}
 .banner-stack .m{margin:0}
 .banner-hero{margin:0}
 
+/* sub-group heading + swipe rail */
+.sub-head2{font-size:14.5px;font-weight:600;color:var(--ink2);margin:28px 0 14px;display:flex;align-items:center;gap:9px}
+.sub-head2::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.rail-wrap{position:relative}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#d9d3e2 transparent}
+.rail::-webkit-scrollbar{height:7px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb{background:#d9d3e2;border-radius:999px}
+.rail .card{scroll-snap-align:start;flex:none;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in}
+.rail .card img{display:block;width:auto;max-width:none;transition:transform .5s ease}
+.rail .card:hover img{transform:scale(1.05)}
+.rail.h-tall .card img{height:420px}
+.rail.h-mid .card img{height:380px}
+.rail.h-short .card img{height:300px}
+@media(max-width:600px){.rail.h-tall .card img{height:330px}.rail.h-mid .card img{height:300px}.rail.h-short .card img{height:230px}}
+.rail .card .m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.rail .card:hover .m-tag{opacity:1;transform:none}
+.rail-nav{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;place-items:center;cursor:pointer;z-index:4;color:var(--ink);font-size:22px;line-height:1;padding-bottom:3px;transition:transform .15s,opacity .2s;user-select:none}
+.rail-nav:hover{transform:scale(1.09)}
+.rail-nav.prev{left:-8px}.rail-nav.next{right:-8px}
+@media(max-width:700px){.rail-nav{display:none}}
+.swipe-hint{font-size:12.5px;color:var(--muted);margin:2px 0 0;display:none;align-items:center;gap:6px}
+@media(max-width:700px){.swipe-hint{display:flex}}
+
 /* dashboard feature */
 .feat{background:linear-gradient(135deg,#17131f 0%,#2a1a2e 60%,#3a1f24 100%);color:#fff;border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
 .feat::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 80% 0%,rgba(255,122,69,.22),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(124,58,237,.22),transparent 60%)}
@@ -177,8 +201,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <div class="nav-links">
       <a href="#official-stores">ร้านค้าจริง</a>
       <a href="#exp-protriva">Protriva</a>
-      <a href="#tiktok">TikTok</a>
-      <a href="#creative">ครีเอทีฟ</a>
+      <a href="#exp-retherla">Retherla</a>
       <a href="#dashboard">Dashboard</a>
       <a class="nav-cta" href="./demo/" target="_blank" rel="noopener">เปิด Live Demo ↗</a>
     </div>
@@ -302,87 +325,99 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
   </div>
 </section>
 
-<!-- 3. TIKTOK -->
-<section id="tiktok">
+<!-- EXPERIENCE 2 — Retherla / Terry · benutra · GalaCamille -->
+<section id="exp-retherla" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">03 — TikTok Shop</span>
-      <h2>Creators Summit &amp; LIVE Campaign บน TikTok</h2>
-      <p>เข้าร่วม TikTok Creators &amp; Creativity Summit 2025 และ Mega Sales พร้อมวางคีย์วิชวลไลฟ์ CEO สายบิวตี้, 11.11 On Air และไลฟ์แบรนด์ benutra · Terry เพื่อดัน GMV ในช่วงพีค</p>
+      <span class="role-badge">ประสบการณ์ทำงาน · งานที่ 2</span>
+      <h2>Retherla Co., Ltd.</h2>
+      <div class="role-meta">
+        <span class="rm">Terry · benutra · GalaCamille</span>
+        <span class="sep">·</span>
+        <span class="rm role">Key Account Management</span>
+        <span class="sep">·</span>
+        <span class="rm date">พ.ย. 2024 – ปัจจุบัน</span>
+      </div>
+      <p>ดูแล 3 แบรนด์ (Terry Skincare · benutra · GalaCamille) ครบทุกแพลตฟอร์ม — วางคีย์วิชวล, แคมเปญไลฟ์ CEO On Air, จัดหน้าร้าน, ลงแบนเนอร์/NPD และคุมคุณภาพบัญชีร้านบน TikTok Shop · Shopee · Lazada</p>
     </div>
-    <div class="masonry">
-      <a class="m" data-full="img/canva/p06_3f72ee2a.jpg"><img src="img/canva/p06_3f72ee2a.jpg" loading="lazy" alt="TikTok Creators & Creativity Summit Thailand 2025"><span class="m-tag tk">TikTok Summit 2025</span></a>
-      <a class="m" data-full="img/canva/p06_6ac406e3.jpg"><img src="img/canva/p06_6ac406e3.jpg" loading="lazy" alt="TikTok Summit — agenda"><span class="m-tag tk">Summit · Agenda</span></a>
-      <a class="m" data-full="img/canva/p06_82767fbb.jpg"><img src="img/canva/p06_82767fbb.jpg" loading="lazy" alt="TikTok Mega Sales 2025 Key Visual"><span class="m-tag tk">TikTok Mega Sales</span></a>
-      <a class="m" data-full="img/canva/p06_6fe6bb5e.jpg"><img src="img/canva/p06_6fe6bb5e.jpg" loading="lazy" alt="TikTok Mega Sales 2025 ที่บูธงาน"><span class="m-tag tk">Mega Sales · On Site</span></a>
-      <a class="m" data-full="img/canva/p06_086026f6.jpg"><img src="img/canva/p06_086026f6.jpg" loading="lazy" alt="TikTok — Setting the Stage for Success"><span class="m-tag tk">Setting the Stage</span></a>
-      <a class="m" data-full="img/canva/p06_ec746af3.jpg"><img src="img/canva/p06_ec746af3.jpg" loading="lazy" alt="TikTok — Creator economy is booming"><span class="m-tag tk">Creator Economy</span></a>
-      <a class="m" data-full="img/canva/p07_5a8b0e80.png"><img src="img/canva/p07_5a8b0e80.png" loading="lazy" alt="TikTok Shop CEO สายบิวตี้ พร้อมดีลเด็ด"><span class="m-tag tk">CEO สายบิวตี้ · LIVE</span></a>
-      <a class="m" data-full="img/canva/p07_a875fd32.jpg"><img src="img/canva/p07_a875fd32.jpg" loading="lazy" alt="TikTok Shop 11.11 CEO On Air — Terry"><span class="m-tag tk">Terry · 11.11 On Air</span></a>
-      <a class="m" data-full="img/canva/p07_161956d4.jpg"><img src="img/canva/p07_161956d4.jpg" loading="lazy" alt="TikTok Shop ตารางไลฟ์ benutra"><span class="m-tag tk">benutra · LIVE Schedule</span></a>
-      <a class="m" data-full="img/canva/p07_e6b16af3.jpg"><img src="img/canva/p07_e6b16af3.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน LIVE"><span class="m-tag tk">benutra · LIVE KV</span></a>
-      <a class="m" data-full="img/canva/p07_e6be692f.jpg"><img src="img/canva/p07_e6be692f.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน LIVE"><span class="m-tag tk">benutra · LIVE KV</span></a>
-    </div>
-  </div>
-</section>
 
-<!-- 4. KEY VISUAL -->
-<section id="creative" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">04 — Creative &amp; Key Visual</span>
-      <h2>ครีเอทีฟ &amp; Key Visual แคมเปญ</h2>
-      <p>ออกแบบคีย์วิชวลที่ขายได้จริง — KV สกินแคร์ Terry บน LazMall, แคมเปญ GalaCamille และแบนเนอร์ Mega Sale ให้สอดคล้องกับจังหวะโปรและตัวตนของแต่ละแบรนด์</p>
+    <!-- TikTok -->
+    <h3 class="sub-head reveal"><span class="pf tk">TikTok Shop</span> สัมมนา · Live · Key Visual</h3>
+    <div class="sub-head2 reveal">งานสัมมนา &amp; TikTok Creators &amp; Creativity Summit 2025</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-short">
+        <a class="card" data-full="img/canva/p06_3f72ee2a.jpg"><img src="img/canva/p06_3f72ee2a.jpg" loading="lazy" alt="TikTok Creators & Creativity Summit Thailand 2025"><span class="m-tag">Creators Summit 2025</span></a>
+        <a class="card" data-full="img/canva/p06_6fe6bb5e.jpg"><img src="img/canva/p06_6fe6bb5e.jpg" loading="lazy" alt="TikTok Mega Sales 2025 ที่บูธงาน"><span class="m-tag">Mega Sales · On Site</span></a>
+        <a class="card" data-full="img/canva/p06_6ac406e3.jpg"><img src="img/canva/p06_6ac406e3.jpg" loading="lazy" alt="TikTok Summit — agenda"><span class="m-tag">Summit · Agenda</span></a>
+        <a class="card" data-full="img/canva/p06_ec746af3.jpg"><img src="img/canva/p06_ec746af3.jpg" loading="lazy" alt="TikTok — Creator economy is booming"><span class="m-tag">Creator Economy</span></a>
+        <a class="card" data-full="img/canva/p06_82767fbb.jpg"><img src="img/canva/p06_82767fbb.jpg" loading="lazy" alt="TikTok Mega Sales 2025 Key Visual"><span class="m-tag">Mega Sales KV</span></a>
+        <a class="card" data-full="img/canva/p06_086026f6.jpg"><img src="img/canva/p06_086026f6.jpg" loading="lazy" alt="TikTok — Setting the Stage for Success"><span class="m-tag">Setting the Stage</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
     </div>
-    <div class="masonry">
-      <a class="m" data-full="img/canva/p10_1f52b7ee.png"><img src="img/canva/p10_1f52b7ee.png" loading="lazy" alt="LazMall Terry — สกินแคร์เพื่อนผิว ลดสูงสุด 50%"><span class="m-tag lz">LazMall · Terry</span></a>
-      <a class="m" data-full="img/canva/p10_b9085c16.jpg"><img src="img/canva/p10_b9085c16.jpg" loading="lazy" alt="LazMall Terry Skincare — จบปัญหาผิวกวนใจ"><span class="m-tag lz">Terry · Key Visual</span></a>
-      <a class="m" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip"><span class="m-tag lz">LazMall · GalaCamille</span></a>
-      <a class="m" data-full="img/canva/p09_9ef73773.jpg"><img src="img/canva/p09_9ef73773.jpg" loading="lazy" alt="Shopee แคมเปญ ลด 80%"><span class="m-tag sp">Shopee · Mega Sale</span></a>
-      <a class="m" data-full="img/canva/p09_251cb2fa.jpg"><img src="img/canva/p09_251cb2fa.jpg" loading="lazy" alt="แบนเนอร์หน้าร้าน Shopee"><span class="m-tag sp">Shopee · Banner</span></a>
-      <a class="m" data-full="img/canva/p09_d46a6eb6.png"><img src="img/canva/p09_d46a6eb6.png" loading="lazy" alt="แบนเนอร์โปรโมชัน Shopee Mall"><span class="m-tag sp">Shopee Mall · Promo</span></a>
-    </div>
-  </div>
-</section>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
 
-<!-- 5. STOREFRONT DESIGN -->
-<section id="storefront">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">05 — Storefront Design</span>
-      <h2>ดีไซน์หน้าร้าน ทั้งมือถือ &amp; เดสก์ท็อป</h2>
-      <p>จัดหน้าร้านให้ดูพรีเมียมและพร้อมขาย — แบนเนอร์, Shopee Video, ดีลเด่น และเลย์เอาต์สินค้าของ Terry · benutra · GalaCamille ทั้งบนแอปมือถือและหน้าเว็บ</p>
+    <div class="sub-head2 reveal">Live Banner · CEO On Air (Terry · benutra)</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-mid">
+        <a class="card" data-full="img/canva/p07_a875fd32.jpg"><img src="img/canva/p07_a875fd32.jpg" loading="lazy" alt="TikTok Shop 11.11 CEO On Air — Terry"><span class="m-tag">Terry · 11.11 On Air</span></a>
+        <a class="card" data-full="img/canva/p07_5a8b0e80.png"><img src="img/canva/p07_5a8b0e80.png" loading="lazy" alt="TikTok Shop CEO สายบิวตี้ พร้อมดีลเด็ด"><span class="m-tag">CEO สายบิวตี้</span></a>
+        <a class="card" data-full="img/canva/p07_e6b16af3.jpg"><img src="img/canva/p07_e6b16af3.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน — พ.ค."><span class="m-tag">benutra · พ.ค. 68</span></a>
+        <a class="card" data-full="img/canva/p07_e6be692f.jpg"><img src="img/canva/p07_e6be692f.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน — ก.ย."><span class="m-tag">benutra · ก.ย. 68</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
     </div>
-    <div class="masonry">
-      <a class="m" data-full="img/canva/p08_e66e091a.jpg"><img src="img/canva/p08_e66e091a.jpg" loading="lazy" alt="หน้าร้าน Terry — 8.8 ดีบิวตี้ช้อปคุ้ม"><span class="m-tag sp">Terry · Storefront</span></a>
-      <a class="m" data-full="img/canva/p08_f0e906fd.jpg"><img src="img/canva/p08_f0e906fd.jpg" loading="lazy" alt="ShopeeBeauty Catchy Trend — GalaCamille"><span class="m-tag sp">ShopeeBeauty · GalaCamille</span></a>
-      <a class="m" data-full="img/canva/p08_af83b99f.jpg"><img src="img/canva/p08_af83b99f.jpg" loading="lazy" alt="หน้าร้าน GalaCamille บน Shopee"><span class="m-tag sp">GalaCamille · Store</span></a>
-      <a class="m" data-full="img/canva/p08_29921153.jpg"><img src="img/canva/p08_29921153.jpg" loading="lazy" alt="หน้าร้าน Benutra Thailand บน Shopee"><span class="m-tag sp">benutra · Store</span></a>
-      <a class="m" data-full="img/canva/p08_d38ab24d.jpg"><img src="img/canva/p08_d38ab24d.jpg" loading="lazy" alt="หน้าร้าน Shopee — Shopee Video &amp; Trendy"><span class="m-tag sp">Shopee Video · Store</span></a>
-      <a class="m" data-full="img/canva/p08_f5f2b245.jpg"><img src="img/canva/p08_f5f2b245.jpg" loading="lazy" alt="หน้าร้าน Shopee — ดีลเด็ดบิวตี้"><span class="m-tag sp">Shopee · Beauty Deals</span></a>
-      <a class="m" data-full="img/canva/p11_4ddb2d26.png"><img src="img/canva/p11_4ddb2d26.png" loading="lazy" alt="หน้าร้านบนเว็บ Terry"><span class="m-tag sp">Desktop · Terry</span></a>
-      <a class="m" data-full="img/canva/p11_beee7a5b.png"><img src="img/canva/p11_beee7a5b.png" loading="lazy" alt="หน้าร้านบนเว็บ แคมเปญ ลด 80%"><span class="m-tag sp">Desktop · Campaign</span></a>
-      <a class="m" data-full="img/canva/p12_5b45be0b.png"><img src="img/canva/p12_5b45be0b.png" loading="lazy" alt="หน้าร้านบนเว็บ — แบนเนอร์ 40%"><span class="m-tag sp">Desktop · Storefront</span></a>
-      <a class="m" data-full="img/canva/p12_6dad239c.png"><img src="img/canva/p12_6dad239c.png" loading="lazy" alt="หน้าร้านบนเว็บ benutra — แคมเปญ 80%"><span class="m-tag sp">Desktop · benutra</span></a>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+    <div class="banner-stack reveal" style="max-width:860px;margin-top:4px">
+      <a class="m" data-full="img/canva/p07_161956d4.jpg"><img src="img/canva/p07_161956d4.jpg" loading="lazy" alt="TikTok Shop × benutra — ตารางไลฟ์ Tetra SOD"><span class="m-tag tk">benutra · LIVE Schedule</span></a>
     </div>
-  </div>
-</section>
 
-<!-- 6. SELLER CENTER / BACK OFFICE -->
-<section id="backoffice" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">06 — Seller Center</span>
-      <h2>ดูแลหลังบ้าน &amp; คุณภาพบัญชีร้าน</h2>
-      <p>บริหารร้านบน Seller Center ให้สุขภาพบัญชีแข็งแรง — คะแนนสถานะบัญชี, ตัวชี้วัดการจัดส่ง/บริการ และอัตราความพึงพอใจ คุมให้ผ่านเป้าทุกตัวชี้วัด</p>
+    <!-- Shopee -->
+    <h3 class="sub-head reveal"><span class="pf sp">Shopee</span> หน้าร้าน · แบนเนอร์ &amp; NPD</h3>
+    <div class="sub-head2 reveal">หน้าร้าน (Storefront)</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-tall">
+        <a class="card" data-full="img/canva/p08_e66e091a.jpg"><img src="img/canva/p08_e66e091a.jpg" loading="lazy" alt="หน้าร้าน Terry — 8.8 ดีบิวตี้ช้อปคุ้ม"><span class="m-tag">Terry · 8.8</span></a>
+        <a class="card" data-full="img/canva/p08_f0e906fd.jpg"><img src="img/canva/p08_f0e906fd.jpg" loading="lazy" alt="ShopeeBeauty Catchy Trend — GalaCamille"><span class="m-tag">GalaCamille · Catchy Trend</span></a>
+        <a class="card" data-full="img/canva/p08_af83b99f.jpg"><img src="img/canva/p08_af83b99f.jpg" loading="lazy" alt="หน้าร้าน GalaCamille บน Shopee"><span class="m-tag">GalaCamille · Store</span></a>
+        <a class="card" data-full="img/canva/p08_29921153.jpg"><img src="img/canva/p08_29921153.jpg" loading="lazy" alt="หน้าร้าน Benutra Thailand บน Shopee"><span class="m-tag">benutra · Store</span></a>
+        <a class="card" data-full="img/canva/p08_d38ab24d.jpg"><img src="img/canva/p08_d38ab24d.jpg" loading="lazy" alt="หน้าร้าน Shopee — Shopee Video & Trendy"><span class="m-tag">Shopee Video</span></a>
+        <a class="card" data-full="img/canva/p08_f5f2b245.jpg"><img src="img/canva/p08_f5f2b245.jpg" loading="lazy" alt="หน้าร้าน Shopee — ดีลเด็ดบิวตี้"><span class="m-tag">Beauty Deals</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
     </div>
-    <div class="masonry wide">
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <div class="sub-head2 reveal">แบนเนอร์แคมเปญ &amp; NPD</div>
+    <div class="banner-stack reveal" style="max-width:900px">
+      <a class="m" data-full="img/canva/p09_251cb2fa.jpg"><img src="img/canva/p09_251cb2fa.jpg" loading="lazy" alt="Shopee 4.4 — ดีลบิวตี้ฮอตรับซัมเมอร์ ลด 80%"><span class="m-tag sp">Shopee 4.4 · ลด 80%</span></a>
+      <a class="m" data-full="img/canva/p09_9ef73773.jpg"><img src="img/canva/p09_9ef73773.jpg" loading="lazy" alt="ShopeeBeauty ดีลเด็ดบิวตี้ ช้อปรับซัมเมอร์ ลด 80% 2000"><span class="m-tag sp">ShopeeBeauty · 80% 2000</span></a>
+      <a class="m" data-full="img/canva/p09_d46a6eb6.png"><img src="img/canva/p09_d46a6eb6.png" loading="lazy" alt="benutra × HER HYNESS — ซื้อครบรับแคปซูล FREE"><span class="m-tag sp">benutra · Her Hyness FREE</span></a>
+      <a class="m" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip ลด 40%+50%"><span class="m-tag sp">GalaCamille · Blandy Lip</span></a>
+    </div>
+
+    <!-- Lazada -->
+    <h3 class="sub-head reveal"><span class="pf lz">Lazada</span> Terry LazMall Key Visual</h3>
+    <div class="rail-wrap reveal">
+      <div class="rail h-tall">
+        <a class="card" data-full="img/canva/p10_1f52b7ee.png"><img src="img/canva/p10_1f52b7ee.png" loading="lazy" alt="LazMall Terry — สกินแคร์เพื่อนผิว ลดสูงสุด 50%"><span class="m-tag">สกินแคร์เพื่อนผิว</span></a>
+        <a class="card" data-full="img/canva/p10_b9085c16.jpg"><img src="img/canva/p10_b9085c16.jpg" loading="lazy" alt="LazMall Terry Skincare — จบปัญหาผิวกวนใจ"><span class="m-tag">Terry Skincare · Duran Dura</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <!-- Seller Center -->
+    <h3 class="sub-head reveal"><span class="pf tk">Seller Center</span> คุณภาพบัญชีร้าน &amp; หลังบ้าน</h3>
+    <div class="masonry wide reveal">
       <a class="m" data-full="img/canva/p13_8e3f507a.png"><img src="img/canva/p13_8e3f507a.png" loading="lazy" alt="Seller Center — คะแนนสถานะบัญชี"><span class="m-tag tk">Account Health</span></a>
       <a class="m" data-full="img/canva/p13_e7b1d87e.png"><img src="img/canva/p13_e7b1d87e.png" loading="lazy" alt="Seller Center — ประสิทธิภาพตามตัวชี้วัด"><span class="m-tag tk">Performance KPI</span></a>
       <a class="m" data-full="img/canva/p13_31dcbc52.png"><img src="img/canva/p13_31dcbc52.png" loading="lazy" alt="Seller Center — รายละเอียดตัวชี้วัด"><span class="m-tag tk">Metrics Detail</span></a>
       <a class="m" data-full="img/canva/p13_72feee08.png"><img src="img/canva/p13_72feee08.png" loading="lazy" alt="Seller Center — ภาพรวมบัญชีร้าน"><span class="m-tag tk">Account Overview</span></a>
-      <a class="m" data-full="img/canva/p13_7ee78026.png"><img src="img/canva/p13_7ee78026.png" loading="lazy" alt="Seller Center — แดชบอร์ดหลังบ้าน"><span class="m-tag tk">Back Office</span></a>
-      <a class="m" data-full="img/canva/p13_38bdbb22.png"><img src="img/canva/p13_38bdbb22.png" loading="lazy" alt="Seller Center — รายงานข้อมูลร้าน"><span class="m-tag tk">Seller Report</span></a>
     </div>
   </div>
 </section>
@@ -393,7 +428,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <div class="feat reveal">
       <div class="feat-in">
         <div class="feat-txt">
-          <span class="sec-tag">07 — Data &amp; Analytics</span>
+          <span class="sec-tag">Data &amp; Analytics</span>
           <h2>Executive Dashboard — จากยอดขายสู่การตัดสินใจ</h2>
           <p>แดชบอร์ด BI ที่ผมใช้บริหารธุรกิจจริง รวมข้อมูลหลายแพลตฟอร์มไว้ที่เดียว ดูยอดขาย เทียบเป้า วิเคราะห์ทราฟฟิก ค่าโฆษณา/ROAS ไลฟ์ และวางแผนธุรกิจล่วงหน้า</p>
           <ul class="feat-list">
@@ -441,6 +476,15 @@ lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src=''});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+document.querySelectorAll('.rail-wrap').forEach(function(w){
+  var rail=w.querySelector('.rail');if(!rail)return;
+  w.querySelectorAll('.rail-nav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var dir=btn.classList.contains('next')?1:-1;
+      rail.scrollBy({left:dir*Math.round(rail.clientWidth*.8),behavior:'smooth'});
+    });
+  });
+});
 </script>
 </body>
 </html>
