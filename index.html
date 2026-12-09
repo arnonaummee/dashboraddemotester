@@ -107,6 +107,23 @@ section.alt{background:var(--bg2)}
 .m-tag.lz{background:rgba(124,58,237,.92)}
 .m-tag.sp{background:rgba(229,72,77,.92)}
 
+/* work-experience header meta */
+.role-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:15px}
+.role-meta .rm{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink)}
+.role-meta .rm.role{font-weight:600;color:var(--ink2)}
+.role-meta .rm.date{color:var(--muted);font-weight:500}
+.role-meta .sep{color:#d9d3e2;font-weight:400}
+.role-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:#fff;border:1px solid #ffe0d6;padding:5px 12px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:14px}
+.sub-head{display:flex;align-items:center;gap:10px;font-size:17.5px;font-weight:700;letter-spacing:-.01em;margin:40px 0 16px;color:var(--ink)}
+.sub-head .pf{flex:none}
+.pf{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#fff;padding:3px 11px;border-radius:999px}
+.pf.sp{background:#ee4d2d}.pf.lz{background:#0f146d}.pf.tk{background:#111}
+.banner-board{display:grid;grid-template-columns:1fr .76fr;gap:16px;align-items:start}
+@media(max-width:760px){.banner-board{grid-template-columns:1fr}}
+.banner-stack{display:flex;flex-direction:column;gap:12px}
+.banner-stack .m{margin:0}
+.banner-hero{margin:0}
+
 /* dashboard feature */
 .feat{background:linear-gradient(135deg,#17131f 0%,#2a1a2e 60%,#3a1f24 100%);color:#fff;border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
 .feat::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 80% 0%,rgba(255,122,69,.22),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(124,58,237,.22),transparent 60%)}
@@ -159,8 +176,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <a class="brand-mark" href="#top"><span class="dot">AK</span> Anon&nbsp;Kongdee</a>
     <div class="nav-links">
       <a href="#official-stores">ร้านค้าจริง</a>
-      <a href="#shopee">Shopee</a>
-      <a href="#lazada">Lazada</a>
+      <a href="#exp-protriva">Protriva</a>
       <a href="#tiktok">TikTok</a>
       <a href="#creative">ครีเอทีฟ</a>
       <a href="#dashboard">Dashboard</a>
@@ -177,7 +193,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <p class="lead">ผลงานการดูแลร้านค้า Official Store, วางแคมเปญ &amp; ดีล, ออกแบบครีเอทีฟ และวิเคราะห์ข้อมูลยอดขายแบบครบวงจร ให้กับหลายแบรนด์ความงามและสุขภาพ — พร้อมแดชบอร์ด BI ที่ใช้งานจริง</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="./demo/" target="_blank" rel="noopener">▶ เปิด Dashboard Demo</a>
-      <a class="btn btn-ghost" href="#shopee">ดูผลงาน ↓</a>
+      <a class="btn btn-ghost" href="#exp-protriva">ดูผลงาน ↓</a>
     </div>
     <div class="hero-meta">
       <div class="hm"><b>3</b><span>แพลตฟอร์มหลัก</span></div>
@@ -237,42 +253,51 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
   </div>
 </section>
 
-<!-- 1. SHOPEE -->
-<section id="shopee">
+<!-- EXPERIENCE 1 — NutritionScienceLaboratory / Protriva -->
+<section id="exp-protriva">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-tag">01 — Shopee</span>
-      <h2>ร้านค้า · แคมเปญ &amp; สัมมนากับ Shopee</h2>
-      <p>ดูแล Official Store หลายแบรนด์บน Shopee — จัดหน้าร้าน ลงแคมเปญ Mega Sale อย่าง 10.10 และเข้าร่วมงานสัมมนา/รางวัลผู้ขายกับทีม Shopee โดยตรง</p>
+      <span class="role-badge">ประสบการณ์ทำงาน · งานที่ 1</span>
+      <h2>NutritionScienceLaboratory (Thailand) Co., Ltd.</h2>
+      <div class="role-meta">
+        <span class="rm">Protriva Official</span>
+        <span class="sep">·</span>
+        <span class="rm role">Key Account Management</span>
+        <span class="sep">·</span>
+        <span class="rm date">ก.ค. – ต.ค. 2024</span>
+      </div>
+      <p>ดูแลแบรนด์ Protriva Official และแบรนด์ในเครือ (BePro Mall · Chewa Organic · Dr.PONG) บน Shopee &amp; Lazada — จัดหน้าร้าน Official Store, ลงแคมเปญ Mega Sale อย่าง 10.10, วางดีลโปรโมชัน และเข้าร่วมงานสัมมนา/รางวัลผู้ขายกับทีมแพลตฟอร์มโดยตรง</p>
     </div>
-    <div class="masonry">
-      <a class="m" data-full="img/canva/p01_53f07ee3.png"><img src="img/canva/p01_53f07ee3.png" loading="lazy" alt="Protriva Official Store บน Shopee"><span class="m-tag sp">Shopee · Protriva Official</span></a>
-      <a class="m" data-full="img/canva/p01_020c982c.png"><img src="img/canva/p01_020c982c.png" loading="lazy" alt="แคมเปญ 10.10 BePro Mall บน Shopee"><span class="m-tag sp">Shopee · 10.10 BePro</span></a>
-      <a class="m" data-full="img/canva/p01_05865ca6.png"><img src="img/canva/p01_05865ca6.png" loading="lazy" alt="หน้าร้าน Shopee Mall"><span class="m-tag sp">Shopee · Storefront</span></a>
-      <a class="m" data-full="img/canva/p01_6726386a.jpg"><img src="img/canva/p01_6726386a.jpg" loading="lazy" alt="Shopee Awards Thailand 2024"><span class="m-tag sp">Shopee Awards 2024</span></a>
-      <a class="m" data-full="img/canva/p01_b33efeca.jpg"><img src="img/canva/p01_b33efeca.jpg" loading="lazy" alt="งานสัมมนาผู้ขาย Shopee"><span class="m-tag sp">Shopee · Seller Seminar</span></a>
-      <a class="m" data-full="img/canva/p01_cf54ffff.jpg"><img src="img/canva/p01_cf54ffff.jpg" loading="lazy" alt="งานสัมมนา Shopee บนเวที"><span class="m-tag sp">Shopee · On Stage</span></a>
-    </div>
-  </div>
-</section>
 
-<!-- 2. LAZADA -->
-<section id="lazada" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="sec-tag">02 — Lazada</span>
-      <h2>Seller Conference &amp; แคมเปญ Lazada</h2>
-      <p>เข้าร่วม Lazada Seller Mega Conference “Step Up Your Success” และวางดีลแคมเปญ LazMall — Half Price, Mega Deals และโปรส่งฟรี ให้ตรงจังหวะแคมเปญ 9.9 / 11.11 / 12.12</p>
-    </div>
+    <h3 class="sub-head reveal"><span class="pf sp">Shopee</span> ร้านค้า · แคมเปญ · งานสัมมนา</h3>
     <div class="masonry">
-      <a class="m" data-full="img/canva/p02_1eae20a7.jpg"><img src="img/canva/p02_1eae20a7.jpg" loading="lazy" alt="Lazada Seller Mega Conference 2025"><span class="m-tag lz">Lazada · Seller Conference</span></a>
-      <a class="m" data-full="img/canva/p02_8309d8f1.png"><img src="img/canva/p02_8309d8f1.png" loading="lazy" alt="Lazada Step Up Your Success — แคมเปญ"><span class="m-tag lz">Lazada · Mega Campaign</span></a>
-      <a class="m" data-full="img/canva/p02_115a09b5.png"><img src="img/canva/p02_115a09b5.png" loading="lazy" alt="Lazada Step Up Your Success — agenda"><span class="m-tag lz">Lazada · Step Up</span></a>
-      <a class="m" data-full="img/canva/p02_8abb6218.png"><img src="img/canva/p02_8abb6218.png" loading="lazy" alt="Lazada Step Up Your Success — session"><span class="m-tag lz">Lazada · Seminar</span></a>
-      <a class="m" data-full="img/canva/p05_dfae6ab1.jpg"><img src="img/canva/p05_dfae6ab1.jpg" loading="lazy" alt="Lazada Half Price ทุกวันที่ 15"><span class="m-tag lz">Lazada · Half Price</span></a>
-      <a class="m" data-full="img/canva/p05_c32726b8.jpg"><img src="img/canva/p05_c32726b8.jpg" loading="lazy" alt="แบนเนอร์โปร #ซื้อปุ๊บปังปั๊บ"><span class="m-tag lz">Lazada · Promo Banner</span></a>
-      <a class="m" data-full="img/canva/p05_3ca26820.jpg"><img src="img/canva/p05_3ca26820.jpg" loading="lazy" alt="Lazada Mega Deals ลด 90%"><span class="m-tag lz">Lazada · Mega Deals</span></a>
-      <a class="m" data-full="img/canva/p05_2d9f792b.jpg"><img src="img/canva/p05_2d9f792b.jpg" loading="lazy" alt="Lazada ลด 80% ส่งฟรีไม่มีขั้นต่ำ"><span class="m-tag lz">Lazada · Free Shipping</span></a>
+      <a class="m" data-full="img/canva/p01_53f07ee3.png"><img src="img/canva/p01_53f07ee3.png" loading="lazy" alt="Protriva Official Store บน Shopee"><span class="m-tag sp">Protriva Official</span></a>
+      <a class="m" data-full="img/canva/p01_020c982c.png"><img src="img/canva/p01_020c982c.png" loading="lazy" alt="แคมเปญ 10.10 BePro Mall บน Shopee"><span class="m-tag sp">10.10 · BePro Mall</span></a>
+      <a class="m" data-full="img/canva/p01_05865ca6.png"><img src="img/canva/p01_05865ca6.png" loading="lazy" alt="หน้าร้าน Chewa Organic บน Shopee"><span class="m-tag sp">Chewa Organic Store</span></a>
+      <a class="m" data-full="img/canva/p01_6726386a.jpg"><img src="img/canva/p01_6726386a.jpg" loading="lazy" alt="Shopee Awards Thailand 2024"><span class="m-tag sp">Shopee Awards 2024</span></a>
+      <a class="m" data-full="img/canva/p01_b33efeca.jpg"><img src="img/canva/p01_b33efeca.jpg" loading="lazy" alt="งานสัมมนาผู้ขาย Shopee"><span class="m-tag sp">Seller Seminar</span></a>
+      <a class="m" data-full="img/canva/p01_cf54ffff.jpg"><img src="img/canva/p01_cf54ffff.jpg" loading="lazy" alt="งานสัมมนา Shopee บนเวที"><span class="m-tag sp">On Stage</span></a>
+    </div>
+
+    <h3 class="sub-head reveal"><span class="pf lz">Lazada</span> Seller Conference “Step Up Your Success”</h3>
+    <div class="masonry">
+      <a class="m" data-full="img/canva/p02_1eae20a7.jpg"><img src="img/canva/p02_1eae20a7.jpg" loading="lazy" alt="Lazada Seller Mega Conference"><span class="m-tag lz">Seller Mega Conference</span></a>
+      <a class="m" data-full="img/canva/p02_8309d8f1.png"><img src="img/canva/p02_8309d8f1.png" loading="lazy" alt="Lazada Step Up Your Success — แคมเปญ"><span class="m-tag lz">Mega Campaign Plan</span></a>
+      <a class="m" data-full="img/canva/p02_115a09b5.png"><img src="img/canva/p02_115a09b5.png" loading="lazy" alt="Lazada Step Up Your Success — agenda"><span class="m-tag lz">Step Up · Agenda</span></a>
+      <a class="m" data-full="img/canva/p02_8abb6218.png"><img src="img/canva/p02_8abb6218.png" loading="lazy" alt="Lazada Step Up Your Success — session"><span class="m-tag lz">Conference Session</span></a>
+    </div>
+
+    <h3 class="sub-head reveal">แบนเนอร์ &amp; ดีลที่โปรโมทตอนทำงาน</h3>
+    <div class="banner-board reveal">
+      <div class="banner-stack">
+        <a class="m" data-full="img/canva/p05_25891510.jpg"><img src="img/canva/p05_25891510.jpg" loading="lazy" alt="โปรแรงแซงทุกดีล ลด 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_9e2fdcc8.jpg"><img src="img/canva/p05_9e2fdcc8.jpg" loading="lazy" alt="น้ำมันงาดำสกัดเย็น ลด 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_5204c57f.jpg"><img src="img/canva/p05_5204c57f.jpg" loading="lazy" alt="Official Store ส่งฟรีขั้นต่ำ 0 บาท — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_3ca26820.jpg"><img src="img/canva/p05_3ca26820.jpg" loading="lazy" alt="Mega Deals ลดกระหน่ำ 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_2d9f792b.jpg"><img src="img/canva/p05_2d9f792b.jpg" loading="lazy" alt="ส่งฟรีไม่มีขั้นต่ำ ลด 80% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_c32726b8.jpg"><img src="img/canva/p05_c32726b8.jpg" loading="lazy" alt="#ช้อปปี้ป้ายยา แบรนด์ดังเปิดตัวสินค้าใหม่"></a>
+      </div>
+      <a class="m banner-hero" data-full="img/canva/p05_dfae6ab1.jpg"><img src="img/canva/p05_dfae6ab1.jpg" loading="lazy" alt="Half Price ทุกวันที่ 15 ลดมากกว่า 50% — Dr.PONG · Protriva"><span class="m-tag sp">Shopee · Half Price</span></a>
     </div>
   </div>
 </section>
