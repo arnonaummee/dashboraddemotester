@@ -546,8 +546,18 @@ document.querySelectorAll('.rail-wrap').forEach(function(w){
   var rail=w.querySelector('.rail');if(!rail)return;
   w.querySelectorAll('.rail-nav').forEach(function(btn){
     btn.addEventListener('click',function(){
-      var dir=btn.classList.contains('next')?1:-1;
-      rail.scrollBy({left:dir*Math.round(rail.clientWidth*.8),behavior:'smooth'});
+      var next=btn.classList.contains('next');
+      var step=Math.round(rail.clientWidth*.8);
+      var max=rail.scrollWidth-rail.clientWidth;
+      if(next){
+        // at (or almost at) the end → loop back to the first
+        if(rail.scrollLeft>=max-4){rail.scrollTo({left:0,behavior:'smooth'});}
+        else{rail.scrollBy({left:step,behavior:'smooth'});}
+      }else{
+        // at the start → loop to the last
+        if(rail.scrollLeft<=4){rail.scrollTo({left:max,behavior:'smooth'});}
+        else{rail.scrollBy({left:-step,behavior:'smooth'});}
+      }
     });
   });
 });
