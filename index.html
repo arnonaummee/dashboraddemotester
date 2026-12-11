@@ -176,6 +176,23 @@ section.alt{background:var(--bg2)}
 .rail-nav:hover{transform:scale(1.09)}
 .rail-nav.prev{left:-8px}.rail-nav.next{right:-8px}
 @media(max-width:700px){.rail-nav{display:none}}
+/* auto marquee (2-row self-scrolling carousel) */
+.is-marquee{position:relative;overflow:hidden;padding:2px 0 6px}
+.marquee{overflow:hidden;--mq-h:190px}
+.mq-row{overflow:hidden}
+.mq-row+.mq-row{margin-top:14px}
+.mq-track{display:flex;width:max-content;will-change:transform;animation:mq-move var(--dur,40s) linear infinite}
+.mq-row.rev .mq-track{animation-direction:reverse}
+.is-marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq-move{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
+.marquee .card,.marquee .m{flex:0 0 auto;margin-right:14px;position:relative;display:block;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in;height:var(--mq-h)}
+.marquee .card img,.marquee .m img{display:block;height:var(--mq-h);width:auto;max-width:none;transition:transform .5s ease}
+.marquee .card:hover img,.marquee .m:hover img{transform:scale(1.05)}
+.marquee .m-tag{position:absolute;left:9px;bottom:9px;font-size:11px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:3px 10px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.marquee .card:hover .m-tag,.marquee .m:hover .m-tag{opacity:1;transform:none}
+.marquee .m-tag.lz{background:rgba(124,58,237,.92)}.marquee .m-tag.sp{background:rgba(229,72,77,.92)}
+@media(max-width:600px){.marquee{--mq-h:150px}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}}
 .swipe-hint{font-size:12.5px;color:var(--muted);margin:2px 0 0;display:none;align-items:center;gap:6px}
 @media(max-width:700px){.swipe-hint{display:flex}}
 
@@ -487,7 +504,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
 
     <div class="sub-head2 reveal">แบนเนอร์แคมเปญ Lazada — LazBeauty × Terry · LazMall GalaCamille</div>
-    <div class="banner-stack reveal" style="max-width:900px">
+    <div class="banner-stack as-rail reveal">
       <a class="m" data-full="img/canva/p16_2dd6d80b.jpg"><img src="img/canva/p16_2dd6d80b.jpg" loading="lazy" alt="LazBeauty × Terry — สวยพร้อมเสิร์ฟ ลด 15%"><span class="m-tag lz">LazBeauty · สวยพร้อมเสิร์ฟ 15%</span></a>
       <a class="m" data-full="img/canva/p16_b0f699d7.png"><img src="img/canva/p16_b0f699d7.png" loading="lazy" alt="LazBeauty × Terry — กันแดดแรปผิว พร้อมลุยทุกกิจกรรม เริ่ม ฿20"><span class="m-tag lz">กันแดดแรปผิว · เริ่ม ฿20</span></a>
       <a class="m" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip ลด 40%+50%"><span class="m-tag lz">LazMall GalaCamille · Blandy Lip</span></a>
@@ -590,32 +607,55 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
-document.querySelectorAll('[data-full]').forEach(function(el){
-  el.addEventListener('click',function(){lbi.src=el.getAttribute('data-full');lb.classList.add('open')});
+// lightbox via event delegation so cloned marquee cards also open
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-full]');
+  if(!el||el.id==='lb'||el.id==='lbimg')return;
+  lbi.src=el.getAttribute('data-full');lb.classList.add('open');
 });
 lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src=''});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-document.querySelectorAll('.rail-wrap').forEach(function(w){
-  var rail=w.querySelector('.rail');if(!rail)return;
-  w.querySelectorAll('.rail-nav').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var next=btn.classList.contains('next');
-      var step=Math.round(rail.clientWidth*.8);
-      var max=rail.scrollWidth-rail.clientWidth;
-      if(next){
-        // at (or almost at) the end → loop back to the first
-        if(rail.scrollLeft>=max-4){rail.scrollTo({left:0,behavior:'smooth'});}
-        else{rail.scrollBy({left:step,behavior:'smooth'});}
-      }else{
-        // at the start → loop to the last
-        if(rail.scrollLeft<=4){rail.scrollTo({left:max,behavior:'smooth'});}
-        else{rail.scrollBy({left:-step,behavior:'smooth'});}
-      }
-    });
+
+// auto-scrolling 2-row marquee (replaces manual rail nav)
+function buildMarquee(wrap){
+  var items=Array.prototype.slice.call(wrap.querySelectorAll('.card,.m'));
+  if(!items.length)return;
+  var twoRow=items.length>=6;
+  var rows=twoRow?[[],[]]:[[]];
+  items.forEach(function(it,i){rows[twoRow?(i%2):0].push(it);});
+  var mq=document.createElement('div');mq.className='marquee';
+  var rowObjs=rows.map(function(set,ri){
+    var row=document.createElement('div');row.className='mq-row'+(ri%2?' rev':'');
+    var track=document.createElement('div');track.className='mq-track';
+    set.forEach(function(it){track.appendChild(it);});
+    row.appendChild(track);mq.appendChild(row);
+    return {row:row,track:track,set:set};
   });
-});
+  wrap.innerHTML='';wrap.appendChild(mq);wrap.classList.add('is-marquee');
+  var hint=wrap.nextElementSibling;
+  if(hint&&hint.classList&&hint.classList.contains('swipe-hint'))hint.style.display='none';
+  function measure(){
+    var vw=wrap.clientWidth||window.innerWidth;
+    rowObjs.forEach(function(o){
+      while(o.track.children.length>o.set.length){o.track.removeChild(o.track.lastChild);}
+      var w=0;o.set.forEach(function(it){var r=it.getBoundingClientRect();var ms=getComputedStyle(it);w+=r.width+(parseFloat(ms.marginRight)||0);});
+      if(w<=1)return;
+      var target=vw*2+w,copies=1;
+      while(w*copies<target){copies++;}
+      for(var k=1;k<copies;k++){o.set.forEach(function(it){o.track.appendChild(it.cloneNode(true));});}
+      o.row.style.setProperty('--shift',w+'px');
+      o.row.style.setProperty('--dur',Math.max(16,w/46)+'s');
+    });
+  }
+  var t;function schedule(){clearTimeout(t);t=setTimeout(measure,80);}
+  mq.querySelectorAll('img').forEach(function(img){img.loading='eager';if(!img.complete){img.addEventListener('load',schedule,{once:true});}});
+  requestAnimationFrame(function(){requestAnimationFrame(measure);});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('load',measure);
+}
+document.querySelectorAll('.rail-wrap, .banner-stack.as-rail').forEach(buildMarquee);
 </script>
 </body>
 </html>
