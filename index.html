@@ -171,6 +171,7 @@ section.alt{background:var(--bg2)}
 @media(max-width:600px){.rail.h-tall .card img{height:330px}.rail.h-mid .card img{height:300px}.rail.h-short .card img{height:230px}}
 .rail .card .m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
 .rail .card:hover .m-tag{opacity:1;transform:none}
+.rail .card .m-tag.lz{background:rgba(124,58,237,.92)}.rail .card .m-tag.sp{background:rgba(229,72,77,.92)}
 .rail-nav{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;place-items:center;cursor:pointer;z-index:4;color:var(--ink);font-size:22px;line-height:1;padding-bottom:3px;transition:transform .15s,opacity .2s;user-select:none}
 .rail-nav:hover{transform:scale(1.09)}
 .rail-nav.prev{left:-8px}.rail-nav.next{right:-8px}
@@ -441,14 +442,19 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
 
     <div class="sub-head2 reveal">แบนเนอร์แคมเปญ &amp; NPD</div>
-    <div class="banner-stack reveal compact">
-      <a class="m" data-full="img/canva/p15_8d1030e7.png"><img src="img/canva/p15_8d1030e7.png" loading="lazy" alt="Shopee Video ตลาดนัดนักรีวิว — โค้ดส่วนลด 40% ทุกวัน 2 ทุ่ม"><span class="m-tag sp">ตลาดนัดนักรีวิว · 40%</span></a>
-      <a class="m sq" data-full="img/canva/p15_7188ceae.png"><img src="img/canva/p15_7188ceae.png" loading="lazy" alt="Shopee Mall benutra × TEETEEPOR — คอลแลบครีเอเตอร์"><span class="m-tag sp">benutra × Teetepor</span></a>
-      <a class="m" data-full="img/canva/p09_251cb2fa.jpg"><img src="img/canva/p09_251cb2fa.jpg" loading="lazy" alt="Shopee 4.4 — ดีลบิวตี้ฮอตรับซัมเมอร์ ลด 80%"><span class="m-tag sp">Shopee 4.4 · ลด 80%</span></a>
-      <a class="m" data-full="img/canva/p09_9ef73773.jpg"><img src="img/canva/p09_9ef73773.jpg" loading="lazy" alt="ShopeeBeauty ดีลเด็ดบิวตี้ ช้อปรับซัมเมอร์ ลด 80% 2000"><span class="m-tag sp">ShopeeBeauty · 80% 2000</span></a>
-      <a class="m" data-full="img/canva/p09_d46a6eb6.png"><img src="img/canva/p09_d46a6eb6.png" loading="lazy" alt="benutra × HER HYNESS — ซื้อครบรับแคปซูล FREE"><span class="m-tag sp">benutra · Her Hyness FREE</span></a>
-      <a class="m" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip ลด 40%+50%"><span class="m-tag sp">GalaCamille · Blandy Lip</span></a>
+    <div class="rail-wrap reveal">
+      <div class="rail h-short">
+        <a class="card" data-full="img/canva/p15_8d1030e7.png"><img src="img/canva/p15_8d1030e7.png" loading="lazy" alt="Shopee Video ตลาดนัดนักรีวิว — โค้ดส่วนลด 40% ทุกวัน 2 ทุ่ม"><span class="m-tag sp">ตลาดนัดนักรีวิว · 40%</span></a>
+        <a class="card" data-full="img/canva/p15_7188ceae.png"><img src="img/canva/p15_7188ceae.png" loading="lazy" alt="Shopee Mall benutra × TEETEEPOR — คอลแลบครีเอเตอร์"><span class="m-tag sp">benutra × Teetepor</span></a>
+        <a class="card" data-full="img/canva/p09_251cb2fa.jpg"><img src="img/canva/p09_251cb2fa.jpg" loading="lazy" alt="Shopee 4.4 — ดีลบิวตี้ฮอตรับซัมเมอร์ ลด 80%"><span class="m-tag sp">Shopee 4.4 · ลด 80%</span></a>
+        <a class="card" data-full="img/canva/p09_9ef73773.jpg"><img src="img/canva/p09_9ef73773.jpg" loading="lazy" alt="ShopeeBeauty ดีลเด็ดบิวตี้ ช้อปรับซัมเมอร์ ลด 80% 2000"><span class="m-tag sp">ShopeeBeauty · 80% 2000</span></a>
+        <a class="card" data-full="img/canva/p09_d46a6eb6.png"><img src="img/canva/p09_d46a6eb6.png" loading="lazy" alt="benutra × HER HYNESS — ซื้อครบรับแคปซูล FREE"><span class="m-tag sp">benutra · Her Hyness FREE</span></a>
+        <a class="card" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip ลด 40%+50%"><span class="m-tag lz">GalaCamille · Blandy Lip</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
     </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
 
     <div class="sub-head2 reveal">การยิงแอด Shopee (Paid Ads) — Keyword &amp; Banner Ads</div>
     <p class="note reveal">วางแคมเปญโฆษณาแบบเสียเงินบน Shopee ทั้ง 3 แบรนด์ — เลือกคีย์เวิร์ด (Keyword Ads), ทำแบนเนอร์โฆษณา (Banner/Display Ads) และดูตำแหน่งที่โฆษณาโชว์จริงบนแอป (Search · Daily Discover · Flash Sale)</p>
