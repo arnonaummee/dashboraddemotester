@@ -158,17 +158,19 @@ section.alt{background:var(--bg2)}
 .sub-head2::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
 .note{font-size:14px;line-height:1.6;color:var(--muted);max-width:68ch;margin:-6px 0 14px}
 .rail-wrap{position:relative}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#d9d3e2 transparent}
+/* wrapping gallery — every image shown, stacked into rows, NO horizontal sliding, never overflows */
+.rail{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px;padding:4px 2px 8px;max-width:100%}
+.rail-nav,.swipe-hint{display:none!important}
 .rail::-webkit-scrollbar{height:7px}
 .rail::-webkit-scrollbar-track{background:transparent}
 .rail::-webkit-scrollbar-thumb{background:#d9d3e2;border-radius:999px}
 .rail .card{scroll-snap-align:start;flex:none;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in}
 .rail .card img{display:block;width:auto;max-width:none;transition:transform .5s ease}
 .rail .card:hover img{transform:scale(1.05)}
-.rail.h-tall .card img{height:420px}
-.rail.h-mid .card img{height:380px}
-.rail.h-short .card img{height:300px}
-@media(max-width:600px){.rail.h-tall .card img{height:330px}.rail.h-mid .card img{height:300px}.rail.h-short .card img{height:230px}}
+.rail.h-tall .card img{height:250px}
+.rail.h-mid .card img{height:230px}
+.rail.h-short .card img{height:205px}
+@media(max-width:600px){.rail.h-tall .card img{height:168px}.rail.h-mid .card img{height:158px}.rail.h-short .card img{height:144px}}
 .rail .card .m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
 .rail .card:hover .m-tag{opacity:1;transform:none}
 .rail .card .m-tag.lz{background:rgba(124,58,237,.92)}.rail .card .m-tag.sp{background:rgba(229,72,77,.92)}
@@ -234,6 +236,12 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 .lb img{width:auto;height:auto;max-width:min(1180px,94vw);max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
 .lb .x{position:absolute;top:20px;right:26px;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85}
 .lb .x:hover{opacity:1}
+/* hover zoom preview (desktop pointer only) — follows cursor, shows the full image */
+.hoverzoom{position:fixed;top:0;left:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}
+.hoverzoom.show{opacity:1}
+.hoverzoom img{display:block;height:min(68vh,500px);width:auto;max-width:46vw;border-radius:14px;border:3px solid #fff;background:#f1eff5;box-shadow:0 26px 60px -14px rgba(14,10,18,.5)}
+.hoverzoom .hz-cap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:12px;font-weight:600;color:#fff;background:rgba(22,19,28,.8);padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(hover:none),(pointer:coarse){.hoverzoom{display:none!important}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -277,14 +285,14 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
     </div>
     <div class="hero-art" aria-hidden="true">
       <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
-      <div class="phone"><div class="screen"><img src="img/canva/p08_d38ab24d.jpg" alt=""></div></div>
+      <div class="phone"><div class="screen"><img src="img/dashboard-mobile.jpg" alt="แดชบอร์ด BI บนมือถือ — GMV, เป้า, สัดส่วนช่องทาง"></div></div>
       <div class="fcard top">
         <div class="pdots"><span class="pdot sp"></span><span class="pdot lz"></span><span class="pdot tk"></span></div>
         <b>3 Marketplaces</b><br><small>Shopee · Lazada · TikTok</small>
       </div>
       <div class="fcard bot">
-        <div style="display:flex;align-items:center;gap:7px"><span class="livedot"></span><b>LIVE · CEO On Air</b></div>
-        <small>ดันยอดช่วงแคมเปญ 11.11</small>
+        <div style="display:flex;align-items:center;gap:7px"><span class="livedot"></span><b>ข้อมูลสด · Realtime</b></div>
+        <small>เชื่อม Google Sheets · อัปเดตอัตโนมัติ</small>
       </div>
     </div>
   </div>
@@ -600,6 +608,7 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 </footer>
 
 <div class="lb" id="lb"><span class="x">×</span><img id="lbimg" src="" alt=""></div>
+<div class="hoverzoom" id="hz"><img alt=""><span class="hz-cap"></span></div>
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -615,50 +624,40 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classLis
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
-// A rail auto-scrolls ONLY when its cards overflow the row; otherwise it stays a normal static row.
-var RAIL_H={'h-tall':[420,330],'h-mid':[380,300],'h-short':[300,230]};
-function setupRail(wrap){
-  var rail=wrap.querySelector('.rail');if(!rail)return;
-  var cards=Array.prototype.slice.call(rail.querySelectorAll('.card'));
-  if(!cards.length)return;
-  var hc='h-mid';['h-tall','h-mid','h-short'].forEach(function(c){if(rail.classList.contains(c))hc=c;});
-  var navs=Array.prototype.slice.call(wrap.querySelectorAll('.rail-nav'));
-  var hint=wrap.nextElementSibling;hint=(hint&&hint.classList&&hint.classList.contains('swipe-hint'))?hint:null;
-  function hideControls(){navs.forEach(function(n){n.style.display='none';});if(hint)hint.style.display='none';}
-  var built=false;
-  function makeMarquee(w){
-    if(built)return;built=true;hideControls();
-    var mq=document.createElement('div');mq.className='marquee';
-    mq.style.setProperty('--mq-h',RAIL_H[hc][0]+'px');
-    mq.style.setProperty('--mq-h-m',RAIL_H[hc][1]+'px');
-    var track=document.createElement('div');track.className='mq-track';
-    cards.forEach(function(c){track.appendChild(c);});
-    mq.appendChild(track);wrap.innerHTML='';wrap.appendChild(mq);wrap.classList.add('is-marquee');
-    var vw=wrap.clientWidth||window.innerWidth;
-    var target=vw*2+w,copies=1;while(w*copies<target){copies++;}
-    for(var k=1;k<copies;k++){cards.forEach(function(c){track.appendChild(c.cloneNode(true));});}
-    track.style.setProperty('--shift',w+'px');
-    track.style.animationDuration=Math.max(28,w/42)+'s';
+// Rails are a plain wrapping gallery now (CSS flex-wrap) — no scripted scrolling.
+// Just load the images promptly so the rows settle without lazy pop-in.
+document.querySelectorAll('.rail img').forEach(function(img){img.loading='eager';});
+
+// Hover zoom — point at any image and a big preview pops up next to the cursor (desktop only).
+(function(){
+  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var hz=document.getElementById('hz');if(!hz)return;
+  var hzi=hz.querySelector('img'),cap=hz.querySelector('.hz-cap'),cur=null,raf=0,mx=0,my=0;
+  function place(){
+    raf=0;var w=hz.offsetWidth||360,h=hz.offsetHeight||360,pad=16;
+    var x=mx+26;if(x+w+pad>innerWidth)x=mx-w-26;if(x<pad)x=pad;
+    var y=my-h/2;if(y<pad)y=pad;if(y+h+pad>innerHeight)y=innerHeight-h-pad;if(y<pad)y=pad;
+    hz.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
   }
-  function decide(){
-    var vw=wrap.clientWidth||window.innerWidth;
-    var w=0;cards.forEach(function(c){var ms=getComputedStyle(c);w+=c.getBoundingClientRect().width+(parseFloat(ms.marginRight)||14);});
-    if(w<=1)return false;
-    if(w>vw+24){makeMarquee(w);}      // overflows → auto-scroll
-    else{hideControls();rail.style.overflowX='visible';} // fits → static normal row
-    return true;
-  }
-  var imgs=cards.map(function(c){return c.querySelector('img');}).filter(Boolean);
-  imgs.forEach(function(img){img.loading='eager';});
-  function ready(){return imgs.every(function(i){return i.complete&&i.naturalWidth>0;});}
-  if(ready()){requestAnimationFrame(decide);}
-  else{
-    var done=false;
-    imgs.forEach(function(img){img.addEventListener('load',function(){if(!done&&ready()){done=true;decide();}},{once:true});});
-    setTimeout(function(){if(!done){done=true;decide();}},1600);
-  }
-}
-document.querySelectorAll('.rail-wrap').forEach(setupRail);
+  function hide(){if(!cur)return;cur=null;hz.classList.remove('show');hzi.removeAttribute('src');}
+  document.addEventListener('mouseover',function(e){
+    if(document.getElementById('lb').classList.contains('open'))return;
+    var el=e.target.closest('[data-full]');if(!el||el===cur)return;
+    cur=el;mx=e.clientX;my=e.clientY;
+    var im=el.querySelector('img');
+    cap.textContent=(im&&im.getAttribute('alt'))||'';cap.style.display=cap.textContent?'':'none';
+    hzi.onload=function(){place();hz.classList.add('show');};
+    hzi.src=el.getAttribute('data-full');
+    if(hzi.complete&&hzi.naturalWidth>0){place();hz.classList.add('show');}
+  });
+  document.addEventListener('mousemove',function(e){if(!cur)return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(place);});
+  document.addEventListener('mouseout',function(e){
+    var el=e.target.closest('[data-full]');if(!el||el!==cur)return;
+    var to=e.relatedTarget;if(to&&el.contains(to))return;hide();
+  });
+  window.addEventListener('scroll',hide,{passive:true});
+  document.addEventListener('click',hide);
+})();
 </script>
 </body>
 </html>
