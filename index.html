@@ -212,6 +212,16 @@ section.alt{background:var(--bg2)}
 .feat-shot{padding:34px 40px 34px 0}
 @media(max-width:840px){.feat-shot{padding:0 28px 34px}}
 .feat-shot .mock{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);cursor:zoom-in}
+/* demo page previews under the dashboard feature — a few key screens to glance at before opening the live demo */
+.dash-prev{margin-top:34px}
+.dash-prev-head{font-size:14px;font-weight:700;color:var(--ink2);text-align:center;margin-bottom:18px}
+.dash-prev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:840px){.dash-prev-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.dash-shot{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#f1eff5;cursor:zoom-in;transition:transform .3s ease,box-shadow .3s ease}
+.dash-shot:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.dash-shot img{display:block;width:100%;height:auto;transition:transform .45s ease}
+.dash-shot:hover img{transform:scale(1.04)}
+.dash-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:rgba(22,19,28,.82);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 .btn-light{background:#fff;color:var(--ink)}
 .btn-light:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.5)}
 
@@ -588,7 +598,15 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
           <p style="font-size:13px;color:#b7acc2;margin-top:14px">* เป็นเวอร์ชันสาธิต ข้อมูลถูกปรับให้ไม่ใช่ตัวเลขจริงเพื่อความเป็นส่วนตัว</p>
         </div>
         <div class="feat-shot">
-          <div class="mock" data-full="img/raw/dashboard-gmv.png"><img src="img/raw/dashboard-gmv.png" loading="lazy" alt="Executive Dashboard — กราฟยอดขาย GMV รายวัน/รายสัปดาห์ แยก TikTok · Shopee · Lazada"></div>
+          <div class="mock" data-full="img/demo-overview.jpg"><img src="img/demo-overview.jpg" loading="lazy" alt="Executive Dashboard — หน้าภาพรวม GMV, เป้าเดือน และ Achievement แยก TikTok · Shopee · Lazada"></div>
+        </div>
+      </div>
+      <div class="dash-prev reveal">
+        <div class="dash-prev-head">ตัวอย่างหน้าจอในแดชบอร์ด — ดูคร่าว ๆ ก่อนเปิดตัวเต็ม (กดที่รูปเพื่อขยาย)</div>
+        <div class="dash-prev-grid">
+          <a class="dash-shot" data-full="img/demo-traffic.jpg"><img src="img/demo-traffic.jpg" loading="lazy" alt="หน้าการเข้าชม — Funnel 3 แพลตฟอร์ม Awareness → Consideration → Conversion"><span class="dash-cap">ทราฟฟิก · Funnel</span></a>
+          <a class="dash-shot" data-full="img/demo-products.jpg"><img src="img/demo-products.jpg" loading="lazy" alt="อันดับสินค้า — เทียบอันดับรายเดือนพร้อมเส้นการเปลี่ยนอันดับ"><span class="dash-cap">อันดับสินค้า</span></a>
+          <a class="dash-shot" data-full="img/demo-orders.jpg"><img src="img/demo-orders.jpg" loading="lazy" alt="เครื่องมือออเดอร์ — วิเคราะห์ราย SKU, ตะกร้า และของแถม"><span class="dash-cap">เครื่องมือออเดอร์ · SKU</span></a>
         </div>
       </div>
     </div>
