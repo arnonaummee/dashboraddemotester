@@ -133,6 +133,22 @@ section.alt{background:var(--bg2)}
 .m-tag.tk{background:rgba(14,165,233,.92)}
 .m-tag.lz{background:rgba(124,58,237,.92)}
 .m-tag.sp{background:rgba(229,72,77,.92)}
+/* --- new content sections: Shopee campaign + Affiliate clips --- */
+.sec-h2{font-size:clamp(21px,2.5vw,29px);font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:4px 0 10px;line-height:1.2}
+.clip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+@media(max-width:1000px){.clip-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.clip-grid{grid-template-columns:repeat(2,1fr)}}
+.clip{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#111;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.clip:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.clip>img,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.clip-play{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease;z-index:2}
+.clip-play::after{content:"";margin-left:3px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.clip:hover .clip-play{transform:translate(-50%,-50%) scale(1.1);background:var(--brand)}
+.clip-badge{position:absolute;left:9px;top:9px;font-size:11px;font-weight:700;color:#fff;padding:3px 10px;border-radius:999px;box-shadow:var(--shadow);z-index:2}
+.clip-badge.bn{background:#16a34a}.clip-badge.tr{background:#e5484d}.clip-badge.gl{background:#d9830a}
+.clip-ext{position:absolute;right:8px;top:8px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:700;text-decoration:none;z-index:4;transition:background .2s}
+.clip-ext:hover{background:var(--brand)}
+.clip.playing>img,.clip.playing .clip-play,.clip.playing .clip-badge{opacity:0;pointer-events:none}
 
 /* work-experience header meta */
 .role-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:15px}
@@ -579,6 +595,72 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
   </div>
 </section>
 
+<!-- 4b. AFFILIATE CLIPS -->
+<section id="affiliate-clips">
+  <div class="wrap">
+    <span class="sec-tag">Affiliate Content</span>
+    <h2 class="sec-h2">คลิปรีวิว &amp; คอนเทนต์ Affiliate บน TikTok</h2>
+    <p class="note reveal">คลิปรีวิว/คอนเทนต์ที่วางคอนเซ็ปต์และทำร่วมกับครีเอเตอร์ เพื่อเข้าร่วมแคมเปญ Affiliate ของแบรนด์ที่ดูแล — benutra · Terry · GalaCamille บน TikTok Shop · กดที่คลิปเพื่อเล่นได้เลย หรือกด ↗ เพื่อเปิดบน TikTok</p>
+    <div class="clip-grid reveal">
+      <div class="clip" data-ttid="7697618349559188756">
+        <img src="img/clips/benutra-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7697618349559188756" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7605855443226742037">
+        <img src="img/clips/benutra-2.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7605855443226742037" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7699443873201982740">
+        <img src="img/clips/benutra-3.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7699443873201982740" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7708014328653417749">
+        <img src="img/clips/terry-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate Terry">
+        <span class="clip-badge tr">Terry</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@terryofficial.th/video/7708014328653417749" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7698074919581519120">
+        <img src="img/clips/terry-2.jpg" loading="lazy" alt="คลิปรีวิว Affiliate Terry">
+        <span class="clip-badge tr">Terry</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@terryofficial.th/video/7698074919581519120" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7625244430269730056">
+        <img src="img/clips/gala-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate GalaCamille">
+        <span class="clip-badge gl">GalaCamille</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@yodcherryceoterry/video/7625244430269730056" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4c. SHOPEE CAMPAIGN MANAGEMENT -->
+<section id="shopee-campaign" class="alt">
+  <div class="wrap">
+    <span class="sec-tag">Shopee Campaign</span>
+    <h2 class="sec-h2">ดูแลแคมเปญ Shopee · เพิ่มการมองเห็น &amp; ซื้อแพ็กเกจแคมเปญ</h2>
+    <p class="note reveal">วางแผนและเข้าร่วมแพ็กเกจแคมเปญของ Shopee (Champion Brand Package) ให้แบรนด์ที่ดูแล — Shopee Ads (AI), Affiliate Marketing (AMS), Flash Sale, VIP Exclusive, Meta × Shopee และ Cluster Campaign — เพื่อดันการมองเห็น ทราฟฟิก และ GMV ตามปฏิทินแคมเปญรายเดือน · กดที่รูปเพื่อขยาย</p>
+    <div class="masonry wide reveal">
+      <a class="m" data-full="img/shopee/ads.png"><img src="img/shopee/ads.png" loading="lazy" alt="Shopee Ads — AI-Powered Ads GMV Growth"><span class="m-tag sp">Shopee Ads · AI-Powered</span></a>
+      <a class="m" data-full="img/shopee/roadmap.png"><img src="img/shopee/roadmap.png" loading="lazy" alt="Shopee 2027 Strategic Roadmap"><span class="m-tag sp">2027 Strategic Roadmap</span></a>
+      <a class="m" data-full="img/shopee/ams.png"><img src="img/shopee/ams.png" loading="lazy" alt="Shopee Affiliate Marketing Solution (AMS)"><span class="m-tag sp">Affiliate Marketing · AMS</span></a>
+      <a class="m" data-full="img/shopee/flashsale.png"><img src="img/shopee/flashsale.png" loading="lazy" alt="Shopee Flash Sale Dynamic Discount Program"><span class="m-tag sp">Flash Sale · Dynamic Discount</span></a>
+      <a class="m" data-full="img/shopee/vip.png"><img src="img/shopee/vip.png" loading="lazy" alt="Shopee VIP Exclusive Price"><span class="m-tag sp">VIP Exclusive Price</span></a>
+      <a class="m" data-full="img/shopee/meta.png"><img src="img/shopee/meta.png" loading="lazy" alt="Meta Feature with Shopee — CPAS & Reels"><span class="m-tag sp">Meta × Shopee</span></a>
+      <a class="m" data-full="img/shopee/theme.png"><img src="img/shopee/theme.png" loading="lazy" alt="Shopee Campaign Theme — ปฏิทินแคมเปญรายเดือน"><span class="m-tag sp">Campaign Theme Calendar</span></a>
+      <a class="m" data-full="img/shopee/cluster.png"><img src="img/shopee/cluster.png" loading="lazy" alt="Shopee A-la-carte Cluster Campaign"><span class="m-tag sp">Cluster Campaign</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 5. DASHBOARD -->
 <section id="dashboard">
   <div class="wrap">
@@ -641,6 +723,21 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 // Rails are a plain wrapping gallery now (CSS flex-wrap) — no scripted scrolling.
 // Just load the images promptly so the rows settle without lazy pop-in.
 document.querySelectorAll('.rail img').forEach(function(img){img.loading='eager';});
+
+// Affiliate clips: click-to-play — load ONE TikTok iframe per clicked card
+// (avoids loading many embeds at once, which TikTok blocks). The ↗ link still opens TikTok.
+document.querySelectorAll('.clip').forEach(function(c){
+  c.addEventListener('click',function(e){
+    if(e.target.closest('.clip-ext'))return;            // let the ↗ link open TikTok
+    if(c.classList.contains('playing'))return;          // already playing
+    var id=c.getAttribute('data-ttid');if(!id)return;
+    var f=document.createElement('iframe');
+    f.src='https://www.tiktok.com/player/v1/'+id+'?autoplay=1&music_info=0&description=0';
+    f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    c.appendChild(f);c.classList.add('playing');
+  });
+});
 
 </script>
 </body>
