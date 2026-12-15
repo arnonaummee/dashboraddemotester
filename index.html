@@ -164,9 +164,11 @@ section.alt{background:var(--bg2)}
 .rail::-webkit-scrollbar{height:7px}
 .rail::-webkit-scrollbar-track{background:transparent}
 .rail::-webkit-scrollbar-thumb{background:#d9d3e2;border-radius:999px}
-.rail .card{scroll-snap-align:start;flex:none;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in}
-.rail .card img{display:block;width:auto;max-width:none;transition:transform .5s ease}
-.rail .card:hover img{transform:scale(1.05)}
+.rail .card{scroll-snap-align:start;flex:none;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in;transition:box-shadow .3s ease,transform .3s ease}
+.rail .card img{display:block;width:auto;max-width:none;transition:transform .45s ease}
+/* hover = subtle in-frame zoom + a small lift. No floating popup; click opens the full lightbox. */
+.rail .card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -14px rgba(30,20,40,.32);z-index:2}
+.rail .card:hover img{transform:scale(1.07)}
 .rail.h-tall .card img{height:250px}
 .rail.h-mid .card img{height:230px}
 .rail.h-short .card img{height:205px}
@@ -237,11 +239,6 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 .lb .x{position:absolute;top:20px;right:26px;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85}
 .lb .x:hover{opacity:1}
 /* hover zoom preview (desktop pointer only) — follows cursor, shows the full image */
-.hoverzoom{position:fixed;top:0;left:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .15s ease;will-change:transform}
-.hoverzoom.show{opacity:1}
-.hoverzoom img{display:block;height:min(68vh,500px);width:auto;max-width:46vw;border-radius:14px;border:3px solid #fff;background:#f1eff5;box-shadow:0 26px 60px -14px rgba(14,10,18,.5)}
-.hoverzoom .hz-cap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:12px;font-weight:600;color:#fff;background:rgba(22,19,28,.8);padding:5px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(hover:none),(pointer:coarse){.hoverzoom{display:none!important}}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -608,7 +605,6 @@ footer p{font-size:15px;margin-top:12px;max-width:52ch}
 </footer>
 
 <div class="lb" id="lb"><span class="x">×</span><img id="lbimg" src="" alt=""></div>
-<div class="hoverzoom" id="hz"><img alt=""><span class="hz-cap"></span></div>
 
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -628,36 +624,6 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 // Just load the images promptly so the rows settle without lazy pop-in.
 document.querySelectorAll('.rail img').forEach(function(img){img.loading='eager';});
 
-// Hover zoom — point at any image and a big preview pops up next to the cursor (desktop only).
-(function(){
-  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  var hz=document.getElementById('hz');if(!hz)return;
-  var hzi=hz.querySelector('img'),cap=hz.querySelector('.hz-cap'),cur=null,raf=0,mx=0,my=0;
-  function place(){
-    raf=0;var w=hz.offsetWidth||360,h=hz.offsetHeight||360,pad=16;
-    var x=mx+26;if(x+w+pad>innerWidth)x=mx-w-26;if(x<pad)x=pad;
-    var y=my-h/2;if(y<pad)y=pad;if(y+h+pad>innerHeight)y=innerHeight-h-pad;if(y<pad)y=pad;
-    hz.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
-  }
-  function hide(){if(!cur)return;cur=null;hz.classList.remove('show');hzi.removeAttribute('src');}
-  document.addEventListener('mouseover',function(e){
-    if(document.getElementById('lb').classList.contains('open'))return;
-    var el=e.target.closest('[data-full]');if(!el||el===cur)return;
-    cur=el;mx=e.clientX;my=e.clientY;
-    var im=el.querySelector('img');
-    cap.textContent=(im&&im.getAttribute('alt'))||'';cap.style.display=cap.textContent?'':'none';
-    hzi.onload=function(){place();hz.classList.add('show');};
-    hzi.src=el.getAttribute('data-full');
-    if(hzi.complete&&hzi.naturalWidth>0){place();hz.classList.add('show');}
-  });
-  document.addEventListener('mousemove',function(e){if(!cur)return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(place);});
-  document.addEventListener('mouseout',function(e){
-    var el=e.target.closest('[data-full]');if(!el||el!==cur)return;
-    var to=e.relatedTarget;if(to&&el.contains(to))return;hide();
-  });
-  window.addEventListener('scroll',hide,{passive:true});
-  document.addEventListener('click',hide);
-})();
 </script>
 </body>
 </html>
