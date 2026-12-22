@@ -1,8 +1,8 @@
 # dashboraddemotester
 
-Portfolio + live Executive Dashboard demo (Shopee / Lazada / TikTok Shop).
+เครื่องมือปรับขนาดรูปสินค้า + Executive Dashboard demo
 
-- `/` — portfolio
+- `/` — เครื่องมือปรับขนาดรูปสินค้า
 - `/demo/` — anonymized dashboard demo
 
 Hosted on GitHub Pages.
