@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปรับขนาดรูปสินค้า</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --line:#dde1e7; --text:#1d2430; --muted:#667085; --accent:#2563eb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+  header { padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { display:grid; grid-template-columns:340px 1fr; gap:16px; padding:16px; align-items:start; }
+  @media (max-width:800px) { main { grid-template-columns:1fr; } }
+  .card, details { background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .card { padding:12px; }
+  details { margin-bottom:10px; padding:0 12px; }
+  summary { cursor:pointer; font-weight:600; padding:11px 0; }
+  details > div { padding-bottom:12px; }
+  label { display:block; margin:8px 0 3px; color:var(--muted); }
+  label.check { display:flex; gap:7px; align-items:center; color:var(--text); }
+  input[type=text], input[type=number], select { width:100%; padding:7px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  input[type=range] { width:100%; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; min-width:0; }
+  button { font:inherit; padding:8px 14px; border-radius:7px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  #drop { display:block; border:2px dashed #b6c0d0; border-radius:10px; padding:26px; text-align:center; cursor:pointer; background:var(--card); margin:0 0 12px; color:var(--text); }
+  #drop.over { border-color:var(--accent); background:#eef4ff; }
+  #list { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .item { position:relative; width:92px; border:2px solid var(--line); border-radius:8px; background:var(--card); padding:4px; cursor:pointer; text-align:center; }
+  .item.active { border-color:var(--accent); }
+  .item img { width:80px; height:80px; object-fit:contain; display:block; margin:auto; }
+  .item span { display:block; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .item button { position:absolute; top:-7px; right:-7px; padding:0; width:20px; height:20px; line-height:16px; border-radius:50%; }
+  #stage { min-height:320px; display:flex; align-items:center; justify-content:center; border-radius:8px;
+    background:repeating-conic-gradient(#e6e8ec 0 25%, #fff 0 50%) 0 0/20px 20px; }
+  #stage img { max-width:100%; max-height:62vh; display:block; }
+  #stage span { background:#fff; padding:6px 12px; border-radius:6px; color:var(--muted); }
+  #info { margin:10px 0; color:var(--muted); }
+  .warn { color:#b42318; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ปรับขนาดรูปสินค้า</h1>
+  <p>รูปถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์</p>
+</header>
+
+<main>
+  <aside id="settings">
+    <details open>
+      <summary>ขนาดรูป</summary>
+      <div>
+        <label for="preset">ขนาดสำเร็จรูป</label>
+        <select id="preset">
+          <option value="">— กำหนดเอง —</option>
+          <option value="1080x1080">จัตุรัส 1:1 — 1080×1080</option>
+          <option value="800x800">จัตุรัส 1:1 — 800×800</option>
+          <option value="2000x2000">จัตุรัส 1:1 คมชัดสูง — 2000×2000</option>
+          <option value="1080x1350">แนวตั้ง 4:5 — 1080×1350</option>
+          <option value="900x1200">แนวตั้ง 3:4 — 900×1200</option>
+          <option value="1080x1920">สตอรี่ 9:16 — 1080×1920</option>
+          <option value="1920x1080">แนวนอน 16:9 — 1920×1080</option>
+          <option value="1200x628">แบนเนอร์ลิงก์ — 1200×628</option>
+        </select>
+        <label for="mode">วิธีปรับขนาด</label>
+        <select id="mode">
+          <option value="box">กำหนดกว้าง × สูง</option>
+          <option value="width">กำหนดความกว้าง</option>
+          <option value="height">กำหนดความสูง</option>
+          <option value="longest">กำหนดด้านยาวสุด</option>
+          <option value="percent">เป็นเปอร์เซ็นต์</option>
+          <option value="none">ขนาดเดิม</option>
+        </select>
+        <div class="row">
+          <div data-show="box width longest"><label for="w" id="wLabel">กว้าง (px)</label><input type="number" id="w" value="1080" min="1" max="12000"></div>
+          <div data-show="box height"><label for="h">สูง (px)</label><input type="number" id="h" value="1080" min="1" max="12000"></div>
+          <div data-show="percent"><label for="pct">เปอร์เซ็นต์</label><input type="number" id="pct" value="50" min="1" max="800"></div>
+        </div>
+        <div data-show="box">
+          <label for="fit">ถ้าสัดส่วนไม่ตรง</label>
+          <select id="fit">
+            <option value="pad">ใส่ทั้งรูป เติมพื้นหลัง</option>
+            <option value="cover">ครอปให้เต็มกรอบ</option>
+            <option value="inside">ย่อให้พอดี ไม่เติมขอบ</option>
+            <option value="stretch">ยืดให้เต็ม (ภาพเพี้ยน)</option>
+          </select>
+          <label for="focus">ตำแหน่งครอป / วางรูป</label>
+          <select id="focus"></select>
+          <label for="margin">ระยะขอบรอบสินค้า: <output></output>% (เฉพาะแบบเติมพื้นหลัง)</label>
+          <input type="range" id="margin" min="0" max="30" value="0">
+        </div>
+        <label class="check"><input type="checkbox" id="noUpscale"> ไม่ขยายรูปเกินขนาดต้นฉบับ</label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>นามสกุลและขนาดไฟล์</summary>
+      <div>
+        <label for="format">นามสกุล</label>
+        <select id="format">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+          <option value="original">ตามไฟล์ต้นฉบับ</option>
+        </select>
+        <label for="quality">คุณภาพ: <output></output>% (PNG ไม่มีผล)</label>
+        <input type="range" id="quality" min="10" max="100" value="90">
+        <label for="maxKB">ขนาดไฟล์สูงสุด (KB) — เว้นว่างคือไม่จำกัด</label>
+        <input type="number" id="maxKB" min="1" placeholder="เช่น 2000">
+        <label for="pattern">ตั้งชื่อไฟล์ ({name} {w} {h} {n})</label>
+        <input type="text" id="pattern" value="{name}_{w}x{h}">
+      </div>
+    </details>
+
+    <details>
+      <summary>พื้นหลัง ขอบ หมุน กลับด้าน</summary>
+      <div>
+        <label for="bg">สีพื้นหลัง</label>
+        <input type="color" id="bg" value="#ffffff">
+        <label class="check"><input type="checkbox" id="transparent"> พื้นหลังโปร่งใส (PNG / WebP)</label>
+        <label class="check"><input type="checkbox" id="trim"> ตัดขอบว่างรอบสินค้าอัตโนมัติ</label>
+        <label for="rotate">หมุน</label>
+        <select id="rotate"><option value="0">ไม่หมุน</option><option value="90">90° ตามเข็ม</option><option value="180">180°</option><option value="270">90° ทวนเข็ม</option></select>
+        <label class="check"><input type="checkbox" id="flipH"> กลับซ้าย-ขวา</label>
+        <label class="check"><input type="checkbox" id="flipV"> กลับบน-ล่าง</label>
+      </div>
+    </details>
+
+    <details>
+      <summary>ปรับสีและความคม</summary>
+      <div>
+        <label for="brightness">ความสว่าง: <output></output></label><input type="range" id="brightness" min="-60" max="60" value="0">
+        <label for="contrast">คอนทราสต์: <output></output></label><input type="range" id="contrast" min="-60" max="60" value="0">
+        <label for="saturation">ความสดของสี: <output></output></label><input type="range" id="saturation" min="-100" max="100" value="0">
+        <label for="sharpen">ความคม: <output></output></label><input type="range" id="sharpen" min="0" max="100" value="0">
+      </div>
+    </details>
+
+    <details>
+      <summary>ลายน้ำ / โลโก้</summary>
+      <div>
+        <label for="wmText">ข้อความลายน้ำ</label><input type="text" id="wmText" placeholder="ชื่อร้าน">
+        <label for="wmColor">สีข้อความ</label><input type="color" id="wmColor" value="#000000">
+        <label for="logo">โลโก้ (รูปภาพ — ใช้แทนข้อความ)</label><input type="file" id="logo" accept="image/*">
+        <button type="button" id="logoClear">เอาโลโก้ออก</button>
+        <label for="wmPos">ตำแหน่ง</label><select id="wmPos"></select>
+        <label for="wmSize">ขนาด: <output></output>% ของความกว้างรูป</label><input type="range" id="wmSize" min="5" max="80" value="25">
+        <label for="wmOpacity">ความทึบ: <output></output>%</label><input type="range" id="wmOpacity" min="5" max="100" value="60">
+      </div>
+    </details>
+    <button type="button" id="reset">คืนค่าเริ่มต้น</button>
+  </aside>
+
+  <section>
+    <label id="drop" for="files"><b>ลากรูปมาวางที่นี่ หรือคลิกเพื่อเลือก</b><br>เลือกได้หลายรูปพร้อมกัน (กด Ctrl+V เพื่อวางรูปก็ได้)</label>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+    <div id="list"></div>
+    <div class="card">
+      <div id="stage"><span>ยังไม่มีรูป</span></div>
+      <div id="info" aria-live="polite"></div>
+      <div class="actions">
+        <button class="primary" id="one" disabled>ดาวน์โหลดรูปนี้</button>
+        <button class="primary" id="all" disabled>ดาวน์โหลดทั้งหมด (ZIP)</button>
+        <button id="clear" disabled>ล้างรายการ</button>
+        <span id="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const items = [];
+let active = null, logo = null, timer = 0, runId = 0, previewUrl = '';
+
+const POSITIONS = [['0,0','ซ้ายบน'],['.5,0','กลางบน'],['1,0','ขวาบน'],['0,.5','กลางซ้าย'],['.5,.5','กึ่งกลาง'],['1,.5','กลางขวา'],['0,1','ซ้ายล่าง'],['.5,1','กลางล่าง'],['1,1','ขวาล่าง']];
+for (const [v, t] of POSITIONS) { $('focus').add(new Option(t, v)); $('wmPos').add(new Option(t, v)); }
+$('focus').value = '.5,.5';
+$('wmPos').value = '1,1';
+
+const FIELDS = ['preset','mode','w','h','pct','fit','focus','margin','noUpscale','format','quality','maxKB','pattern','bg','transparent','trim','rotate','flipH','flipV','brightness','contrast','saturation','sharpen','wmText','wmColor','wmPos','wmSize','wmOpacity'];
+const isCheck = el => el.type === 'checkbox';
+const defaults = Object.fromEntries(FIELDS.map(id => [id, isCheck($(id)) ? $(id).checked : $(id).value]));
+const STORE = 'product-image-resizer';
+
+function applyValues(values) {
+  for (const id of FIELDS) {
+    if (!(id in values)) continue;
+    if (isCheck($(id))) $(id).checked = values[id]; else $(id).value = values[id];
+  }
+}
+function readSettings() {
+  return Object.fromEntries(FIELDS.map(id => [id, isCheck($(id)) ? $(id).checked : $(id).value]));
+}
+function syncUI() {
+  const mode = $('mode').value;
+  document.querySelectorAll('[data-show]').forEach(el => el.hidden = !el.dataset.show.split(' ').includes(mode));
+  $('wLabel').textContent = mode === 'longest' ? 'ด้านยาวสุด (px)' : 'กว้าง (px)';
+  document.querySelectorAll('input[type=range]').forEach(r => {
+    const out = document.querySelector(`label[for=${r.id}] output`);
+    if (out) out.textContent = r.value;
+  });
+}
+
+const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+const clampSide = v => Math.min(12000, Math.max(1, Math.round(Number(v) || 1)));
+
+/* Rotate and flip the source onto its own canvas. */
+function orient(img, s) {
+  const deg = Number(s.rotate), swap = deg % 180 !== 0;
+  const c = makeCanvas(swap ? img.height : img.width, swap ? img.width : img.height);
+  const x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2);
+  x.scale(s.flipH ? -1 : 1, s.flipV ? -1 : 1);
+  x.rotate(deg * Math.PI / 180);
+  x.drawImage(img, -img.width / 2, -img.height / 2);
+  return c;
+}
+
+/* Remove the uniform (or transparent) border, using the top-left pixel as the reference. */
+function trimBorder(c) {
+  const { width: W, height: H } = c;
+  const d = c.getContext('2d').getImageData(0, 0, W, H).data;
+  const ref = [d[0], d[1], d[2], d[3]];
+  const differs = i => (ref[3] < 10 && d[i + 3] < 10) ? false
+    : Math.abs(d[i] - ref[0]) + Math.abs(d[i+1] - ref[1]) + Math.abs(d[i+2] - ref[2]) + Math.abs(d[i+3] - ref[3]) > 30;
+  let left = W, top = H, right = -1, bottom = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!differs((y * W + x) * 4)) continue;
+    if (x < left) left = x; if (x > right) right = x;
+    if (y < top) top = y; if (y > bottom) bottom = y;
+  }
+  if (right < 0) return c;
+  const out = makeCanvas(right - left + 1, bottom - top + 1);
+  out.getContext('2d').drawImage(c, -left, -top);
+  return out;
+}
+
+/* Work out the output canvas size and which part of the source goes where. */
+function layout(sw, sh, s) {
+  const limit = k => s.noUpscale ? Math.min(1, k) : k;
+  const [fx, fy] = s.focus.split(',').map(Number);
+  const scaled = k => {
+    const W = clampSide(sw * k), H = clampSide(sh * k);
+    return { W, H, src: [0, 0, sw, sh], dst: [0, 0, W, H] };
+  };
+  if (s.mode === 'none') return scaled(1);
+  if (s.mode === 'percent') return scaled(limit((Number(s.pct) || 100) / 100));
+  if (s.mode === 'width') return scaled(limit(clampSide(s.w) / sw));
+  if (s.mode === 'height') return scaled(limit(clampSide(s.h) / sh));
+  if (s.mode === 'longest') return scaled(limit(clampSide(s.w) / Math.max(sw, sh)));
+
+  const W = clampSide(s.w), H = clampSide(s.h);
+  if (s.fit === 'inside') return scaled(limit(Math.min(W / sw, H / sh)));
+  if (s.fit === 'stretch') return { W, H, src: [0, 0, sw, sh], dst: [0, 0, W, H] };
+  if (s.fit === 'cover') {
+    const k = Math.max(W / sw, H / sh), cw = W / k, ch = H / k;
+    return { W, H, src: [(sw - cw) * fx, (sh - ch) * fy, cw, ch], dst: [0, 0, W, H] };
+  }
+  const m = Math.min(W, H) * Number(s.margin) / 100;
+  const k = limit(Math.min((W - 2 * m) / sw, (H - 2 * m) / sh));
+  const dw = sw * k, dh = sh * k;
+  return { W, H, src: [0, 0, sw, sh], dst: [m + (W - 2 * m - dw) * fx, m + (H - 2 * m - dh) * fy, dw, dh] };
+}
+
+/* Crop then downscale by halves so that large reductions stay smooth. */
+function resample(source, [sx, sy, sw, sh], dw, dh) {
+  const tw = Math.max(1, Math.round(dw)), th = Math.max(1, Math.round(dh));
+  let cw = Math.max(1, Math.round(sw)), ch = Math.max(1, Math.round(sh));
+  let c = makeCanvas(cw, ch);
+  c.getContext('2d').drawImage(source, sx, sy, sw, sh, 0, 0, cw, ch);
+  do {
+    cw = Math.max(tw, Math.ceil(cw / 2));
+    ch = Math.max(th, Math.ceil(ch / 2));
+    const next = makeCanvas(cw, ch), x = next.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    x.drawImage(c, 0, 0, cw, ch);
+    c = next;
+  } while (cw !== tw || ch !== th);
+  return c;
+}
+
+/* Brightness, contrast, saturation and sharpening, done per pixel so every browser behaves the same. */
+function adjust(c, s) {
+  const b = Number(s.brightness), con = Number(s.contrast), sat = Number(s.saturation), sharp = Number(s.sharpen) / 100;
+  if (!b && !con && !sat && !sharp) return;
+  const x = c.getContext('2d'), { width: W, height: H } = c;
+  const img = x.getImageData(0, 0, W, H), d = img.data;
+  if (b || con || sat) {
+    const cf = (259 * (con + 255)) / (255 * (259 - con)), sf = 1 + sat / 100, bf = b * 1.6;
+    for (let i = 0; i < d.length; i += 4) {
+      let r = d[i] + bf, g = d[i+1] + bf, bl = d[i+2] + bf;
+      r = cf * (r - 128) + 128; g = cf * (g - 128) + 128; bl = cf * (bl - 128) + 128;
+      const l = .299 * r + .587 * g + .114 * bl;
+      d[i] = l + (r - l) * sf; d[i+1] = l + (g - l) * sf; d[i+2] = l + (bl - l) * sf;
+    }
+  }
+  if (sharp) {
+    const src = new Uint8ClampedArray(d), row = W * 4;
+    for (let y = 1; y < H - 1; y++) for (let px = 1; px < W - 1; px++) {
+      const i = y * row + px * 4;
+      for (let k = i; k < i + 3; k++) d[k] = src[k] + sharp * (4 * src[k] - src[k-4] - src[k+4] - src[k-row] - src[k+row]);
+    }
+  }
+  x.putImageData(img, 0, 0);
+}
+
+function watermark(c, s) {
+  const text = s.wmText.trim();
+  if (!logo && !text) return;
+  const x = c.getContext('2d'), [px, py] = s.wmPos.split(',').map(Number);
+  const pad = Math.min(c.width, c.height) * .03;
+  let w = c.width * Number(s.wmSize) / 100, h;
+  x.save();
+  x.globalAlpha = Number(s.wmOpacity) / 100;
+  if (logo) {
+    h = w * logo.height / logo.width;
+    const k = Math.min(1, (c.height - 2 * pad) / h);
+    w *= k; h *= k;
+    x.drawImage(logo, pad + (c.width - 2 * pad - w) * px, pad + (c.height - 2 * pad - h) * py, w, h);
+  } else {
+    x.font = '600 100px "Segoe UI", Tahoma, sans-serif';
+    const size = 100 * w / x.measureText(text).width;
+    h = Math.min(size, c.height / 4);
+    x.font = `600 ${h}px "Segoe UI", Tahoma, sans-serif`;
+    w = x.measureText(text).width;
+    x.fillStyle = s.wmColor;
+    x.textBaseline = 'middle';
+    x.fillText(text, pad + (c.width - 2 * pad - w) * px, pad + h / 2 + (c.height - 2 * pad - h) * py);
+  }
+  x.restore();
+}
+
+const outputType = (item, s) => s.format !== 'original' ? s.format
+  : ['image/jpeg', 'image/png', 'image/webp'].includes(item.file.type) ? item.file.type : 'image/png';
+
+const toBlob = (c, type, q) => new Promise((ok, fail) =>
+  c.toBlob(b => b ? ok(b) : fail(new Error('รูปใหญ่เกินไป เบราว์เซอร์สร้างไฟล์ไม่ได้')), type, q));
+
+/* Run the whole pipeline for one image. */
+async function render(item, s) {
+  const img = await createImageBitmap(item.file);
+  let source = orient(img, s);
+  img.close();
+  if (s.trim) source = trimBorder(source);
+  const plan = layout(source.width, source.height, s);
+  const type = outputType(item, s);
+  const body = resample(source, plan.src, plan.dst[2], plan.dst[3]);
+  adjust(body, s);
+
+  const canvas = makeCanvas(plan.W, plan.H), x = canvas.getContext('2d');
+  if (!s.transparent || type === 'image/jpeg') {
+    x.fillStyle = s.bg;
+    x.fillRect(0, 0, plan.W, plan.H);
+  }
+  x.drawImage(body, Math.round(plan.dst[0]), Math.round(plan.dst[1]));
+  watermark(canvas, s);
+
+  const limit = Number(s.maxKB) > 0 ? Number(s.maxKB) * 1024 : Infinity;
+  let quality = Number(s.quality) / 100;
+  let blob = await toBlob(canvas, type, quality);
+  if (blob.size > limit && type !== 'image/png') {
+    let lo = .05, hi = quality, best = null;
+    for (let i = 0; i < 7; i++) {
+      const mid = (lo + hi) / 2, test = await toBlob(canvas, type, mid);
+      if (test.size <= limit) { best = test; quality = mid; lo = mid; } else hi = mid;
+    }
+    if (best) blob = best;
+    else { quality = .05; blob = await toBlob(canvas, type, quality); }
+  }
+  return { blob, w: plan.W, h: plan.H, quality, type, over: blob.size > limit };
+}
+
+function fileName(item, out, index, s) {
+  const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[out.type];
+  const values = { name: item.file.name.replace(/\.[^.]+$/, ''), w: out.w, h: out.h, n: String(index + 1).padStart(3, '0') };
+  const base = (s.pattern || '{name}').replace(/\{(name|w|h|n)\}/g, (_, k) => values[k]);
+  return `${base.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_')}.${ext}`;
+}
+
+const sizeText = n => n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(2)} MB`;
+
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+/* Minimal ZIP writer (no compression: images are already compressed). */
+const CRC = Array.from({ length: 256 }, (_, n) => {
+  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+  return n >>> 0;
+});
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (const b of bytes) c = CRC[(c ^ b) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+async function zip(files) {
+  const parts = [], central = [], enc = new TextEncoder();
+  const now = new Date();
+  const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  let offset = 0;
+  const record = fields => {
+    const bytes = new Uint8Array(fields.reduce((n, f) => n + f[0], 0)), view = new DataView(bytes.buffer);
+    let at = 0;
+    for (const [size, value] of fields) {
+      size === 2 ? view.setUint16(at, value, true) : view.setUint32(at, value, true);
+      at += size;
+    }
+    return bytes;
+  };
+  for (const { name, blob } of files) {
+    const data = new Uint8Array(await blob.arrayBuffer()), nm = enc.encode(name), crc = crc32(data);
+    const shared = [[2,20],[2,0x0800],[2,0],[2,time],[2,date],[4,crc],[4,data.length],[4,data.length],[2,nm.length],[2,0]];
+    const local = record([[4,0x04034b50], ...shared]);
+    central.push(record([[4,0x02014b50],[2,20], ...shared, [2,0],[2,0],[2,0],[4,0],[4,offset]]), nm);
+    parts.push(local, nm, data);
+    offset += local.length + nm.length + data.length;
+  }
+  const size = central.reduce((n, p) => n + p.length, 0);
+  const end = record([[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,offset],[2,0]]);
+  return new Blob([...parts, ...central, end], { type: 'application/zip' });
+}
+
+function uniqueName(name, used) {
+  let result = name;
+  for (let i = 2; used.has(result.toLowerCase()); i++) result = name.replace(/(\.[^.]+)$/, `_${i}$1`);
+  used.add(result.toLowerCase());
+  return result;
+}
+
+async function preview() {
+  const id = ++runId, item = active;
+  if (!item) {
+    $('stage').innerHTML = '<span>ยังไม่มีรูป</span>';
+    $('info').textContent = '';
+    return;
+  }
+  try {
+    const s = readSettings(), out = await render(item, s);
+    if (id !== runId) return;
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(out.blob);
+    const img = new Image();
+    img.src = previewUrl;
+    img.alt = 'ตัวอย่างผลลัพธ์';
+    $('stage').replaceChildren(img);
+    $('info').innerHTML = '';
+    $('info').append(`ต้นฉบับ ${item.w}×${item.h} (${sizeText(item.file.size)}) → ผลลัพธ์ ${out.w}×${out.h} (${sizeText(out.blob.size)})`);
+    if (out.over) {
+      const warn = Object.assign(document.createElement('div'), { className: 'warn',
+        textContent: out.type === 'image/png' ? 'PNG เกินขนาดไฟล์ที่กำหนด — เปลี่ยนเป็น JPG/WebP หรือลดขนาดรูป' : 'ลดคุณภาพต่ำสุดแล้วยังเกินขนาดไฟล์ที่กำหนด — ลดขนาดรูป' });
+      $('info').append(warn);
+    }
+  } catch (err) {
+    if (id !== runId) return;
+    $('stage').innerHTML = '<span>แสดงตัวอย่างไม่ได้</span>';
+    $('info').textContent = err.message;
+  }
+}
+
+function schedule() {
+  clearTimeout(timer);
+  timer = setTimeout(preview, 180);
+}
+
+function refreshList() {
+  $('list').replaceChildren(...items.map(item => {
+    const el = document.createElement('div');
+    el.className = 'item' + (item === active ? ' active' : '');
+    el.title = item.file.name;
+    const img = Object.assign(new Image(), { src: item.url, alt: '' });
+    const name = Object.assign(document.createElement('span'), { textContent: item.file.name });
+    const del = Object.assign(document.createElement('button'), { textContent: '×', title: 'เอาออก' });
+    el.onclick = () => { active = item; refreshList(); preview(); };
+    del.onclick = e => {
+      e.stopPropagation();
+      URL.revokeObjectURL(item.url);
+      items.splice(items.indexOf(item), 1);
+      if (active === item) active = items[0] || null;
+      refreshList(); preview();
+    };
+    el.append(img, name, del);
+    return el;
+  }));
+  for (const id of ['one', 'all', 'clear']) $(id).disabled = !items.length;
+}
+
+async function addFiles(files) {
+  const failed = [];
+  for (const file of files) {
+    try {
+      const bmp = await createImageBitmap(file);
+      items.push({ file, w: bmp.width, h: bmp.height, url: URL.createObjectURL(file) });
+      bmp.close();
+    } catch { failed.push(file.name); }
+  }
+  active = active || items[0] || null;
+  $('status').textContent = failed.length ? `เปิดไม่ได้: ${failed.join(', ')}` : '';
+  refreshList(); preview();
+}
+
+$('files').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
+addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
+addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); addFiles([...e.dataTransfer.files]); });
+addEventListener('paste', e => { if (e.clipboardData.files.length) addFiles([...e.clipboardData.files]); });
+
+$('settings').addEventListener('input', e => {
+  if (e.target.id === 'logo') return;
+  if (e.target.id === 'preset' && e.target.value) {
+    [$('w').value, $('h').value] = e.target.value.split('x');
+    $('mode').value = 'box';
+  } else if (['w', 'h', 'mode'].includes(e.target.id)) {
+    $('preset').value = '';
+  }
+  syncUI();
+  try { localStorage.setItem(STORE, JSON.stringify(readSettings())); } catch {}
+  schedule();
+});
+$('logo').onchange = async e => {
+  const file = e.target.files[0];
+  try { logo = file ? await createImageBitmap(file) : null; }
+  catch { logo = null; $('status').textContent = 'เปิดไฟล์โลโก้ไม่ได้'; }
+  schedule();
+};
+$('logoClear').onclick = () => { logo = null; $('logo').value = ''; schedule(); };
+$('reset').onclick = () => {
+  applyValues(defaults);
+  logo = null; $('logo').value = '';
+  try { localStorage.removeItem(STORE); } catch {}
+  syncUI(); schedule();
+};
+$('clear').onclick = () => {
+  items.forEach(i => URL.revokeObjectURL(i.url));
+  items.length = 0; active = null; $('status').textContent = '';
+  refreshList(); preview();
+};
+
+async function busy(task) {
+  $('one').disabled = $('all').disabled = $('clear').disabled = true;
+  try { await task(); }
+  catch (err) { $('status').textContent = `ผิดพลาด: ${err.message}`; }
+  refreshList();
+}
+$('one').onclick = () => busy(async () => {
+  const s = readSettings(), item = active, out = await render(item, s);
+  download(out.blob, fileName(item, out, items.indexOf(item), s));
+});
+$('all').onclick = () => busy(async () => {
+  const s = readSettings(), list = [...items], files = [], used = new Set();
+  let over = 0;
+  for (let i = 0; i < list.length; i++) {
+    $('status').textContent = `กำลังทำ ${i + 1}/${list.length}…`;
+    const out = await render(list[i], s);
+    if (out.over) over++;
+    files.push({ name: uniqueName(fileName(list[i], out, i, s), used), blob: out.blob });
+  }
+  download(await zip(files), 'product-images.zip');
+  $('status').textContent = `เสร็จ ${files.length} รูป` + (over ? ` (เกินขนาดไฟล์ที่กำหนด ${over} รูป)` : '');
+});
+
+try { applyValues(JSON.parse(localStorage.getItem(STORE)) || {}); } catch {}
+syncUI();
+</script>
+</body>
+</html>

@@ -1,577 +1,895 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ปรับขนาดรูปสินค้า</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anon Kongdee — E-Commerce & Marketplace Portfolio</title>
+<meta name="description" content="ผลงานการบริหารร้านค้าออนไลน์ แคมเปญ และครีเอทีฟบน Shopee · Lazada · TikTok Shop สำหรับหลายแบรนด์ความงามและสุขภาพ" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Kanit:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#f5f6f8; --card:#fff; --line:#dde1e7; --text:#1d2430; --muted:#667085; --accent:#2563eb; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Segoe UI",Tahoma,sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
-  header { padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
-  h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; color:var(--muted); }
-  main { display:grid; grid-template-columns:340px 1fr; gap:16px; padding:16px; align-items:start; }
-  @media (max-width:800px) { main { grid-template-columns:1fr; } }
-  .card, details { background:var(--card); border:1px solid var(--line); border-radius:10px; }
-  .card { padding:12px; }
-  details { margin-bottom:10px; padding:0 12px; }
-  summary { cursor:pointer; font-weight:600; padding:11px 0; }
-  details > div { padding-bottom:12px; }
-  label { display:block; margin:8px 0 3px; color:var(--muted); }
-  label.check { display:flex; gap:7px; align-items:center; color:var(--text); }
-  input[type=text], input[type=number], select { width:100%; padding:7px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
-  input[type=range] { width:100%; }
-  .row { display:flex; gap:8px; }
-  .row > * { flex:1; min-width:0; }
-  button { font:inherit; padding:8px 14px; border-radius:7px; border:1px solid var(--line); background:#fff; cursor:pointer; }
-  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
-  button:disabled { opacity:.5; cursor:default; }
-  #drop { display:block; border:2px dashed #b6c0d0; border-radius:10px; padding:26px; text-align:center; cursor:pointer; background:var(--card); margin:0 0 12px; color:var(--text); }
-  #drop.over { border-color:var(--accent); background:#eef4ff; }
-  #list { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-  .item { position:relative; width:92px; border:2px solid var(--line); border-radius:8px; background:var(--card); padding:4px; cursor:pointer; text-align:center; }
-  .item.active { border-color:var(--accent); }
-  .item img { width:80px; height:80px; object-fit:contain; display:block; margin:auto; }
-  .item span { display:block; font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .item button { position:absolute; top:-7px; right:-7px; padding:0; width:20px; height:20px; line-height:16px; border-radius:50%; }
-  #stage { min-height:320px; display:flex; align-items:center; justify-content:center; border-radius:8px;
-    background:repeating-conic-gradient(#e6e8ec 0 25%, #fff 0 50%) 0 0/20px 20px; }
-  #stage img { max-width:100%; max-height:62vh; display:block; }
-  #stage span { background:#fff; padding:6px 12px; border-radius:6px; color:var(--muted); }
-  #info { margin:10px 0; color:var(--muted); }
-  .warn { color:#b42318; }
-  .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+:root{
+  --ink:#16131c; --ink2:#4a4556; --muted:#8b8697; --line:#ece9f1;
+  --bg:#ffffff; --bg2:#f7f5fb; --card:#ffffff;
+  --brand:#e5484d; --brand2:#ff7a45; --accent:#7c3aed;
+  --grad:linear-gradient(120deg,#e5484d 0%,#ff7a45 55%,#ff9f45 100%);
+  --grad-soft:linear-gradient(120deg,#fff1ec 0%,#fef6ee 100%);
+  --shadow:0 10px 30px -12px rgba(30,20,40,.18);
+  --shadow-lg:0 30px 70px -24px rgba(30,20,40,.32);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Sarabun',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand-mark{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.01em}
+.brand-mark .dot{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 6px 16px -6px rgba(229,72,77,.6)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14.5px;color:var(--ink2);font-weight:500;transition:color .18s}
+.nav-links a:hover{color:var(--brand)}
+.nav-cta{background:var(--ink);color:#fff !important;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .18s,box-shadow .18s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
+@media(max-width:900px){.nav-links{display:none}.menu-btn{display:block}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;background:var(--grad-soft)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 60% at 85% 10%,rgba(229,72,77,.12),transparent 60%),
+  radial-gradient(50% 50% at 10% 90%,rgba(124,58,237,.10),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr;gap:36px}}
+.name-tag{display:inline-flex;align-items:center;gap:11px;margin-bottom:20px}
+.name-tag .av{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:0 8px 18px -6px rgba(229,72,77,.6)}
+.name-tag b{font-weight:700;font-size:15.5px;display:block;line-height:1.2}
+.name-tag span{color:var(--muted);font-size:12.5px}
+/* hero art */
+.hero-art{position:relative;min-height:470px;display:flex;align-items:center;justify-content:center}
+@media(max-width:920px){.hero-art{min-height:430px;margin-top:4px}}
+.hero-art .blob{position:absolute;border-radius:50%;filter:blur(48px);z-index:0;pointer-events:none}
+.hero-art .blob.b1{width:300px;height:300px;background:radial-gradient(circle,rgba(255,159,69,.55),transparent 70%);top:-6px;right:34px}
+.hero-art .blob.b2{width:250px;height:250px;background:radial-gradient(circle,rgba(229,72,77,.45),transparent 70%);bottom:4px;left:40px}
+.hero-art .blob.b3{width:220px;height:220px;background:radial-gradient(circle,rgba(124,58,237,.4),transparent 70%);bottom:46px;right:4px}
+.phone{position:relative;z-index:2;width:236px;height:478px;border-radius:40px;background:linear-gradient(160deg,#1c1824,#2a2130);padding:9px;box-shadow:0 44px 90px -26px rgba(30,20,40,.55),0 0 0 1px rgba(0,0,0,.05);transform:rotate(-4deg);transition:transform .55s ease}
+.phone:hover{transform:rotate(-2deg) translateY(-5px)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#fff}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.fcard{position:absolute;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:15px;box-shadow:var(--shadow-lg);padding:11px 15px;line-height:1.35}
+.fcard.top{top:30px;left:-10px;animation:float1 5s ease-in-out infinite}
+.fcard.bot{bottom:48px;right:-16px;animation:float2 6s ease-in-out infinite}
+@keyframes float1{50%{transform:translateY(-9px)}}
+@keyframes float2{50%{transform:translateY(8px)}}
+.fcard b{font-weight:700;font-size:13.5px}
+.fcard small{color:var(--muted);font-size:11.5px}
+.pdot{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pdot.sp{background:#ee4d2d}.pdot.lz{background:#0f146d}.pdot.tk{background:#111}
+.pdots{display:flex;margin-bottom:7px}.pdots .pdot:not(:first-child){margin-left:-6px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:pulse 1.8s infinite}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--brand);background:#fff;border:1px solid #ffe0d6;padding:7px 15px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:22px}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.hero h1{font-size:clamp(27px,3.4vw,42px);line-height:1.16;letter-spacing:-.018em;font-weight:800;max-width:17ch}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,2vw,19px);color:var(--ink2);max-width:60ch;margin-top:20px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .18s,box-shadow .18s,background .18s;cursor:pointer;border:0}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(229,72,77,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px rgba(229,72,77,.75)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:46px;padding-top:30px;border-top:1px solid #f2ddd4}
+.hm{display:flex;flex-direction:column}
+.hm b{font-size:26px;font-weight:800;line-height:1}
+.hm span{font-size:13.5px;color:var(--muted);margin-top:5px}
+
+/* brand strip */
+.strip{padding:30px 0;border-bottom:1px solid var(--line);background:#fff}
+.strip p{text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chip{font-size:14px;font-weight:600;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+
+/* official store preview tiles */
+.brand-row{margin-bottom:28px}
+.brand-row:last-child{margin-bottom:0}
+.brand-row-head{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:13px;color:var(--bc)}
+.brand-row-head .d{width:11px;height:11px;border-radius:50%;background:var(--bc);flex:none}
+.brand-row-head .sub{font-size:12.5px;font-weight:500;color:var(--muted)}
+.store-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.store-tiles{grid-template-columns:1fr}}
+.tile{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.tile img{width:100%;display:block;aspect-ratio:868/468;object-fit:cover}
+.tile .badge{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#fff;padding:4px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.tile .badge.sp{background:#ee4d2d}.tile .badge.lz{background:#0f146d}.tile .badge.tk{background:#111}
+.tile .go{position:absolute;bottom:10px;right:10px;font-size:11px;font-weight:700;color:#fff;background:rgba(17,14,22,.62);padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s}
+.tile:hover .go{opacity:1;transform:none}
+
+/* sections */
+section{padding:72px 0}
+section.alt{background:var(--bg2)}
+.sec-head{max-width:70ch;margin-bottom:34px}
+.sec-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--brand);text-transform:uppercase;margin-bottom:12px}
+.sec-head h2{font-size:clamp(25px,3.6vw,38px);letter-spacing:-.02em;font-weight:800;line-height:1.15}
+.sec-head p{color:var(--ink2);font-size:16.5px;margin-top:14px}
+
+/* masonry gallery — each image keeps its native proportion */
+.masonry{columns:4;column-gap:16px}
+.masonry.wide{columns:2}
+@media(max-width:1200px){.masonry{columns:3}}
+@media(max-width:800px){.masonry{columns:2}.masonry.wide{columns:1}}
+@media(max-width:480px){.masonry{columns:1}}
+.m{position:relative;display:block;margin:0 0 16px;border-radius:var(--radius);overflow:hidden;break-inside:avoid;box-shadow:var(--shadow);cursor:zoom-in;background:#f1eff5;border:1px solid var(--line)}
+.m img{width:100%;display:block;transition:transform .55s ease}
+.m:hover img{transform:scale(1.05)}
+.m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.m:hover .m-tag{opacity:1;transform:none}
+.m-tag.tk{background:rgba(14,165,233,.92)}
+.m-tag.lz{background:rgba(124,58,237,.92)}
+.m-tag.sp{background:rgba(229,72,77,.92)}
+/* --- new content sections: Shopee campaign + Affiliate clips --- */
+.sec-h2{font-size:clamp(21px,2.5vw,29px);font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:4px 0 10px;line-height:1.2}
+.clip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+@media(max-width:1000px){.clip-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.clip-grid{grid-template-columns:repeat(2,1fr)}}
+.clip{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#111;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.clip:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.clip>img,.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.clip-play{position:absolute;left:50%;top:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease;z-index:2}
+.clip-play::after{content:"";margin-left:3px;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.clip:hover .clip-play{transform:translate(-50%,-50%) scale(1.1);background:var(--brand)}
+.clip-badge{position:absolute;left:9px;top:9px;font-size:11px;font-weight:700;color:#fff;padding:3px 10px;border-radius:999px;box-shadow:var(--shadow);z-index:2}
+.clip-badge.bn{background:#16a34a}.clip-badge.tr{background:#e5484d}.clip-badge.gl{background:#d9830a}
+.clip-ext{position:absolute;right:8px;top:8px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:700;text-decoration:none;z-index:4;transition:background .2s}
+.clip-ext:hover{background:var(--brand)}
+.clip.playing>img,.clip.playing .clip-play,.clip.playing .clip-badge{opacity:0;pointer-events:none}
+
+/* work-experience header meta */
+.role-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;font-size:15px}
+.role-meta .rm{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink)}
+.role-meta .rm.role{font-weight:600;color:var(--ink2)}
+.role-meta .rm.date{color:var(--muted);font-weight:500}
+.role-meta .sep{color:#d9d3e2;font-weight:400}
+.role-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:#fff;border:1px solid #ffe0d6;padding:5px 12px;border-radius:999px;box-shadow:var(--shadow);margin-bottom:14px}
+.sub-head{display:flex;align-items:center;gap:10px;font-size:17.5px;font-weight:700;letter-spacing:-.01em;margin:40px 0 16px;color:var(--ink)}
+.sub-head .pf{flex:none}
+.pf{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#fff;padding:3px 11px;border-radius:999px}
+.pf.sp{background:#ee4d2d}.pf.lz{background:#0f146d}.pf.tk{background:#111}
+.banner-board{display:grid;grid-template-columns:1fr .76fr;gap:16px;align-items:start}
+@media(max-width:760px){.banner-board{grid-template-columns:1fr}}
+.banner-stack{display:flex;flex-direction:column;gap:12px}
+.banner-stack .m{margin:0}
+.banner-stack.compact{max-width:680px;margin-left:auto;margin-right:auto}
+.banner-stack .m.sq{align-self:center;width:100%;max-width:400px}
+.banner-hero{margin:0}
+
+/* sub-group heading + swipe rail */
+.sub-head2{font-size:14.5px;font-weight:600;color:var(--ink2);margin:28px 0 14px;display:flex;align-items:center;gap:9px}
+.sub-head2::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--brand)}
+.note{font-size:14px;line-height:1.6;color:var(--muted);max-width:68ch;margin:-6px 0 14px}
+.rail-wrap{position:relative}
+/* wrapping gallery — every image shown, stacked into rows, NO horizontal sliding, never overflows */
+.rail{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:12px;padding:4px 2px 8px;max-width:100%}
+@media(max-width:600px){.rail{gap:8px}}
+.rail-nav,.swipe-hint{display:none!important}
+.rail::-webkit-scrollbar{height:7px}
+.rail::-webkit-scrollbar-track{background:transparent}
+.rail::-webkit-scrollbar-thumb{background:#d9d3e2;border-radius:999px}
+.rail .card{flex:0 0 auto;position:relative;display:block;height:210px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in;transition:box-shadow .3s ease,transform .3s ease}
+.rail .card img{display:block;height:100%;width:auto;max-width:none;object-fit:cover;transition:transform .45s ease}
+/* once JS justifies a rail into equal-height, full-width rows, images fill their exact-ratio card */
+.rail.justified .card img{width:100%}
+/* hover = subtle in-frame zoom + a small lift. No floating popup; click opens the full lightbox. */
+.rail .card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -14px rgba(30,20,40,.32);z-index:2}
+.rail .card:hover img{transform:scale(1.06)}
+@media(max-width:600px){.rail .card{height:150px}}
+.rail .card .m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.rail .card:hover .m-tag{opacity:1;transform:none}
+.rail .card .m-tag.lz{background:rgba(124,58,237,.92)}.rail .card .m-tag.sp{background:rgba(229,72,77,.92)}
+.rail-nav{position:absolute;top:42%;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:grid;place-items:center;cursor:pointer;z-index:4;color:var(--ink);font-size:22px;line-height:1;padding-bottom:3px;transition:transform .15s,opacity .2s;user-select:none}
+.rail-nav:hover{transform:scale(1.09)}
+.rail-nav.prev{left:-8px}.rail-nav.next{right:-8px}
+@media(max-width:700px){.rail-nav{display:none}}
+/* auto marquee (single-row self-scroll, only when a rail overflows) */
+.is-marquee{position:relative;overflow:hidden;padding:4px 0 18px}
+.marquee{overflow:hidden}
+.mq-track{display:flex;width:max-content;will-change:transform;animation:mq-move var(--dur,60s) linear infinite}
+.is-marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq-move{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
+.marquee .card,.marquee .m{flex:0 0 auto;margin-right:14px;position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#f1eff5;cursor:zoom-in}
+.marquee .card img,.marquee .m img{display:block;height:var(--mq-h,380px);width:auto;max-width:none;transition:transform .5s ease}
+.marquee .card:hover img,.marquee .m:hover img{transform:scale(1.05)}
+.marquee .m-tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:600;color:#fff;background:rgba(22,19,28,.74);padding:4px 11px;border-radius:999px;opacity:0;transform:translateY(5px);transition:opacity .22s,transform .22s;pointer-events:none}
+.marquee .card:hover .m-tag,.marquee .m:hover .m-tag{opacity:1;transform:none}
+.marquee .m-tag.lz{background:rgba(124,58,237,.92)}.marquee .m-tag.sp{background:rgba(229,72,77,.92)}
+@media(max-width:600px){.marquee .card img,.marquee .m img{height:var(--mq-h-m,300px)}}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}.marquee{overflow-x:auto}}
+.swipe-hint{font-size:12.5px;color:var(--muted);margin:2px 0 0;display:none;align-items:center;gap:6px}
+@media(max-width:700px){.swipe-hint{display:flex}}
+
+/* dashboard feature */
+.feat{background:linear-gradient(135deg,#17131f 0%,#2a1a2e 60%,#3a1f24 100%);color:#fff;border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
+.feat::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 80% 0%,rgba(255,122,69,.22),transparent 60%),radial-gradient(40% 60% at 0% 100%,rgba(124,58,237,.22),transparent 60%)}
+.feat-in{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center}
+@media(max-width:840px){.feat-in{grid-template-columns:1fr}}
+.feat-txt{padding:48px 44px}
+.feat-txt .sec-tag{color:#ff9f6b}
+.feat-txt h2{font-size:clamp(24px,3vw,33px);font-weight:800;letter-spacing:-.02em;line-height:1.18}
+.feat-txt p{color:#d9cfe0;font-size:16px;margin-top:16px;max-width:46ch}
+.feat-list{list-style:none;margin:22px 0 30px;display:flex;flex-direction:column;gap:10px}
+.feat-list li{font-size:15px;color:#eee6f0;display:flex;gap:11px;align-items:flex-start}
+.feat-list li::before{content:"";margin-top:8px;width:7px;height:7px;border-radius:50%;background:var(--grad);flex:none}
+.feat-shot{padding:34px 40px 34px 0}
+@media(max-width:840px){.feat-shot{padding:0 28px 34px}}
+.feat-shot .mock{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);cursor:zoom-in}
+/* demo page previews under the dashboard feature — a few key screens to glance at before opening the live demo */
+.dash-prev{margin-top:34px}
+.dash-prev-head{font-size:14px;font-weight:700;color:var(--ink2);text-align:center;margin-bottom:18px}
+.dash-prev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:840px){.dash-prev-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.dash-shot{position:relative;display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#f1eff5;cursor:zoom-in;transition:transform .3s ease,box-shadow .3s ease}
+.dash-shot:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.dash-shot img{display:block;width:100%;height:auto;transition:transform .45s ease}
+.dash-shot:hover img{transform:scale(1.04)}
+.dash-cap{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;color:#fff;background:rgba(22,19,28,.82);padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(0,0,0,.5)}
+
+/* events timeline */
+.events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+@media(max-width:760px){.events{grid-template-columns:1fr}}
+.ev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.ev .yr{font-size:13px;font-weight:700;color:var(--brand)}
+.ev h4{font-size:16.5px;font-weight:700;margin-top:4px}
+.ev p{font-size:14px;color:var(--ink2);margin-top:6px}
+
+/* footer */
+footer{background:#17131f;color:#cfc7d8;padding:60px 0 40px}
+footer h3{color:#fff;font-size:24px;font-weight:800;letter-spacing:-.01em}
+footer p{font-size:15px;margin-top:12px;max-width:52ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.foot-links a{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:11px 18px;border-radius:999px;font-weight:600;font-size:14.5px;transition:background .18s}
+.foot-links a:hover{background:rgba(255,255,255,.14)}
+.foot-bot{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8b8397;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(14,10,18,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{width:auto;height:auto;max-width:min(1180px,94vw);max-height:92vh;object-fit:contain;border-radius:12px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+.lb .x{position:absolute;top:20px;right:26px;color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.85}
+.lb .x:hover{opacity:1}
+/* hover zoom preview (desktop pointer only) — follows cursor, shows the full image */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+  #home { --ink:#0b0d0a; --bone:#ecebe3; --lime:#c6f24e; position:relative; height:calc(100vh - 64px); height:calc(100svh - 64px); min-height:620px; overflow:hidden; color:var(--bone);
+    font-family:"IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif; background:radial-gradient(60% 65% at 50% 68%, #3a4520 0%, #1b2112 42%, var(--ink) 78%); }
+  #home a { color:inherit; text-decoration:none; }
+
+  #home .word { position:absolute; z-index:1; top:5%; left:3vw; width:94vw; height:39vh; overflow:visible; }
+  #home .word text { font-family:Anton,Oswald,Impact,sans-serif; font-size:330px; }
+  #home .word .solid { fill:var(--bone); animation:drop .9s cubic-bezier(.2,.8,.2,1) both; }
+  #home .word .line { fill:none; stroke:#ecebe370; stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-dasharray:900; animation:draw 2.4s ease forwards; }
+
+  #home .person { position:absolute; z-index:2; bottom:0; left:50%; height:78%; max-width:96vw; transform:translateX(-50%); animation:rise 1.3s .25s cubic-bezier(.2,.8,.2,1) both;
+    filter:drop-shadow(0 0 34px #c6f24e33); }
+  #home .fade { position:absolute; z-index:3; left:0; right:0; bottom:0; height:28%; background:linear-gradient(transparent, #0b0d0ae6); pointer-events:none; }
+
+  #home .say { position:absolute; z-index:4; left:3.5vw; bottom:7vh; }
+  #home .say small { display:block; color:#9ca38f; font:12px Consolas,monospace; margin-bottom:12px; }
+  #home h1 { margin:0; font:400 clamp(38px,5.2vw,78px)/1.12 Kanit,"IBM Plex Sans Thai",sans-serif; font-weight:700; }
+  #home h1 span { display:block; animation:up .8s cubic-bezier(.2,.8,.2,1) both; }
+  #home h1 span:nth-child(2) { animation-delay:.12s; }
+  #home h1 span:nth-child(3) { animation-delay:.24s; color:var(--lime); }
+  #home .status { margin:14px 0 0; font-size:12px; color:#9ca38f; }
+  #home .status::before { content:"●"; color:var(--lime); margin-right:8px; }
+
+  #home .intro { position:absolute; z-index:4; right:3.5vw; bottom:7vh; width:min(350px,30vw); }
+  #home .typebox { position:relative; min-height:100px; padding:12px; margin-bottom:18px; border:1px solid #ff6b4a; font-size:15px; line-height:1.65; }
+  #home .typebox::before { content:"กำลังพิมพ์"; position:absolute; left:-1px; bottom:100%; background:#ff6b4a; color:#14100e; font-size:10px; padding:1px 7px; border-radius:3px 3px 0 0; }
+  #home .typebox i { position:absolute; width:7px; height:7px; background:#fff; border:1px solid #ff6b4a; }
+  #home .typebox i:nth-of-type(1){ left:-4px; top:-4px } #home .typebox i:nth-of-type(2){ right:-4px; top:-4px }
+  #home .typebox i:nth-of-type(3){ left:-4px; bottom:-4px } #home .typebox i:nth-of-type(4){ right:-4px; bottom:-4px }
+  #home .btns { display:flex; flex-wrap:wrap; gap:10px; }
+  #home .btn { display:flex; align-items:center; gap:12px; padding:8px 8px 8px 18px; border-radius:40px; border:1px solid #ffffff2b; font-weight:600; font-size:13px; transition:transform .2s; }
+  #home .btn:hover { transform:translateY(-3px); }
+  #home .btn em { font-style:normal; display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#ffffff14; }
+  #home .btn.go { background:var(--lime); border-color:var(--lime); color:var(--ink); }
+  #home .btn.go em { background:var(--ink); color:var(--lime); }
+
+  #home .cursor { position:absolute; z-index:5; left:0; top:0; pointer-events:none; transition:transform 1.8s cubic-bezier(.45,.05,.3,1), opacity .4s; }
+  #home .cursor svg { display:block; width:15px; height:15px; fill:var(--c); }
+  #home .cursor span { display:inline-block; margin-left:11px; background:var(--c); color:#10120d; font-size:11px; font-weight:700; padding:1px 8px; border-radius:4px; }
+  #home.quiet .cursor { opacity:0; }
+
+
+  @keyframes drop { from { opacity:0; transform:translateY(-40px); } }
+  @keyframes draw { from { stroke-dashoffset:900; } to { stroke-dashoffset:0; } }
+  @keyframes rise { from { opacity:0; transform:translate(-50%,18%); } }
+  @keyframes up { from { opacity:0; transform:translateY(34px); } }
+
+  @media (max-width:860px) {
+    #home { min-height:760px; }
+    #home .word { top:3%; height:22vh; }
+    #home .person { height:56%; bottom:20%; }
+    #home .fade { height:52%; }
+    #home .say { bottom:232px; left:5vw; }
+    #home h1 { font-size:34px; }
+    #home .say small, #home .status { display:none; }
+    #home .intro { left:5vw; right:5vw; bottom:22px; width:auto; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+  }
+
+  .nav{background:#0b0d0a;border-bottom-color:#ffffff14;color:#ecebe3}
+  .nav-links a{color:#ecebe3}
+  .nav-links a:hover{color:#c6f24e}
+  .nav-links a.nav-cta{background:#c6f24e;color:#0b0d0a !important}
+  .menu-btn{color:#ecebe3}
+  .hero-meta.under{margin:0 0 26px;padding:0 0 24px;justify-content:center;text-align:center;border-top:0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header>
-  <h1>ปรับขนาดรูปสินค้า</h1>
-  <p>รูปถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดขึ้นเซิร์ฟเวอร์</p>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand-mark" href="#top"><span class="dot">AK</span> Anon&nbsp;Kongdee</a>
+    <div class="nav-links">
+      <a href="#official-stores">ร้านค้าจริง</a>
+      <a href="#exp-protriva">Protriva</a>
+      <a href="#exp-retherla">Retherla</a>
+      <a href="#dashboard">Dashboard</a>
+      <a class="nav-cta" href="./demo/" target="_blank" rel="noopener">เปิด Live Demo ↗</a>
+    </div>
+    <button class="menu-btn" onclick="var l=document.querySelector('.nav-links');l.style.display=l.style.display==='flex'?'none':'flex';l.style.cssText+=';position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#0b0d0a;padding:18px 24px;border-bottom:1px solid var(--line);gap:16px'">☰</button>
+  </div>
+</nav>
+
+<header id="top">
+<div id="home">
+  <svg class="word" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+    <text x="0" y="285" textLength="1000" lengthAdjust="spacingAndGlyphs"><tspan class="solid">P</tspan><tspan class="line">ORTFOLI</tspan><tspan class="solid">O</tspan></text>
+  </svg>
+
+  <!-- เงาคน: ถ้าจะเปลี่ยนเป็นรูปจริง ให้แทน <svg class="person"> ด้วย <img class="person" src="ชื่อรูป.png"> (พื้นหลังโปร่งใส) -->
+  <svg class="person" viewBox="40 20 520 680" role="img" aria-label="เงาคนใส่สูท">
+    <defs>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090b08"/><stop offset="1" stop-color="#020302"/></linearGradient>
+      <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c6f24e" stop-opacity=".85"/><stop offset=".5" stop-color="#c6f24e" stop-opacity=".12"/><stop offset="1" stop-color="#ecebe3" stop-opacity=".55"/></linearGradient>
+    </defs>
+    <path fill="url(#shade)" stroke="url(#rim)" stroke-width="2" d="M300 44C262 40 222 60 216 106C212 130 216 152 224 172C214 170 212 184 216 196C219 209 226 216 235 213C241 240 252 260 267 274C268 288 267 298 265 308C245 326 203 336 164 350C120 366 102 398 93 452C81 530 72 620 68 706L532 706C528 620 519 530 507 452C498 398 480 366 436 350C397 336 355 326 335 308C333 298 332 288 333 274C348 260 359 240 365 213C374 216 381 209 384 196C388 184 386 170 376 172C385 152 392 130 385 108C390 92 378 80 366 80C356 58 336 46 318 50C312 44 306 44 300 44Z"/>
+    <path fill="#161a13" d="M266 306C276 322 288 330 300 334C312 330 324 322 334 306L346 330L300 500L254 330Z"/>
+    <g fill="none" stroke="#c6f24e" stroke-opacity=".16" stroke-width="2" stroke-linejoin="round">
+      <path d="M265 308L238 332L262 370L246 382L300 520L354 382L338 370L362 332L335 308"/>
+      <path d="M300 520L300 706M152 470C146 540 142 630 144 706M448 470C454 540 458 630 456 706"/>
+    </g>
+  </svg>
+  <div class="fade"></div>
+
+  <div class="say">
+    <small>// Anon Kongdee · E-Commerce &amp; Marketplace Specialist</small>
+    <h1><span>ขายบน</span><span>Shopee. Lazada.</span><span>TikTok Shop.</span></h1>
+    <p class="status">บริหารแบรนด์ให้เติบโตแบบครบวงจร</p>
+  </div>
+  <div class="intro">
+    <div class="typebox"><span data-type="ดูแลร้าน Official Store วางแคมเปญและดีล ออกแบบครีเอทีฟ และวิเคราะห์ยอดขายให้หลายแบรนด์ความงามและสุขภาพ"></span><i></i><i></i><i></i><i></i></div>
+    <div class="btns">
+      <a class="btn go" href="#official-stores">ดูผลงาน <em>↓</em></a>
+      <a class="btn" href="./demo/" target="_blank" rel="noopener">Dashboard Demo <em>↗</em></a>
+    </div>
+  </div>
+</div>
 </header>
 
-<main>
-  <aside id="settings">
-    <details open>
-      <summary>ขนาดรูป</summary>
-      <div>
-        <label for="preset">ขนาดสำเร็จรูป</label>
-        <select id="preset">
-          <option value="">— กำหนดเอง —</option>
-          <option value="1080x1080">จัตุรัส 1:1 — 1080×1080</option>
-          <option value="800x800">จัตุรัส 1:1 — 800×800</option>
-          <option value="2000x2000">จัตุรัส 1:1 คมชัดสูง — 2000×2000</option>
-          <option value="1080x1350">แนวตั้ง 4:5 — 1080×1350</option>
-          <option value="900x1200">แนวตั้ง 3:4 — 900×1200</option>
-          <option value="1080x1920">สตอรี่ 9:16 — 1080×1920</option>
-          <option value="1920x1080">แนวนอน 16:9 — 1920×1080</option>
-          <option value="1200x628">แบนเนอร์ลิงก์ — 1200×628</option>
-        </select>
-        <label for="mode">วิธีปรับขนาด</label>
-        <select id="mode">
-          <option value="box">กำหนดกว้าง × สูง</option>
-          <option value="width">กำหนดความกว้าง</option>
-          <option value="height">กำหนดความสูง</option>
-          <option value="longest">กำหนดด้านยาวสุด</option>
-          <option value="percent">เป็นเปอร์เซ็นต์</option>
-          <option value="none">ขนาดเดิม</option>
-        </select>
-        <div class="row">
-          <div data-show="box width longest"><label for="w" id="wLabel">กว้าง (px)</label><input type="number" id="w" value="1080" min="1" max="12000"></div>
-          <div data-show="box height"><label for="h">สูง (px)</label><input type="number" id="h" value="1080" min="1" max="12000"></div>
-          <div data-show="percent"><label for="pct">เปอร์เซ็นต์</label><input type="number" id="pct" value="50" min="1" max="800"></div>
-        </div>
-        <div data-show="box">
-          <label for="fit">ถ้าสัดส่วนไม่ตรง</label>
-          <select id="fit">
-            <option value="pad">ใส่ทั้งรูป เติมพื้นหลัง</option>
-            <option value="cover">ครอปให้เต็มกรอบ</option>
-            <option value="inside">ย่อให้พอดี ไม่เติมขอบ</option>
-            <option value="stretch">ยืดให้เต็ม (ภาพเพี้ยน)</option>
-          </select>
-          <label for="focus">ตำแหน่งครอป / วางรูป</label>
-          <select id="focus"></select>
-          <label for="margin">ระยะขอบรอบสินค้า: <output></output>% (เฉพาะแบบเติมพื้นหลัง)</label>
-          <input type="range" id="margin" min="0" max="30" value="0">
-        </div>
-        <label class="check"><input type="checkbox" id="noUpscale"> ไม่ขยายรูปเกินขนาดต้นฉบับ</label>
+<div class="strip">
+  <div class="wrap">
+      <div class="hero-meta under">
+        <div class="hm"><b>3</b><span>แพลตฟอร์มหลัก</span></div>
+        <div class="hm"><b>6</b><span>แบรนด์ที่ดูแล</span></div>
+        <div class="hm"><b>11.11 · 12.12</b><span>Mega Campaign</span></div>
+        <div class="hm"><b>Live + BI</b><span>ครบตั้งแต่ขายถึงวิเคราะห์</span></div>
       </div>
-    </details>
+    <p>แบรนด์ &amp; ร้านค้าที่เคยดูแล</p>
+    <div class="chips">
+      <span class="chip">Protriva</span>
+      <span class="chip">BePro Mall</span>
+      <span class="chip">Chewa Organic</span>
+      <span class="chip">Terry Skincare</span>
+      <span class="chip">benutra</span>
+      <span class="chip">GalaCamille</span>
+    </div>
+  </div>
+</div>
 
-    <details open>
-      <summary>นามสกุลและขนาดไฟล์</summary>
-      <div>
-        <label for="format">นามสกุล</label>
-        <select id="format">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/png">PNG</option>
-          <option value="image/webp">WebP</option>
-          <option value="original">ตามไฟล์ต้นฉบับ</option>
-        </select>
-        <label for="quality">คุณภาพ: <output></output>% (PNG ไม่มีผล)</label>
-        <input type="range" id="quality" min="10" max="100" value="90">
-        <label for="maxKB">ขนาดไฟล์สูงสุด (KB) — เว้นว่างคือไม่จำกัด</label>
-        <input type="number" id="maxKB" min="1" placeholder="เช่น 2000">
-        <label for="pattern">ตั้งชื่อไฟล์ ({name} {w} {h} {n})</label>
-        <input type="text" id="pattern" value="{name}_{w}x{h}">
-      </div>
-    </details>
-
-    <details>
-      <summary>พื้นหลัง ขอบ หมุน กลับด้าน</summary>
-      <div>
-        <label for="bg">สีพื้นหลัง</label>
-        <input type="color" id="bg" value="#ffffff">
-        <label class="check"><input type="checkbox" id="transparent"> พื้นหลังโปร่งใส (PNG / WebP)</label>
-        <label class="check"><input type="checkbox" id="trim"> ตัดขอบว่างรอบสินค้าอัตโนมัติ</label>
-        <label for="rotate">หมุน</label>
-        <select id="rotate"><option value="0">ไม่หมุน</option><option value="90">90° ตามเข็ม</option><option value="180">180°</option><option value="270">90° ทวนเข็ม</option></select>
-        <label class="check"><input type="checkbox" id="flipH"> กลับซ้าย-ขวา</label>
-        <label class="check"><input type="checkbox" id="flipV"> กลับบน-ล่าง</label>
-      </div>
-    </details>
-
-    <details>
-      <summary>ปรับสีและความคม</summary>
-      <div>
-        <label for="brightness">ความสว่าง: <output></output></label><input type="range" id="brightness" min="-60" max="60" value="0">
-        <label for="contrast">คอนทราสต์: <output></output></label><input type="range" id="contrast" min="-60" max="60" value="0">
-        <label for="saturation">ความสดของสี: <output></output></label><input type="range" id="saturation" min="-100" max="100" value="0">
-        <label for="sharpen">ความคม: <output></output></label><input type="range" id="sharpen" min="0" max="100" value="0">
-      </div>
-    </details>
-
-    <details>
-      <summary>ลายน้ำ / โลโก้</summary>
-      <div>
-        <label for="wmText">ข้อความลายน้ำ</label><input type="text" id="wmText" placeholder="ชื่อร้าน">
-        <label for="wmColor">สีข้อความ</label><input type="color" id="wmColor" value="#000000">
-        <label for="logo">โลโก้ (รูปภาพ — ใช้แทนข้อความ)</label><input type="file" id="logo" accept="image/*">
-        <button type="button" id="logoClear">เอาโลโก้ออก</button>
-        <label for="wmPos">ตำแหน่ง</label><select id="wmPos"></select>
-        <label for="wmSize">ขนาด: <output></output>% ของความกว้างรูป</label><input type="range" id="wmSize" min="5" max="80" value="25">
-        <label for="wmOpacity">ความทึบ: <output></output>%</label><input type="range" id="wmOpacity" min="5" max="100" value="60">
-      </div>
-    </details>
-    <button type="button" id="reset">คืนค่าเริ่มต้น</button>
-  </aside>
-
-  <section>
-    <label id="drop" for="files"><b>ลากรูปมาวางที่นี่ หรือคลิกเพื่อเลือก</b><br>เลือกได้หลายรูปพร้อมกัน (กด Ctrl+V เพื่อวางรูปก็ได้)</label>
-    <input type="file" id="files" accept="image/*" multiple hidden>
-    <div id="list"></div>
-    <div class="card">
-      <div id="stage"><span>ยังไม่มีรูป</span></div>
-      <div id="info" aria-live="polite"></div>
-      <div class="actions">
-        <button class="primary" id="one" disabled>ดาวน์โหลดรูปนี้</button>
-        <button class="primary" id="all" disabled>ดาวน์โหลดทั้งหมด (ZIP)</button>
-        <button id="clear" disabled>ล้างรายการ</button>
-        <span id="status" aria-live="polite"></span>
+<!-- OFFICIAL STORES (current, with links) -->
+<section id="official-stores" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">ร้านค้าทางการ</span>
+      <h2>ร้านค้าที่ดูแลอยู่ตอนนี้</h2>
+      <p>3 แบรนด์ · 3 แพลตฟอร์ม — กดเข้าชมร้านทางการได้เลย (Shopee · Lazada · TikTok Shop)</p>
+    </div>
+    <div class="brand-row reveal" style="--bc:#2563eb">
+      <div class="brand-row-head"><span class="d"></span> Terry Skincare <span class="sub">· สกินแคร์ &amp; กันแดด</span></div>
+      <div class="store-tiles">
+        <a class="tile" href="https://shopee.co.th/terry.official?entryPoint=ShopBySearch&searchKeyword=terry" target="_blank" rel="noopener"><img src="img/stores/tiles/terry-shopee.jpg" loading="lazy" alt="Terry Official Store บน Shopee"><span class="badge sp">Shopee</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.tiktok.com/@terryofficial.th" target="_blank" rel="noopener"><img src="img/stores/tiles/terry-tiktok.jpg" loading="lazy" alt="Terry Official บน TikTok Shop"><span class="badge tk">TikTok</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.lazada.co.th/shop/terryofficialth?path=index.htm&lang=th&pageTypeId=1" target="_blank" rel="noopener"><img src="img/stores/tiles/terry-lazada.jpg" loading="lazy" alt="TerryOfficialTH บน LazMall"><span class="badge lz">Lazada</span><span class="go">เข้าร้าน ↗</span></a>
       </div>
     </div>
-  </section>
-</main>
+    <div class="brand-row reveal" style="--bc:#16a34a">
+      <div class="brand-row-head"><span class="d"></span> benutra <span class="sub">· อาหารเสริม &amp; สุขภาพ</span></div>
+      <div class="store-tiles">
+        <a class="tile" href="https://shopee.co.th/benutrathailand?entryPoint=ShopBySearch&searchKeyword=benutra%20thailand" target="_blank" rel="noopener"><img src="img/stores/tiles/benutra-shopee.jpg" loading="lazy" alt="Benutra Thailand บน Shopee"><span class="badge sp">Shopee</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.tiktok.com/@benutra.thailand" target="_blank" rel="noopener"><img src="img/stores/tiles/benutra-tiktok.jpg" loading="lazy" alt="benutra.thailand บน TikTok Shop"><span class="badge tk">TikTok</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.lazada.co.th/shop/benutrathailand?path=index.htm&lang=th&pageTypeId=1" target="_blank" rel="noopener"><img src="img/stores/tiles/benutra-lazada.jpg" loading="lazy" alt="BenutraThailand บน LazMall"><span class="badge lz">Lazada</span><span class="go">เข้าร้าน ↗</span></a>
+      </div>
+    </div>
+    <div class="brand-row reveal" style="--bc:#e11d48">
+      <div class="brand-row-head"><span class="d"></span> GalaCamille <span class="sub">· บิวตี้ &amp; เครื่องสำอาง</span></div>
+      <div class="store-tiles">
+        <a class="tile" href="https://shopee.co.th/galacamille.th?entryPoint=ShopBySearch&searchKeyword=gala" target="_blank" rel="noopener"><img src="img/stores/tiles/gala-shopee.jpg" loading="lazy" alt="galacamille.th บน Shopee"><span class="badge sp">Shopee</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.tiktok.com/@gala.camille" target="_blank" rel="noopener"><img src="img/stores/tiles/gala-tiktok.jpg" loading="lazy" alt="gala.camille บน TikTok Shop"><span class="badge tk">TikTok</span><span class="go">เข้าร้าน ↗</span></a>
+        <a class="tile" href="https://www.lazada.co.th/shop/gala-camille-th/" target="_blank" rel="noopener"><img src="img/stores/tiles/gala-lazada.jpg" loading="lazy" alt="Gala Camille.th บน Lazada"><span class="badge lz">Lazada</span><span class="go">เข้าร้าน ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE 1 — NutritionScienceLaboratory / Protriva -->
+<section id="exp-protriva">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="role-badge">ประสบการณ์ทำงาน · งานที่ 1</span>
+      <h2>NutritionScienceLaboratory (Thailand) Co., Ltd.</h2>
+      <div class="role-meta">
+        <span class="rm">Protriva Official</span>
+        <span class="sep">·</span>
+        <span class="rm role">Key Account Management</span>
+        <span class="sep">·</span>
+        <span class="rm date">ก.ค. – ต.ค. 2024</span>
+      </div>
+      <p>ดูแลแบรนด์ Protriva Official และแบรนด์ในเครือ (BePro Mall · Chewa Organic · Dr.PONG) บน Shopee &amp; Lazada — จัดหน้าร้าน Official Store, ลงแคมเปญ Mega Sale อย่าง 10.10, วางดีลโปรโมชัน และเข้าร่วมงานสัมมนา/รางวัลผู้ขายกับทีมแพลตฟอร์มโดยตรง</p>
+    </div>
+
+    <h3 class="sub-head reveal"><span class="pf sp">Shopee</span> ร้านค้า · แคมเปญ · งานสัมมนา</h3>
+    <div class="masonry">
+      <a class="m" data-full="img/canva/p01_53f07ee3.png"><img src="img/canva/p01_53f07ee3.png" loading="lazy" alt="Protriva Official Store บน Shopee"><span class="m-tag sp">Protriva Official</span></a>
+      <a class="m" data-full="img/canva/p01_020c982c.png"><img src="img/canva/p01_020c982c.png" loading="lazy" alt="แคมเปญ 10.10 BePro Mall บน Shopee"><span class="m-tag sp">10.10 · BePro Mall</span></a>
+      <a class="m" data-full="img/canva/p01_05865ca6.png"><img src="img/canva/p01_05865ca6.png" loading="lazy" alt="หน้าร้าน Chewa Organic บน Shopee"><span class="m-tag sp">Chewa Organic Store</span></a>
+      <a class="m" data-full="img/canva/p01_6726386a.jpg"><img src="img/canva/p01_6726386a.jpg" loading="lazy" alt="Shopee Awards Thailand 2024"><span class="m-tag sp">Shopee Awards 2024</span></a>
+      <a class="m" data-full="img/canva/p01_b33efeca.jpg"><img src="img/canva/p01_b33efeca.jpg" loading="lazy" alt="งานสัมมนาผู้ขาย Shopee"><span class="m-tag sp">Seller Seminar</span></a>
+      <a class="m" data-full="img/canva/p01_cf54ffff.jpg"><img src="img/canva/p01_cf54ffff.jpg" loading="lazy" alt="งานสัมมนา Shopee บนเวที"><span class="m-tag sp">On Stage</span></a>
+    </div>
+
+    <h3 class="sub-head reveal"><span class="pf lz">Lazada</span> Seller Conference “Step Up Your Success”</h3>
+    <div class="masonry">
+      <a class="m" data-full="img/canva/p02_1eae20a7.jpg"><img src="img/canva/p02_1eae20a7.jpg" loading="lazy" alt="Lazada Seller Mega Conference"><span class="m-tag lz">Seller Mega Conference</span></a>
+      <a class="m" data-full="img/canva/p02_8309d8f1.png"><img src="img/canva/p02_8309d8f1.png" loading="lazy" alt="Lazada Step Up Your Success — แคมเปญ"><span class="m-tag lz">Mega Campaign Plan</span></a>
+      <a class="m" data-full="img/canva/p02_115a09b5.png"><img src="img/canva/p02_115a09b5.png" loading="lazy" alt="Lazada Step Up Your Success — agenda"><span class="m-tag lz">Step Up · Agenda</span></a>
+      <a class="m" data-full="img/canva/p02_8abb6218.png"><img src="img/canva/p02_8abb6218.png" loading="lazy" alt="Lazada Step Up Your Success — session"><span class="m-tag lz">Conference Session</span></a>
+    </div>
+
+    <h3 class="sub-head reveal">แบนเนอร์ &amp; ดีลที่โปรโมทตอนทำงาน</h3>
+    <div class="banner-board reveal">
+      <div class="banner-stack">
+        <a class="m" data-full="img/canva/p05_25891510.jpg"><img src="img/canva/p05_25891510.jpg" loading="lazy" alt="โปรแรงแซงทุกดีล ลด 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_9e2fdcc8.jpg"><img src="img/canva/p05_9e2fdcc8.jpg" loading="lazy" alt="น้ำมันงาดำสกัดเย็น ลด 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_5204c57f.jpg"><img src="img/canva/p05_5204c57f.jpg" loading="lazy" alt="Official Store ส่งฟรีขั้นต่ำ 0 บาท — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_3ca26820.jpg"><img src="img/canva/p05_3ca26820.jpg" loading="lazy" alt="Mega Deals ลดกระหน่ำ 90% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_2d9f792b.jpg"><img src="img/canva/p05_2d9f792b.jpg" loading="lazy" alt="ส่งฟรีไม่มีขั้นต่ำ ลด 80% — Shopee Mall"></a>
+        <a class="m" data-full="img/canva/p05_c32726b8.jpg"><img src="img/canva/p05_c32726b8.jpg" loading="lazy" alt="#ช้อปปี้ป้ายยา แบรนด์ดังเปิดตัวสินค้าใหม่"></a>
+      </div>
+      <a class="m banner-hero" data-full="img/canva/p05_dfae6ab1.jpg"><img src="img/canva/p05_dfae6ab1.jpg" loading="lazy" alt="Half Price ทุกวันที่ 15 ลดมากกว่า 50% — Dr.PONG · Protriva"><span class="m-tag sp">Shopee · Half Price</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE 2 — Retherla / Terry · benutra · GalaCamille -->
+<section id="exp-retherla" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="role-badge">ประสบการณ์ทำงาน · งานที่ 2</span>
+      <h2>Retherla Co., Ltd.</h2>
+      <div class="role-meta">
+        <span class="rm">Terry · benutra · GalaCamille</span>
+        <span class="sep">·</span>
+        <span class="rm role">Key Account Management</span>
+        <span class="sep">·</span>
+        <span class="rm date">พ.ย. 2024 – ปัจจุบัน</span>
+      </div>
+      <p>ดูแล 3 แบรนด์ (Terry Skincare · benutra · GalaCamille) ครบทุกแพลตฟอร์ม — วางคีย์วิชวล, แคมเปญไลฟ์ CEO On Air, จัดหน้าร้าน, ลงแบนเนอร์/NPD และคุมคุณภาพบัญชีร้านบน TikTok Shop · Shopee · Lazada</p>
+    </div>
+
+    <!-- TikTok -->
+    <h3 class="sub-head reveal"><span class="pf tk">TikTok Shop</span> สัมมนา · Live · Key Visual</h3>
+    <div class="sub-head2 reveal">งานสัมมนา &amp; TikTok Creators &amp; Creativity Summit 2025</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-short">
+        <a class="card" data-full="img/canva/p06_3f72ee2a.jpg"><img src="img/canva/p06_3f72ee2a.jpg" loading="lazy" alt="TikTok Creators & Creativity Summit Thailand 2025"><span class="m-tag">Creators Summit 2025</span></a>
+        <a class="card" data-full="img/canva/p06_6fe6bb5e.jpg"><img src="img/canva/p06_6fe6bb5e.jpg" loading="lazy" alt="TikTok Mega Sales 2025 ที่บูธงาน"><span class="m-tag">Mega Sales · On Site</span></a>
+        <a class="card" data-full="img/canva/p06_6ac406e3.jpg"><img src="img/canva/p06_6ac406e3.jpg" loading="lazy" alt="TikTok Summit — agenda"><span class="m-tag">Summit · Agenda</span></a>
+        <a class="card" data-full="img/canva/p06_ec746af3.jpg"><img src="img/canva/p06_ec746af3.jpg" loading="lazy" alt="TikTok — Creator economy is booming"><span class="m-tag">Creator Economy</span></a>
+        <a class="card" data-full="img/canva/p06_82767fbb.jpg"><img src="img/canva/p06_82767fbb.jpg" loading="lazy" alt="TikTok Mega Sales 2025 Key Visual"><span class="m-tag">Mega Sales KV</span></a>
+        <a class="card" data-full="img/canva/p06_086026f6.jpg"><img src="img/canva/p06_086026f6.jpg" loading="lazy" alt="TikTok — Setting the Stage for Success"><span class="m-tag">Setting the Stage</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <div class="sub-head2 reveal">Live Banner · CEO On Air (Terry · benutra)</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-mid">
+        <a class="card" data-full="img/canva/p07_a875fd32.jpg"><img src="img/canva/p07_a875fd32.jpg" loading="lazy" alt="TikTok Shop 11.11 CEO On Air — Terry"><span class="m-tag">Terry · 11.11 On Air</span></a>
+        <a class="card" data-full="img/canva/p07_5a8b0e80.png"><img src="img/canva/p07_5a8b0e80.png" loading="lazy" alt="TikTok Shop CEO สายบิวตี้ พร้อมดีลเด็ด"><span class="m-tag">CEO สายบิวตี้</span></a>
+        <a class="card" data-full="img/canva/p07_e6b16af3.jpg"><img src="img/canva/p07_e6b16af3.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน — พ.ค."><span class="m-tag">benutra · พ.ค. 68</span></a>
+        <a class="card" data-full="img/canva/p07_e6be692f.jpg"><img src="img/canva/p07_e6be692f.jpg" loading="lazy" alt="benutra สุขภาพดี ราคาโดน — ก.ย."><span class="m-tag">benutra · ก.ย. 68</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+    <div class="banner-stack reveal" style="max-width:860px;margin-top:4px">
+      <a class="m" data-full="img/canva/p07_161956d4.jpg"><img src="img/canva/p07_161956d4.jpg" loading="lazy" alt="TikTok Shop × benutra — ตารางไลฟ์ Tetra SOD"><span class="m-tag tk">benutra · LIVE Schedule</span></a>
+    </div>
+
+    <div class="sub-head2 reveal">แบนเนอร์แคมเปญ · ร้านฮิตติดดาว (TikTok Shop Mall)</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-tall">
+        <a class="card" data-full="img/canva/p14_b08882a3.png"><img src="img/canva/p14_b08882a3.png" loading="lazy" alt="TikTok Shop ร้านฮิตติดดาว — VISTRA · Terry · Kio · JOVINA ลดสูงสุด 65% คูปอง 18%"><span class="m-tag">ร้านฮิตติดดาว · 65%</span></a>
+        <a class="card" data-full="img/canva/p21_tk_ranghit_terry.png"><img src="img/canva/p21_tk_ranghit_terry.png" loading="lazy" alt="TikTok Shop × Terry ร้านฮิตติดดาว — ลดสูงสุด 63% คูปอง 15% ส่งฟรีขั้นต่ำ 0 บาท"><span class="m-tag">ร้านฮิตติดดาว · Terry 63%</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <!-- Shopee -->
+    <h3 class="sub-head reveal"><span class="pf sp">Shopee</span> หน้าร้าน · แบนเนอร์ &amp; NPD</h3>
+    <div class="sub-head2 reveal">หน้าร้าน (Storefront)</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-tall">
+        <a class="card" data-full="img/canva/p08_e66e091a.jpg"><img src="img/canva/p08_e66e091a.jpg" loading="lazy" alt="หน้าร้าน Terry — 8.8 ดีบิวตี้ช้อปคุ้ม"><span class="m-tag">Terry · 8.8</span></a>
+        <a class="card" data-full="img/canva/p08_f0e906fd.jpg"><img src="img/canva/p08_f0e906fd.jpg" loading="lazy" alt="ShopeeBeauty Catchy Trend — GalaCamille"><span class="m-tag">GalaCamille · Catchy Trend</span></a>
+        <a class="card" data-full="img/canva/p08_af83b99f.jpg"><img src="img/canva/p08_af83b99f.jpg" loading="lazy" alt="หน้าร้าน GalaCamille บน Shopee"><span class="m-tag">GalaCamille · Store</span></a>
+        <a class="card" data-full="img/canva/p08_29921153.jpg"><img src="img/canva/p08_29921153.jpg" loading="lazy" alt="หน้าร้าน Benutra Thailand บน Shopee"><span class="m-tag">benutra · Store</span></a>
+        <a class="card" data-full="img/canva/p08_d38ab24d.jpg"><img src="img/canva/p08_d38ab24d.jpg" loading="lazy" alt="หน้าร้าน Shopee — Shopee Video & Trendy"><span class="m-tag">Shopee Video</span></a>
+        <a class="card" data-full="img/canva/p08_f5f2b245.jpg"><img src="img/canva/p08_f5f2b245.jpg" loading="lazy" alt="หน้าร้าน Shopee — ดีลเด็ดบิวตี้"><span class="m-tag">Beauty Deals</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <div class="sub-head2 reveal">แบนเนอร์แคมเปญ &amp; NPD</div>
+    <div class="rail-wrap reveal">
+      <div class="rail h-short">
+        <a class="card" data-full="img/canva/p15_8d1030e7.png"><img src="img/canva/p15_8d1030e7.png" loading="lazy" alt="Shopee Video ตลาดนัดนักรีวิว — โค้ดส่วนลด 40% ทุกวัน 2 ทุ่ม"><span class="m-tag sp">ตลาดนัดนักรีวิว · 40%</span></a>
+        <a class="card" data-full="img/canva/p15_7188ceae.png"><img src="img/canva/p15_7188ceae.png" loading="lazy" alt="Shopee Mall benutra × TEETEEPOR — คอลแลบครีเอเตอร์"><span class="m-tag sp">benutra × Teetepor</span></a>
+        <a class="card" data-full="img/canva/p09_251cb2fa.jpg"><img src="img/canva/p09_251cb2fa.jpg" loading="lazy" alt="Shopee 4.4 — ดีลบิวตี้ฮอตรับซัมเมอร์ ลด 80%"><span class="m-tag sp">Shopee 4.4 · ลด 80%</span></a>
+        <a class="card" data-full="img/canva/p09_9ef73773.jpg"><img src="img/canva/p09_9ef73773.jpg" loading="lazy" alt="ShopeeBeauty ดีลเด็ดบิวตี้ ช้อปรับซัมเมอร์ ลด 80% 2000"><span class="m-tag sp">ShopeeBeauty · 80% 2000</span></a>
+        <a class="card" data-full="img/canva/p09_d46a6eb6.png"><img src="img/canva/p09_d46a6eb6.png" loading="lazy" alt="benutra × HER HYNESS — ซื้อครบรับแคปซูล FREE"><span class="m-tag sp">benutra · Her Hyness FREE</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <div class="sub-head2 reveal">การยิงแอด Shopee (Paid Ads) — Keyword &amp; Banner Ads</div>
+    <p class="note reveal">วางแคมเปญโฆษณาแบบเสียเงินบน Shopee ทั้ง 3 แบรนด์ — เลือกคีย์เวิร์ด (Keyword Ads), ทำแบนเนอร์โฆษณา (Banner/Display Ads) และดูตำแหน่งที่โฆษณาโชว์จริงบนแอป (Search · Daily Discover · Flash Sale)</p>
+    <div class="banner-stack reveal">
+      <a class="m" data-full="img/canva/p17_ads_gala.png"><img src="img/canva/p17_ads_gala.png" loading="lazy" alt="Shopee Ads GalaCamille — Keyword Ads + แบนเนอร์ GALA CAMILLE X SUPKWONG +40% และตำแหน่งที่โชว์บนแอป"><span class="m-tag sp">GalaCamille · Keyword + Banner Ads</span></a>
+      <a class="m" data-full="img/canva/p18_ads_benutra.png"><img src="img/canva/p18_ads_benutra.png" loading="lazy" alt="Shopee Ads benutra — Keyword Ads + แบนเนอร์ ลด 80% ฿400 · HER HYNESS และตำแหน่งที่โชว์บนแอป"><span class="m-tag sp">benutra · Keyword + Banner Ads</span></a>
+      <a class="m" data-full="img/canva/p19_ads_terry1.png"><img src="img/canva/p19_ads_terry1.png" loading="lazy" alt="Shopee Ads Terry — Keyword Ads + แบนเนอร์ Moist / Serum EXCLUSIVE ONLY SHOPEE และตำแหน่งที่โชว์บนแอป"><span class="m-tag sp">Terry · Moist / Serum Exclusive</span></a>
+      <a class="m" data-full="img/canva/p20_ads_terry2.png"><img src="img/canva/p20_ads_terry2.png" loading="lazy" alt="Shopee Ads Terry — Keyword Ads + แบนเนอร์ RESTOCK กันแดดหนมปัง 50ml และตำแหน่งที่โชว์บนแอป"><span class="m-tag sp">Terry · RESTOCK กันแดดหนมปัง</span></a>
+    </div>
+
+    <!-- Lazada -->
+    <h3 class="sub-head reveal"><span class="pf lz">Lazada</span> Terry LazMall Key Visual</h3>
+    <div class="rail-wrap reveal">
+      <div class="rail h-tall">
+        <a class="card" data-full="img/canva/p10_1f52b7ee.png"><img src="img/canva/p10_1f52b7ee.png" loading="lazy" alt="LazMall Terry — สกินแคร์เพื่อนผิว ลดสูงสุด 50%"><span class="m-tag">สกินแคร์เพื่อนผิว</span></a>
+        <a class="card" data-full="img/canva/p10_b9085c16.jpg"><img src="img/canva/p10_b9085c16.jpg" loading="lazy" alt="LazMall Terry Skincare — จบปัญหาผิวกวนใจ"><span class="m-tag">Terry Skincare · Duran Dura</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <div class="sub-head2 reveal">แบนเนอร์แคมเปญ Lazada — LazBeauty × Terry · LazMall GalaCamille</div>
+    <div class="banner-stack reveal" style="max-width:900px">
+      <a class="m" data-full="img/canva/p16_2dd6d80b.jpg"><img src="img/canva/p16_2dd6d80b.jpg" loading="lazy" alt="LazBeauty × Terry — สวยพร้อมเสิร์ฟ ลด 15%"><span class="m-tag lz">LazBeauty · สวยพร้อมเสิร์ฟ 15%</span></a>
+      <a class="m" data-full="img/canva/p16_b0f699d7.png"><img src="img/canva/p16_b0f699d7.png" loading="lazy" alt="LazBeauty × Terry — กันแดดแรปผิว พร้อมลุยทุกกิจกรรม เริ่ม ฿20"><span class="m-tag lz">กันแดดแรปผิว · เริ่ม ฿20</span></a>
+      <a class="m" data-full="img/canva/p09_c2fd6864.jpg"><img src="img/canva/p09_c2fd6864.jpg" loading="lazy" alt="LazMall GalaCamille — Blandy Tracie Lip ลด 40%+50%"><span class="m-tag lz">LazMall GalaCamille · Blandy Lip</span></a>
+    </div>
+
+    <!-- Brand Collaboration -->
+    <h3 class="sub-head reveal">แบนเนอร์คอลแลปแบรนด์ & แคมเปญของแถม (Brand Collaboration)</h3>
+    <p class="note reveal">แบนเนอร์แคมเปญคอลแลป · ของแถม (Gift-with-Purchase) ของ 3 แบรนด์ที่ดูแล — Terry · GalaCamille · benutra ครอบคลุม Official Store ทุกแพลตฟอร์ม</p>
+    <div class="rail-wrap reveal">
+      <div class="rail h-mid">
+        <a class="card" data-full="img/canva/p24_terry_halloween.jpg"><img src="img/canva/p24_terry_halloween.jpg" loading="lazy" alt="Terry — กันแดดหนมปัง 50ml ธีม Halloween แถม Tattoo Halloween"><span class="m-tag">Terry · กันแดดหนมปัง Halloween</span></a>
+        <a class="card" data-full="img/canva/p25_terry_midmonth.jpg"><img src="img/canva/p25_terry_midmonth.jpg" loading="lazy" alt="Terry x Shopee — โปรคุ้มกลางเดือน แถมกิ๊ฟติดผม"><span class="m-tag">Terry × Shopee · โปรกลางเดือน</span></a>
+        <a class="card" data-full="img/canva/p30_terry_20ml_gold.jpg"><img src="img/canva/p30_terry_20ml_gold.jpg" loading="lazy" alt="Terry — Sunscreen 20ml X2 แถมเซ็ตแผ่นทองเสริมดวง"><span class="m-tag">Terry · Sunscreen 20ml X2</span></a>
+        <a class="card" data-full="img/canva/p31_terry_20ml_redstring.jpg"><img src="img/canva/p31_terry_20ml_redstring.jpg" loading="lazy" alt="Terry — Sunscreen 20ml X2 แถมด้ายแดงเสริมดวงรัก"><span class="m-tag">Terry · Sunscreen 20ml X2</span></a>
+        <a class="card" data-full="img/canva/p43_terry_20ml_tonerpad.jpg"><img src="img/canva/p43_terry_20ml_tonerpad.jpg" loading="lazy" alt="Terry — กันแดดหนมปัง 20ml X2 (แพ็กเกจใหม่) แถมโทนเนอร์แพดกาล่า"><span class="m-tag">Terry · กันแดดหนมปัง 20ml X2</span></a>
+        <a class="card" data-full="img/canva/p26_gala_fullset.jpg"><img src="img/canva/p26_gala_fullset.jpg" loading="lazy" alt="GalaCamille x FOURTH — FULL SET 12 สี ลิปทินท์ทิ้งสเตน Special Live"><span class="m-tag">GalaCamille × FOURTH · FULL SET 12 สี</span></a>
+        <a class="card" data-full="img/canva/p29_gala_1010.png"><img src="img/canva/p29_gala_1010.png" loading="lazy" alt="GalaCamille — 10.10 แพ็กคู่เขียวชนเทา KNOCKOUT แถมกระจก DUO"><span class="m-tag">GalaCamille · 10.10 KNOCKOUT</span></a>
+        <a class="card" data-full="img/canva/p44_gala_b1g1_cushion.jpg"><img src="img/canva/p44_gala_b1g1_cushion.jpg" loading="lazy" alt="GalaCamille — คุชชั่นกาล่า Buy 1 Get 1 แถมโทนเนอร์แพด"><span class="m-tag">GalaCamille · คุชชั่น Buy 1 Get 1</span></a>
+        <a class="card" data-full="img/canva/p38_gala_cushion_tonerpad.jpg"><img src="img/canva/p38_gala_cushion_tonerpad.jpg" loading="lazy" alt="GalaCamille — คุชชั่นหิวแสง Into Glow/Into Matte แถมโทนเนอร์แพด"><span class="m-tag">GalaCamille · คุชชั่นหิวแสง + โทนเนอร์แพด</span></a>
+        <a class="card" data-full="img/canva/p39_gala_cushion_concealer.jpg"><img src="img/canva/p39_gala_cushion_concealer.jpg" loading="lazy" alt="GalaCamille — คุชชั่นสูตรแมตต์ แถมคอนซีลเลอร์กาล่า"><span class="m-tag">GalaCamille · คุชชั่นแมตต์ + คอนซีลเลอร์</span></a>
+        <a class="card" data-full="img/canva/p40_gala_concealer_cleansing.jpg"><img src="img/canva/p40_gala_concealer_cleansing.jpg" loading="lazy" alt="GalaCamille — คอนซีลเลอร์ซ่อนแอบ แถมคลีนซิ่งกาล่า"><span class="m-tag">GalaCamille · คอนซีลเลอร์ + คลีนซิ่ง</span></a>
+        <a class="card" data-full="img/canva/p42_gala_newchapter_lips.jpg"><img src="img/canva/p42_gala_newchapter_lips.jpg" loading="lazy" alt="GalaCamille — Gala New Chapter ลิปแท่งเขียว + ลิปแท่งเทา แถมโทนเนอร์แพด"><span class="m-tag">GalaCamille · Gala New Chapter (ลิปคู่)</span></a>
+        <a class="card" data-full="img/canva/p22_benu_herhyness.jpg"><img src="img/canva/p22_benu_herhyness.jpg" loading="lazy" alt="benutra TETRA SOD PRO — ช้อปครบ 2,000 แถมกันแดด HER HYNESS"><span class="m-tag">benutra × HER HYNESS</span></a>
+        <a class="card" data-full="img/canva/p23_benu_journal.jpg"><img src="img/canva/p23_benu_journal.jpg" loading="lazy" alt="benutra TETRA SOD PRO — ช้อปครบ 4 กระปุก แถม Journal The Legacy Body Oil"><span class="m-tag">benutra × JOURNAL</span></a>
+        <a class="card" data-full="img/canva/p27_benu_activebag.jpg"><img src="img/canva/p27_benu_activebag.jpg" loading="lazy" alt="benutra TETRA SOD PRO — ช้อปครบ 4 กระปุก แถม Benutra Active Bag"><span class="m-tag">benutra · Active Bag</span></a>
+        <a class="card" data-full="img/canva/p28_benu_kloset.jpg"><img src="img/canva/p28_benu_kloset.jpg" loading="lazy" alt="benutra x KLOSET — ช้อปครบ 6 กระปุก แถมกระเป๋า Kloset"><span class="m-tag">benutra × KLOSET</span></a>
+        <a class="card" data-full="img/canva/p41_benu_basket_umbrella.jpg"><img src="img/canva/p41_benu_basket_umbrella.jpg" loading="lazy" alt="benutra ตะกร้าคู่กู้ผิว — ช้อปครบ 4 กระปุก แถมร่มกันแดด"><span class="m-tag">benutra · ตะกร้าคู่กู้ผิว + ร่ม</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+    <!-- Boxset & Bundle -->
+    <h3 class="sub-head reveal">แคมเปญ Boxset &amp; Bundle (Celebrity & Gift Set)</h3>
+    <p class="note reveal">แคมเปญบ็อกเซ็ตพรีเมียม — benutra × TEETEEPOR (พรีเซนเตอร์) พร้อมผ้าห่ม Exclusive &amp; Photocard · GalaCamille × SUP.WONG · เซ็ตวิตามิน Daily Dose วางกลไกจัดเซ็ต + ของแถมลุ้นรับให้ปิดการขายทั้งกล่อง</p>
+    <div class="rail-wrap reveal">
+      <div class="rail h-mid">
+        <a class="card" data-full="img/canva/p32_benu_teeteepor_main.jpg"><img src="img/canva/p32_benu_teeteepor_main.jpg" loading="lazy" alt="benutra BOXSET TEETEEPOR — SET A/SET B แถมผ้าห่มและ Photocard"><span class="m-tag">benutra × TEETEEPOR · Boxset</span></a>
+        <a class="card" data-full="img/canva/p33_benu_teeteepor_setA.jpg"><img src="img/canva/p33_benu_teeteepor_setA.jpg" loading="lazy" alt="benutra TEETEEPOR — Boxset 2 จำนวน 3 กล่อง"><span class="m-tag">TEETEEPOR · Set A (3 Box)</span></a>
+        <a class="card" data-full="img/canva/p34_benu_teeteepor_setB.jpg"><img src="img/canva/p34_benu_teeteepor_setB.jpg" loading="lazy" alt="benutra TEETEEPOR — Boxset 4 + Boxset 2 ลุ้น Polaroid"><span class="m-tag">TEETEEPOR · Set B (ลุ้น Polaroid)</span></a>
+        <a class="card" data-full="img/canva/p35_benu_teeteepor_blanket.jpg"><img src="img/canva/p35_benu_teeteepor_blanket.jpg" loading="lazy" alt="benutra TeeTeePor Exclusive Blanket ผ้าห่มของแถม"><span class="m-tag">TEETEEPOR · Exclusive Blanket</span></a>
+        <a class="card" data-full="img/canva/p36_gala_supwong_boxset.jpg"><img src="img/canva/p36_gala_supwong_boxset.jpg" loading="lazy" alt="GalaCamille x SUP.WONG — Cream Blush + Lip Gloss Boxset 10 ชิ้น"><span class="m-tag">GalaCamille × SUP.WONG · Boxset</span></a>
+        <a class="card" data-full="img/canva/p37_benu_vitamin_boxset.jpg"><img src="img/canva/p37_benu_vitamin_boxset.jpg" loading="lazy" alt="benutra Box Set วิตามินเพื่อสุขภาพ Vita C/B Fish Oil D3K2"><span class="m-tag">benutra · Vitamin Daily Set</span></a>
+      </div>
+      <span class="rail-nav prev" aria-label="ก่อนหน้า">‹</span>
+      <span class="rail-nav next" aria-label="ถัดไป">›</span>
+    </div>
+    <div class="swipe-hint">← ปัดเพื่อดูเพิ่ม →</div>
+
+
+    <!-- Seller Center -->
+    <h3 class="sub-head reveal"><span class="pf tk">Seller Center</span> คุณภาพบัญชีร้าน &amp; หลังบ้าน</h3>
+    <div class="masonry wide reveal">
+      <a class="m" data-full="img/canva/p13_8e3f507a.png"><img src="img/canva/p13_8e3f507a.png" loading="lazy" alt="Seller Center — คะแนนสถานะบัญชี"><span class="m-tag tk">Account Health</span></a>
+      <a class="m" data-full="img/canva/p13_e7b1d87e.png"><img src="img/canva/p13_e7b1d87e.png" loading="lazy" alt="Seller Center — ประสิทธิภาพตามตัวชี้วัด"><span class="m-tag tk">Performance KPI</span></a>
+      <a class="m" data-full="img/canva/p13_31dcbc52.png"><img src="img/canva/p13_31dcbc52.png" loading="lazy" alt="Seller Center — รายละเอียดตัวชี้วัด"><span class="m-tag tk">Metrics Detail</span></a>
+      <a class="m" data-full="img/canva/p13_72feee08.png"><img src="img/canva/p13_72feee08.png" loading="lazy" alt="Seller Center — ภาพรวมบัญชีร้าน"><span class="m-tag tk">Account Overview</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. AFFILIATE CLIPS -->
+<section id="affiliate-clips">
+  <div class="wrap">
+    <span class="sec-tag">Affiliate Content</span>
+    <h2 class="sec-h2">คลิปรีวิว &amp; คอนเทนต์ Affiliate บน TikTok</h2>
+    <p class="note reveal">คลิปรีวิว/คอนเทนต์ที่วางคอนเซ็ปต์และทำร่วมกับครีเอเตอร์ เพื่อเข้าร่วมแคมเปญ Affiliate ของแบรนด์ที่ดูแล — benutra · Terry · GalaCamille บน TikTok Shop · กดที่คลิปเพื่อเล่นได้เลย หรือกด ↗ เพื่อเปิดบน TikTok</p>
+    <div class="clip-grid reveal">
+      <div class="clip" data-ttid="7697618349559188756">
+        <img src="img/clips/benutra-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7697618349559188756" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7605855443226742037">
+        <img src="img/clips/benutra-2.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7605855443226742037" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7699443873201982740">
+        <img src="img/clips/benutra-3.jpg" loading="lazy" alt="คลิปรีวิว Affiliate benutra">
+        <span class="clip-badge bn">benutra</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@benutra.thailand/video/7699443873201982740" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7708014328653417749">
+        <img src="img/clips/terry-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate Terry">
+        <span class="clip-badge tr">Terry</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@terryofficial.th/video/7708014328653417749" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7698074919581519120">
+        <img src="img/clips/terry-2.jpg" loading="lazy" alt="คลิปรีวิว Affiliate Terry">
+        <span class="clip-badge tr">Terry</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@terryofficial.th/video/7698074919581519120" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+      <div class="clip" data-ttid="7625244430269730056">
+        <img src="img/clips/gala-1.jpg" loading="lazy" alt="คลิปรีวิว Affiliate GalaCamille">
+        <span class="clip-badge gl">GalaCamille</span>
+        <a class="clip-ext" href="https://www.tiktok.com/@yodcherryceoterry/video/7625244430269730056" target="_blank" rel="noopener" aria-label="เปิดบน TikTok">↗</a>
+        <span class="clip-play"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4c. SHOPEE CAMPAIGN MANAGEMENT -->
+<section id="shopee-campaign" class="alt">
+  <div class="wrap">
+    <span class="sec-tag">Shopee Campaign</span>
+    <h2 class="sec-h2">ดูแลแคมเปญ Shopee · เพิ่มการมองเห็น &amp; ซื้อแพ็กเกจแคมเปญ</h2>
+    <p class="note reveal">วางแผนและเข้าร่วมแพ็กเกจแคมเปญของ Shopee (Champion Brand Package) ให้แบรนด์ที่ดูแล — Shopee Ads (AI), Affiliate Marketing (AMS), Flash Sale, VIP Exclusive, Meta × Shopee และ Cluster Campaign — เพื่อดันการมองเห็น ทราฟฟิก และ GMV ตามปฏิทินแคมเปญรายเดือน · กดที่รูปเพื่อขยาย</p>
+    <div class="masonry wide reveal">
+      <a class="m" data-full="img/shopee/ads.png"><img src="img/shopee/ads.png" loading="lazy" alt="Shopee Ads — AI-Powered Ads GMV Growth"><span class="m-tag sp">Shopee Ads · AI-Powered</span></a>
+      <a class="m" data-full="img/shopee/roadmap.png"><img src="img/shopee/roadmap.png" loading="lazy" alt="Shopee 2027 Strategic Roadmap"><span class="m-tag sp">2027 Strategic Roadmap</span></a>
+      <a class="m" data-full="img/shopee/ams.png"><img src="img/shopee/ams.png" loading="lazy" alt="Shopee Affiliate Marketing Solution (AMS)"><span class="m-tag sp">Affiliate Marketing · AMS</span></a>
+      <a class="m" data-full="img/shopee/flashsale.png"><img src="img/shopee/flashsale.png" loading="lazy" alt="Shopee Flash Sale Dynamic Discount Program"><span class="m-tag sp">Flash Sale · Dynamic Discount</span></a>
+      <a class="m" data-full="img/shopee/vip.png"><img src="img/shopee/vip.png" loading="lazy" alt="Shopee VIP Exclusive Price"><span class="m-tag sp">VIP Exclusive Price</span></a>
+      <a class="m" data-full="img/shopee/meta.png"><img src="img/shopee/meta.png" loading="lazy" alt="Meta Feature with Shopee — CPAS & Reels"><span class="m-tag sp">Meta × Shopee</span></a>
+      <a class="m" data-full="img/shopee/theme.png"><img src="img/shopee/theme.png" loading="lazy" alt="Shopee Campaign Theme — ปฏิทินแคมเปญรายเดือน"><span class="m-tag sp">Campaign Theme Calendar</span></a>
+      <a class="m" data-full="img/shopee/cluster.png"><img src="img/shopee/cluster.png" loading="lazy" alt="Shopee A-la-carte Cluster Campaign"><span class="m-tag sp">Cluster Campaign</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DASHBOARD -->
+<section id="dashboard">
+  <div class="wrap">
+    <div class="feat reveal">
+      <div class="feat-in">
+        <div class="feat-txt">
+          <span class="sec-tag">Data &amp; Analytics</span>
+          <h2>Executive Dashboard — จากยอดขายสู่การตัดสินใจ</h2>
+          <p>แดชบอร์ด BI ที่ผมใช้บริหารธุรกิจจริง รวมข้อมูลหลายแพลตฟอร์มไว้ที่เดียว ดูยอดขาย เทียบเป้า วิเคราะห์ทราฟฟิก ค่าโฆษณา/ROAS ไลฟ์ และวางแผนธุรกิจล่วงหน้า</p>
+          <ul class="feat-list">
+            <li>ยอดขาย &amp; เป้า รายวัน/เดือน แยกราย TikTok · Shopee · Lazada</li>
+            <li>ค่าโฆษณา &amp; ROAS + สัดส่วน Organic vs Ads</li>
+            <li>Funnel ทราฟฟิก, อันดับสินค้า, LIVE &amp; Video performance</li>
+            <li>หน้าวางแผน/Forecast ธุรกิจ ปรับตัวเลขได้เอง</li>
+          </ul>
+          <a class="btn btn-light" href="./demo/" target="_blank" rel="noopener">เปิด Live Dashboard Demo ↗</a>
+          <p style="font-size:13px;color:#b7acc2;margin-top:14px">* เป็นเวอร์ชันสาธิต ข้อมูลถูกปรับให้ไม่ใช่ตัวเลขจริงเพื่อความเป็นส่วนตัว</p>
+        </div>
+        <div class="feat-shot">
+          <div class="mock" data-full="img/demo-overview.jpg"><img src="img/demo-overview.jpg" loading="lazy" alt="Executive Dashboard — หน้าภาพรวม GMV, เป้าเดือน และ Achievement แยก TikTok · Shopee · Lazada"></div>
+        </div>
+      </div>
+      <div class="dash-prev reveal">
+        <div class="dash-prev-head">ตัวอย่างหน้าจอในแดชบอร์ด — ดูคร่าว ๆ ก่อนเปิดตัวเต็ม (กดที่รูปเพื่อขยาย)</div>
+        <div class="dash-prev-grid">
+          <a class="dash-shot" data-full="img/demo-traffic.jpg"><img src="img/demo-traffic.jpg" loading="lazy" alt="หน้าการเข้าชม — Funnel 3 แพลตฟอร์ม Awareness → Consideration → Conversion"><span class="dash-cap">ทราฟฟิก · Funnel</span></a>
+          <a class="dash-shot" data-full="img/demo-products.jpg"><img src="img/demo-products.jpg" loading="lazy" alt="อันดับสินค้า — เทียบอันดับรายเดือนพร้อมเส้นการเปลี่ยนอันดับ"><span class="dash-cap">อันดับสินค้า</span></a>
+          <a class="dash-shot" data-full="img/demo-orders.jpg"><img src="img/demo-orders.jpg" loading="lazy" alt="เครื่องมือออเดอร์ — วิเคราะห์ราย SKU, ตะกร้า และของแถม"><span class="dash-cap">เครื่องมือออเดอร์ · SKU</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact" style="padding:28px 0">
+  <div class="wrap">
+    <div class="foot-bot" style="margin-top:0;padding-top:0;border-top:none">
+      <span>© <span id="yr"></span> Anon Kongdee — E-Commerce &amp; Marketplace Portfolio</span>
+      <span>Shopee · Lazada · TikTok Shop</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><span class="x">×</span><img id="lbimg" src="" alt=""></div>
 
 <script>
-'use strict';
-const $ = id => document.getElementById(id);
-const items = [];
-let active = null, logo = null, timer = 0, runId = 0, previewUrl = '';
+document.getElementById('yr').textContent=new Date().getFullYear();
+var lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
+// lightbox via event delegation so cloned marquee cards also open
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-full]');
+  if(!el||el.id==='lb'||el.id==='lbimg')return;
+  lbi.src=el.getAttribute('data-full');lb.classList.add('open');
+});
+lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src=''});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open')}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 
-const POSITIONS = [['0,0','ซ้ายบน'],['.5,0','กลางบน'],['1,0','ขวาบน'],['0,.5','กลางซ้าย'],['.5,.5','กึ่งกลาง'],['1,.5','กลางขวา'],['0,1','ซ้ายล่าง'],['.5,1','กลางล่าง'],['1,1','ขวาล่าง']];
-for (const [v, t] of POSITIONS) { $('focus').add(new Option(t, v)); $('wmPos').add(new Option(t, v)); }
-$('focus').value = '.5,.5';
-$('wmPos').value = '1,1';
-
-const FIELDS = ['preset','mode','w','h','pct','fit','focus','margin','noUpscale','format','quality','maxKB','pattern','bg','transparent','trim','rotate','flipH','flipV','brightness','contrast','saturation','sharpen','wmText','wmColor','wmPos','wmSize','wmOpacity'];
-const isCheck = el => el.type === 'checkbox';
-const defaults = Object.fromEntries(FIELDS.map(id => [id, isCheck($(id)) ? $(id).checked : $(id).value]));
-const STORE = 'product-image-resizer';
-
-function applyValues(values) {
-  for (const id of FIELDS) {
-    if (!(id in values)) continue;
-    if (isCheck($(id))) $(id).checked = values[id]; else $(id).value = values[id];
+// Justified gallery: lay each rail's images into full-width rows of EQUAL height
+// (Google-Photos / Flickr style) — balanced, no orphan rows, aspect ratios kept
+// (no crop), wide banners height-capped so they never dwarf the portraits.
+(function(){
+  document.querySelectorAll('.rail img').forEach(function(img){img.loading='eager';});
+  function justify(rail){
+    if(!rail||rail.classList.contains('marquee')||rail.closest('.is-marquee'))return true;
+    var cards=[].slice.call(rail.querySelectorAll('.card'));
+    if(!cards.length)return true;
+    var ars=cards.map(function(c){var im=c.querySelector('img');return (im&&im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:null;});
+    if(ars.indexOf(null)>-1)return false;              // images not ready yet
+    var W=rail.clientWidth; if(!W)return false;
+    var mobile=window.innerWidth<=600;
+    var targetH=mobile?165:235, maxH=mobile?225:320, gap=mobile?8:12;
+    var rows=[],row=[],sum=0,i;
+    for(i=0;i<cards.length;i++){
+      row.push(i);sum+=ars[i];
+      if(sum*targetH+gap*(row.length-1)>=W){rows.push([row,sum,false]);row=[];sum=0;}
+    }
+    if(row.length)rows.push([row,sum,true]);
+    rows.forEach(function(r){
+      var idx=r[0],sumAR=r[1],last=r[2];
+      var h=(W-gap*(idx.length-1))/sumAR;
+      if(last){ if(h>targetH)h=targetH; } else { if(h>maxH)h=maxH; }
+      idx.forEach(function(k){
+        cards[k].style.height=Math.round(h)+'px';
+        cards[k].style.width=Math.floor(ars[k]*h)+'px';
+      });
+    });
+    rail.classList.add('justified');
+    return true;
   }
-}
-function readSettings() {
-  return Object.fromEntries(FIELDS.map(id => [id, isCheck($(id)) ? $(id).checked : $(id).value]));
-}
-function syncUI() {
-  const mode = $('mode').value;
-  document.querySelectorAll('[data-show]').forEach(el => el.hidden = !el.dataset.show.split(' ').includes(mode));
-  $('wLabel').textContent = mode === 'longest' ? 'ด้านยาวสุด (px)' : 'กว้าง (px)';
-  document.querySelectorAll('input[type=range]').forEach(r => {
-    const out = document.querySelector(`label[for=${r.id}] output`);
-    if (out) out.textContent = r.value;
+  function layoutAll(){document.querySelectorAll('.rail').forEach(function(r){justify(r);});}
+  document.querySelectorAll('.rail img').forEach(function(im){
+    if(!(im.complete&&im.naturalWidth)){
+      var done=function(){justify(im.closest('.rail'));};
+      im.addEventListener('load',done,{once:true});
+      im.addEventListener('error',done,{once:true});
+    }
   });
-}
+  layoutAll();
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(layoutAll,160);});
+  window.addEventListener('load',layoutAll);
+})();
 
-const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
-const clampSide = v => Math.min(12000, Math.max(1, Math.round(Number(v) || 1)));
-
-/* Rotate and flip the source onto its own canvas. */
-function orient(img, s) {
-  const deg = Number(s.rotate), swap = deg % 180 !== 0;
-  const c = makeCanvas(swap ? img.height : img.width, swap ? img.width : img.height);
-  const x = c.getContext('2d');
-  x.translate(c.width / 2, c.height / 2);
-  x.scale(s.flipH ? -1 : 1, s.flipV ? -1 : 1);
-  x.rotate(deg * Math.PI / 180);
-  x.drawImage(img, -img.width / 2, -img.height / 2);
-  return c;
-}
-
-/* Remove the uniform (or transparent) border, using the top-left pixel as the reference. */
-function trimBorder(c) {
-  const { width: W, height: H } = c;
-  const d = c.getContext('2d').getImageData(0, 0, W, H).data;
-  const ref = [d[0], d[1], d[2], d[3]];
-  const differs = i => (ref[3] < 10 && d[i + 3] < 10) ? false
-    : Math.abs(d[i] - ref[0]) + Math.abs(d[i+1] - ref[1]) + Math.abs(d[i+2] - ref[2]) + Math.abs(d[i+3] - ref[3]) > 30;
-  let left = W, top = H, right = -1, bottom = -1;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    if (!differs((y * W + x) * 4)) continue;
-    if (x < left) left = x; if (x > right) right = x;
-    if (y < top) top = y; if (y > bottom) bottom = y;
-  }
-  if (right < 0) return c;
-  const out = makeCanvas(right - left + 1, bottom - top + 1);
-  out.getContext('2d').drawImage(c, -left, -top);
-  return out;
-}
-
-/* Work out the output canvas size and which part of the source goes where. */
-function layout(sw, sh, s) {
-  const limit = k => s.noUpscale ? Math.min(1, k) : k;
-  const [fx, fy] = s.focus.split(',').map(Number);
-  const scaled = k => {
-    const W = clampSide(sw * k), H = clampSide(sh * k);
-    return { W, H, src: [0, 0, sw, sh], dst: [0, 0, W, H] };
-  };
-  if (s.mode === 'none') return scaled(1);
-  if (s.mode === 'percent') return scaled(limit((Number(s.pct) || 100) / 100));
-  if (s.mode === 'width') return scaled(limit(clampSide(s.w) / sw));
-  if (s.mode === 'height') return scaled(limit(clampSide(s.h) / sh));
-  if (s.mode === 'longest') return scaled(limit(clampSide(s.w) / Math.max(sw, sh)));
-
-  const W = clampSide(s.w), H = clampSide(s.h);
-  if (s.fit === 'inside') return scaled(limit(Math.min(W / sw, H / sh)));
-  if (s.fit === 'stretch') return { W, H, src: [0, 0, sw, sh], dst: [0, 0, W, H] };
-  if (s.fit === 'cover') {
-    const k = Math.max(W / sw, H / sh), cw = W / k, ch = H / k;
-    return { W, H, src: [(sw - cw) * fx, (sh - ch) * fy, cw, ch], dst: [0, 0, W, H] };
-  }
-  const m = Math.min(W, H) * Number(s.margin) / 100;
-  const k = limit(Math.min((W - 2 * m) / sw, (H - 2 * m) / sh));
-  const dw = sw * k, dh = sh * k;
-  return { W, H, src: [0, 0, sw, sh], dst: [m + (W - 2 * m - dw) * fx, m + (H - 2 * m - dh) * fy, dw, dh] };
-}
-
-/* Crop then downscale by halves so that large reductions stay smooth. */
-function resample(source, [sx, sy, sw, sh], dw, dh) {
-  const tw = Math.max(1, Math.round(dw)), th = Math.max(1, Math.round(dh));
-  let cw = Math.max(1, Math.round(sw)), ch = Math.max(1, Math.round(sh));
-  let c = makeCanvas(cw, ch);
-  c.getContext('2d').drawImage(source, sx, sy, sw, sh, 0, 0, cw, ch);
-  do {
-    cw = Math.max(tw, Math.ceil(cw / 2));
-    ch = Math.max(th, Math.ceil(ch / 2));
-    const next = makeCanvas(cw, ch), x = next.getContext('2d');
-    x.imageSmoothingQuality = 'high';
-    x.drawImage(c, 0, 0, cw, ch);
-    c = next;
-  } while (cw !== tw || ch !== th);
-  return c;
-}
-
-/* Brightness, contrast, saturation and sharpening, done per pixel so every browser behaves the same. */
-function adjust(c, s) {
-  const b = Number(s.brightness), con = Number(s.contrast), sat = Number(s.saturation), sharp = Number(s.sharpen) / 100;
-  if (!b && !con && !sat && !sharp) return;
-  const x = c.getContext('2d'), { width: W, height: H } = c;
-  const img = x.getImageData(0, 0, W, H), d = img.data;
-  if (b || con || sat) {
-    const cf = (259 * (con + 255)) / (255 * (259 - con)), sf = 1 + sat / 100, bf = b * 1.6;
-    for (let i = 0; i < d.length; i += 4) {
-      let r = d[i] + bf, g = d[i+1] + bf, bl = d[i+2] + bf;
-      r = cf * (r - 128) + 128; g = cf * (g - 128) + 128; bl = cf * (bl - 128) + 128;
-      const l = .299 * r + .587 * g + .114 * bl;
-      d[i] = l + (r - l) * sf; d[i+1] = l + (g - l) * sf; d[i+2] = l + (bl - l) * sf;
-    }
-  }
-  if (sharp) {
-    const src = new Uint8ClampedArray(d), row = W * 4;
-    for (let y = 1; y < H - 1; y++) for (let px = 1; px < W - 1; px++) {
-      const i = y * row + px * 4;
-      for (let k = i; k < i + 3; k++) d[k] = src[k] + sharp * (4 * src[k] - src[k-4] - src[k+4] - src[k-row] - src[k+row]);
-    }
-  }
-  x.putImageData(img, 0, 0);
-}
-
-function watermark(c, s) {
-  const text = s.wmText.trim();
-  if (!logo && !text) return;
-  const x = c.getContext('2d'), [px, py] = s.wmPos.split(',').map(Number);
-  const pad = Math.min(c.width, c.height) * .03;
-  let w = c.width * Number(s.wmSize) / 100, h;
-  x.save();
-  x.globalAlpha = Number(s.wmOpacity) / 100;
-  if (logo) {
-    h = w * logo.height / logo.width;
-    const k = Math.min(1, (c.height - 2 * pad) / h);
-    w *= k; h *= k;
-    x.drawImage(logo, pad + (c.width - 2 * pad - w) * px, pad + (c.height - 2 * pad - h) * py, w, h);
-  } else {
-    x.font = '600 100px "Segoe UI", Tahoma, sans-serif';
-    const size = 100 * w / x.measureText(text).width;
-    h = Math.min(size, c.height / 4);
-    x.font = `600 ${h}px "Segoe UI", Tahoma, sans-serif`;
-    w = x.measureText(text).width;
-    x.fillStyle = s.wmColor;
-    x.textBaseline = 'middle';
-    x.fillText(text, pad + (c.width - 2 * pad - w) * px, pad + h / 2 + (c.height - 2 * pad - h) * py);
-  }
-  x.restore();
-}
-
-const outputType = (item, s) => s.format !== 'original' ? s.format
-  : ['image/jpeg', 'image/png', 'image/webp'].includes(item.file.type) ? item.file.type : 'image/png';
-
-const toBlob = (c, type, q) => new Promise((ok, fail) =>
-  c.toBlob(b => b ? ok(b) : fail(new Error('รูปใหญ่เกินไป เบราว์เซอร์สร้างไฟล์ไม่ได้')), type, q));
-
-/* Run the whole pipeline for one image. */
-async function render(item, s) {
-  const img = await createImageBitmap(item.file);
-  let source = orient(img, s);
-  img.close();
-  if (s.trim) source = trimBorder(source);
-  const plan = layout(source.width, source.height, s);
-  const type = outputType(item, s);
-  const body = resample(source, plan.src, plan.dst[2], plan.dst[3]);
-  adjust(body, s);
-
-  const canvas = makeCanvas(plan.W, plan.H), x = canvas.getContext('2d');
-  if (!s.transparent || type === 'image/jpeg') {
-    x.fillStyle = s.bg;
-    x.fillRect(0, 0, plan.W, plan.H);
-  }
-  x.drawImage(body, Math.round(plan.dst[0]), Math.round(plan.dst[1]));
-  watermark(canvas, s);
-
-  const limit = Number(s.maxKB) > 0 ? Number(s.maxKB) * 1024 : Infinity;
-  let quality = Number(s.quality) / 100;
-  let blob = await toBlob(canvas, type, quality);
-  if (blob.size > limit && type !== 'image/png') {
-    let lo = .05, hi = quality, best = null;
-    for (let i = 0; i < 7; i++) {
-      const mid = (lo + hi) / 2, test = await toBlob(canvas, type, mid);
-      if (test.size <= limit) { best = test; quality = mid; lo = mid; } else hi = mid;
-    }
-    if (best) blob = best;
-    else { quality = .05; blob = await toBlob(canvas, type, quality); }
-  }
-  return { blob, w: plan.W, h: plan.H, quality, type, over: blob.size > limit };
-}
-
-function fileName(item, out, index, s) {
-  const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[out.type];
-  const values = { name: item.file.name.replace(/\.[^.]+$/, ''), w: out.w, h: out.h, n: String(index + 1).padStart(3, '0') };
-  const base = (s.pattern || '{name}').replace(/\{(name|w|h|n)\}/g, (_, k) => values[k]);
-  return `${base.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_')}.${ext}`;
-}
-
-const sizeText = n => n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(2)} MB`;
-
-function download(blob, name) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
-
-/* Minimal ZIP writer (no compression: images are already compressed). */
-const CRC = Array.from({ length: 256 }, (_, n) => {
-  for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
-  return n >>> 0;
+// Affiliate clips: click-to-play — load ONE TikTok iframe per clicked card
+// (avoids loading many embeds at once, which TikTok blocks). The ↗ link still opens TikTok.
+document.querySelectorAll('.clip').forEach(function(c){
+  c.addEventListener('click',function(e){
+    if(e.target.closest('.clip-ext'))return;            // let the ↗ link open TikTok
+    if(c.classList.contains('playing'))return;          // already playing
+    var id=c.getAttribute('data-ttid');if(!id)return;
+    var f=document.createElement('iframe');
+    f.src='https://www.tiktok.com/player/v1/'+id+'?autoplay=1&music_info=0&description=0';
+    f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    c.appendChild(f);c.classList.add('playing');
+  });
 });
-function crc32(bytes) {
-  let c = 0xffffffff;
-  for (const b of bytes) c = CRC[(c ^ b) & 255] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
-}
-async function zip(files) {
-  const parts = [], central = [], enc = new TextEncoder();
-  const now = new Date();
-  const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
-  const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
-  let offset = 0;
-  const record = fields => {
-    const bytes = new Uint8Array(fields.reduce((n, f) => n + f[0], 0)), view = new DataView(bytes.buffer);
-    let at = 0;
-    for (const [size, value] of fields) {
-      size === 2 ? view.setUint16(at, value, true) : view.setUint32(at, value, true);
-      at += size;
-    }
-    return bytes;
-  };
-  for (const { name, blob } of files) {
-    const data = new Uint8Array(await blob.arrayBuffer()), nm = enc.encode(name), crc = crc32(data);
-    const shared = [[2,20],[2,0x0800],[2,0],[2,time],[2,date],[4,crc],[4,data.length],[4,data.length],[2,nm.length],[2,0]];
-    const local = record([[4,0x04034b50], ...shared]);
-    central.push(record([[4,0x02014b50],[2,20], ...shared, [2,0],[2,0],[2,0],[4,0],[4,offset]]), nm);
-    parts.push(local, nm, data);
-    offset += local.length + nm.length + data.length;
+
+</script>
+<script>
+/* ===== หน้าแรก ===== */
+(() => {
+  'use strict';
+  const home = document.getElementById('home');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ข้อความพิมพ์ทีละตัว (แยกตัวอักษรไทยให้สระไม่แตก) */
+  const target = home.querySelector('[data-type]'), text = target.dataset.type;
+  const chars = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter('th').segment(text), s => s.segment) : [text];
+  if (calm) target.textContent = text;
+  else {
+    let n = 0;
+    setTimeout(function type() { target.textContent = chars.slice(0, ++n).join(''); if (n < chars.length) setTimeout(type, 32); }, 900);
   }
-  const size = central.reduce((n, p) => n + p.length, 0);
-  const end = record([[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,size],[4,offset],[2,0]]);
-  return new Blob([...parts, ...central, end], { type: 'application/zip' });
-}
 
-function uniqueName(name, used) {
-  let result = name;
-  for (let i = 2; used.has(result.toLowerCase()); i++) result = name.replace(/(\.[^.]+)$/, `_${i}$1`);
-  used.add(result.toLowerCase());
-  return result;
-}
-
-async function preview() {
-  const id = ++runId, item = active;
-  if (!item) {
-    $('stage').innerHTML = '<span>ยังไม่มีรูป</span>';
-    $('info').textContent = '';
-    return;
-  }
-  try {
-    const s = readSettings(), out = await render(item, s);
-    if (id !== runId) return;
-    URL.revokeObjectURL(previewUrl);
-    previewUrl = URL.createObjectURL(out.blob);
-    const img = new Image();
-    img.src = previewUrl;
-    img.alt = 'ตัวอย่างผลลัพธ์';
-    $('stage').replaceChildren(img);
-    $('info').innerHTML = '';
-    $('info').append(`ต้นฉบับ ${item.w}×${item.h} (${sizeText(item.file.size)}) → ผลลัพธ์ ${out.w}×${out.h} (${sizeText(out.blob.size)})`);
-    if (out.over) {
-      const warn = Object.assign(document.createElement('div'), { className: 'warn',
-        textContent: out.type === 'image/png' ? 'PNG เกินขนาดไฟล์ที่กำหนด — เปลี่ยนเป็น JPG/WebP หรือลดขนาดรูป' : 'ลดคุณภาพต่ำสุดแล้วยังเกินขนาดไฟล์ที่กำหนด — ลดขนาดรูป' });
-      $('info').append(warn);
-    }
-  } catch (err) {
-    if (id !== runId) return;
-    $('stage').innerHTML = '<span>แสดงตัวอย่างไม่ได้</span>';
-    $('info').textContent = err.message;
-  }
-}
-
-function schedule() {
-  clearTimeout(timer);
-  timer = setTimeout(preview, 180);
-}
-
-function refreshList() {
-  $('list').replaceChildren(...items.map(item => {
+  /* เคอร์เซอร์หลายคนวิ่งรอบหน้า */
+  const people = [['Campaign','#ff6b4a'], ['Creative','#c6f24e'], ['Live','#5cc8ff'], ['Data','#ffd04a'], ['Ads','#f58bd0']];
+  /* โซนของแต่ละคน เป็นสัดส่วนของจอ เลี่ยงหน้าคนและปุ่ม */
+  const zones = [[.05,.14,.2,.2], [.72,.12,.18,.2], [.14,.48,.2,.12], [.68,.45,.2,.12], [.32,.3,.08,.3]];
+  const cursors = people.map(([name, color]) => {
     const el = document.createElement('div');
-    el.className = 'item' + (item === active ? ' active' : '');
-    el.title = item.file.name;
-    const img = Object.assign(new Image(), { src: item.url, alt: '' });
-    const name = Object.assign(document.createElement('span'), { textContent: item.file.name });
-    const del = Object.assign(document.createElement('button'), { textContent: '×', title: 'เอาออก' });
-    el.onclick = () => { active = item; refreshList(); preview(); };
-    del.onclick = e => {
-      e.stopPropagation();
-      URL.revokeObjectURL(item.url);
-      items.splice(items.indexOf(item), 1);
-      if (active === item) active = items[0] || null;
-      refreshList(); preview();
-    };
-    el.append(img, name, del);
+    el.className = 'cursor';
+    el.style.setProperty('--c', color);
+    el.innerHTML = '<svg viewBox="0 0 16 16"><path d="M1 1l5 14 2.2-6L14 7z"/></svg><span></span>';
+    el.querySelector('span').textContent = name;
+    home.append(el);
     return el;
-  }));
-  for (const id of ['one', 'all', 'clear']) $(id).disabled = !items.length;
-}
+  });
+  const move = () => cursors.forEach((el, i) => {
+    const [x, y, w, h] = zones[i];
+    el.style.transform = `translate(${(x + Math.random() * w) * home.clientWidth}px, ${(y + Math.random() * h) * home.clientHeight}px)`;
+  });
+  move();
+  if (!calm) setInterval(() => { if (!document.hidden) move(); }, 2200);
 
-async function addFiles(files) {
-  const failed = [];
-  for (const file of files) {
-    try {
-      const bmp = await createImageBitmap(file);
-      items.push({ file, w: bmp.width, h: bmp.height, url: URL.createObjectURL(file) });
-      bmp.close();
-    } catch { failed.push(file.name); }
-  }
-  active = active || items[0] || null;
-  $('status').textContent = failed.length ? `เปิดไม่ได้: ${failed.join(', ')}` : '';
-  refreshList(); preview();
-}
-
-$('files').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
-addEventListener('dragover', e => { e.preventDefault(); $('drop').classList.add('over'); });
-addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
-addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('over'); addFiles([...e.dataTransfer.files]); });
-addEventListener('paste', e => { if (e.clipboardData.files.length) addFiles([...e.clipboardData.files]); });
-
-$('settings').addEventListener('input', e => {
-  if (e.target.id === 'logo') return;
-  if (e.target.id === 'preset' && e.target.value) {
-    [$('w').value, $('h').value] = e.target.value.split('x');
-    $('mode').value = 'box';
-  } else if (['w', 'h', 'mode'].includes(e.target.id)) {
-    $('preset').value = '';
-  }
-  syncUI();
-  try { localStorage.setItem(STORE, JSON.stringify(readSettings())); } catch {}
-  schedule();
-});
-$('logo').onchange = async e => {
-  const file = e.target.files[0];
-  try { logo = file ? await createImageBitmap(file) : null; }
-  catch { logo = null; $('status').textContent = 'เปิดไฟล์โลโก้ไม่ได้'; }
-  schedule();
-};
-$('logoClear').onclick = () => { logo = null; $('logo').value = ''; schedule(); };
-$('reset').onclick = () => {
-  applyValues(defaults);
-  logo = null; $('logo').value = '';
-  try { localStorage.removeItem(STORE); } catch {}
-  syncUI(); schedule();
-};
-$('clear').onclick = () => {
-  items.forEach(i => URL.revokeObjectURL(i.url));
-  items.length = 0; active = null; $('status').textContent = '';
-  refreshList(); preview();
-};
-
-async function busy(task) {
-  $('one').disabled = $('all').disabled = $('clear').disabled = true;
-  try { await task(); }
-  catch (err) { $('status').textContent = `ผิดพลาด: ${err.message}`; }
-  refreshList();
-}
-$('one').onclick = () => busy(async () => {
-  const s = readSettings(), item = active, out = await render(item, s);
-  download(out.blob, fileName(item, out, items.indexOf(item), s));
-});
-$('all').onclick = () => busy(async () => {
-  const s = readSettings(), list = [...items], files = [], used = new Set();
-  let over = 0;
-  for (let i = 0; i < list.length; i++) {
-    $('status').textContent = `กำลังทำ ${i + 1}/${list.length}…`;
-    const out = await render(list[i], s);
-    if (out.over) over++;
-    files.push({ name: uniqueName(fileName(list[i], out, i, s), used), blob: out.blob });
-  }
-  download(await zip(files), 'product-images.zip');
-  $('status').textContent = `เสร็จ ${files.length} รูป` + (over ? ` (เกินขนาดไฟล์ที่กำหนด ${over} รูป)` : '');
-});
-
-try { applyValues(JSON.parse(localStorage.getItem(STORE)) || {}); } catch {}
-syncUI();
+})();
 </script>
 </body>
 </html>
