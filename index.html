@@ -3,75 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anon Kongdee — ศูนย์รวมเครื่องมือ</title>
-<script>/* ลิงก์พอร์ตเก่าที่มี # เช่น /#official-stores ให้ไปหน้าพอร์ต */
-if (location.hash.length > 1) location.replace('portfolio.html' + location.hash);</script>
+<meta name="robots" content="noindex, nofollow">
+<title>เข้าสู่ระบบ</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
 <style>
   * { box-sizing:border-box; margin:0; }
-  body { min-height:100vh; padding:36px 20px 60px; color:#141a24; font-family:"IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif;
-    background:linear-gradient(#9fb0c3,#c9d4e1) fixed; position:relative; overflow-x:hidden; }
-  a { color:inherit; text-decoration:none; }
-  .cloud { position:absolute; z-index:-1; border-radius:60px; background:#ffffff80; filter:blur(18px); }
-  header { text-align:center; margin-bottom:36px; }
-  .mark { width:52px; height:52px; margin:0 auto 14px; display:grid; place-items:center; border-radius:15px; background:#15171b; color:#fff; box-shadow:0 10px 24px -10px #0008; }
-  h1 { font-size:24px; }
-  header p { margin-top:6px; font-size:14px; color:#39465a; }
-  .rule { max-width:920px; margin:0 auto 14px; display:flex; align-items:center; gap:10px; font-size:13px; color:#39465a; }
-  .rule::before, .rule::after { content:""; flex:1; height:1px; background:#ffffffa0; }
-  .grid { max-width:920px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .tool { position:relative; padding:20px 18px; border-radius:22px; background:#fff; text-align:center; transition:transform .2s, box-shadow .2s; }
-  .tool:hover, .tool:focus-visible { transform:translateY(-4px); box-shadow:0 18px 34px -18px #1b2a4099; }
-  .ico { width:40px; height:40px; margin:0 auto 12px; display:grid; place-items:center; border-radius:12px; color:var(--c); background:color-mix(in srgb, var(--c) 14%, white); }
-  .tool h2 { font-size:15px; }
-  .tool p { margin-top:5px; font-size:12.5px; line-height:1.55; color:#566274; }
-  .tag { position:absolute; top:9px; right:11px; padding:1px 8px; border-radius:20px; font-size:10.5px; font-weight:600; background:#fff0d6; color:#8a5200; }
-  svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-  @media (max-width:760px) { .grid { grid-template-columns:1fr 1fr; } }
-  @media (max-width:460px) { .grid { grid-template-columns:1fr; } }
+  body { min-height:100vh; min-height:100dvh; display:grid; place-items:center; padding:32px 18px; color:#fff; overflow-x:hidden;
+    background:radial-gradient(circle at 50% 42%,#2a1626,#170f20 62%,#120c1a); font-family:"IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif; }
+  .card { position:relative; width:min(420px,100%); padding:30px 28px 26px; border-radius:26px; border:1px solid #ffffff14;
+    background:linear-gradient(#5f2c15,#3a1c1c 48%,#21142a);
+    box-shadow:0 -14px 70px 4px #ff7a1f73, 0 0 26px #ff7a1f4d, 0 30px 60px -20px #000; animation:rise .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(22px) scale(.98); } }
+  .head { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+  .mark { flex:none; width:48px; height:48px; display:grid; place-items:center; border-radius:14px; color:#2a1405; background:linear-gradient(#ffb347,#ff9420); box-shadow:0 6px 22px #ff8a1f80; }
+  .mark svg { width:23px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+  .shackle { transition:transform .45s cubic-bezier(.3,1.6,.5,1); transform-origin:16px 11px; }
+  .open .shackle { transform:translateY(-2px) rotate(24deg); }
+  h1 { font-size:20px; font-weight:600; line-height:1.4; }
+  .head p { font-size:13.5px; color:#d9c3b8; }
+  label.name { display:block; margin-bottom:7px; font-size:13.5px; font-weight:500; }
+  .field { position:relative; height:50px; margin-bottom:18px; border-radius:12px; border:1px solid #ffffff12; background:#1d1219cc; transition:border-color .2s; }
+  .field:focus-within { border-color:#ff9c3a99; }
+  .field input { width:100%; height:100%; padding:0 16px; border:0; outline:0; border-radius:12px; background:none; color:#fff; font:400 16px/1.2 inherit; font-family:inherit; }
+  .field input:-webkit-autofill { -webkit-text-fill-color:#fff; box-shadow:0 0 0 60px #1d1219 inset; caret-color:#fff; }
+  .pw { margin-bottom:0; border-bottom-color:transparent; border-radius:12px 12px 4px 4px; }
+  .pw input { padding-right:50px; }
+  /* จุดรหัสวาดบน canvas ให้ขยับได้ จึงซ่อนจุดของเบราว์เซอร์ */
+  .pw.masked input { color:transparent; caret-color:transparent; -webkit-text-fill-color:transparent; }
+  .pw.masked input::selection { background:#ff9c3a55; }
+  canvas { position:absolute; z-index:2; left:-28px; top:-40px; pointer-events:none; }
+  .eye { position:absolute; z-index:3; right:4px; top:4px; width:42px; height:42px; display:grid; place-items:center; border:0; border-radius:10px; background:none; color:#b9a5a8; cursor:pointer; }
+  .eye:hover { color:#fff; }
+  .eye svg { width:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .eye[aria-pressed=true] .slash { display:none; }
+  .msg { min-height:46px; padding:13px 0 8px; font-size:13.5px; line-height:1.5; color:#e4cfc4; }
+  .msg.bad { color:#ff8a8f; } .msg.good { color:#4ade80; }
+  .go { width:100%; height:50px; display:flex; align-items:center; justify-content:center; gap:10px; border:0; border-radius:12px; cursor:pointer;
+    color:#2a1405; background:linear-gradient(#ffaa3d,#ff951f); font:600 16px "IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif; box-shadow:0 8px 24px -6px #ff8a1f8c; transition:transform .15s, filter .2s; }
+  .go:hover { filter:brightness(1.07); } .go:active { transform:scale(.985); } .go:disabled { cursor:default; }
+  .spin { display:none; width:16px; height:16px; border:2px solid #2a140540; border-top-color:#2a1405; border-radius:50%; animation:spin .7s linear infinite; }
+  .busy .spin { display:block; }
+  @keyframes spin { to { transform:rotate(1turn); } }
+  .keep { display:flex; align-items:center; justify-content:center; gap:9px; margin-top:12px; min-height:40px; font-size:13.5px; color:#d9c3b8; cursor:pointer; }
+  .keep input { width:17px; height:17px; accent-color:#ff9c30; }
+  :is(.eye,.go,.keep input):focus-visible { outline:2px solid #ffd19a; outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce) { .card { animation:none; } .shackle { transition:none; } .spin { animation-duration:2s; } }
 </style>
 </head>
 <body>
-<span class="cloud" style="width:260px;height:90px;right:-40px;top:30px"></span>
-<span class="cloud" style="width:210px;height:60px;left:40px;top:210px"></span>
-
-<header>
-  <div class="mark"><svg viewBox="0 0 24 24"><path d="M4 4v16h16M9 16v-5M13 16V7M17 16v-3"/></svg></div>
-  <h1>Anon Kongdee</h1>
-  <p>เลือกเมนูที่ต้องการ</p>
-</header>
-
-<div class="rule">เครื่องมือ</div>
-<main class="grid">
-  <!-- เพิ่มเครื่องมือใหม่: คัดลอก <a class="tool">…</a> หนึ่งก้อน แล้วแก้ลิงก์ ชื่อ และคำอธิบาย -->
-  <a class="tool" href="portfolio.html" style="--c:#5b8c00">
-    <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg></div>
-    <h2>พอร์ตโฟลิโอ</h2><p>ผลงานดูแลร้าน แคมเปญ และครีเอทีฟ บน Shopee Lazada TikTok</p>
-  </a>
-  <a class="tool" href="demo/" style="--c:#1c74d9">
-    <span class="tag">ข้อมูลตัวอย่าง</span>
-    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
-    <h2>Executive Dashboard</h2><p>ยอดขาย ค่าโฆษณา และการเข้าชม รวม 3 แพลตฟอร์ม</p>
-  </a>
-  <a class="tool" href="resizer.html" style="--c:#0f8f7a">
-    <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M14 7h3v3M10 17H7v-3M17 7l-4 4M7 17l4-4"/></svg></div>
-    <h2>ปรับขนาดรูปสินค้า</h2><p>ย่อ ครอป ใส่ลายน้ำ ทีละหลายรูป แล้วโหลดเป็น ZIP</p>
-  </a>
-  <a class="tool" href="demo/?tool=fees" style="--c:#e0492f">
-    <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg></div>
-    <h2>โครงสร้างราคา &amp; ค่า GP</h2><p>เทียบค่าธรรมเนียม Shopee Lazada TikTok และคิดกำไร</p>
-  </a>
-  <a class="tool" href="demo/?tool=promos" style="--c:#d6245a">
-    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM8 8h.01"/></svg></div>
-    <h2>บันทึกโปรโมชัน</h2><p>จดว่าแบรนด์ไหนทำโปรอะไร ราคาเท่าไร แถมอะไร</p>
-  </a>
-  <a class="tool" href="demo/?tool=orders" style="--c:#7c3aed">
-    <span class="tag">ข้อมูลตัวอย่าง</span>
-    <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M10 14v3M14 14v3"/></svg></div>
-    <h2>เครื่องมือออเดอร์</h2><p>ยอดราย SKU ตะกร้า และของแถม</p>
-  </a>
+<main class="card" id="card">
+  <div class="head">
+    <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="9.5" rx="2.5"/></svg></div>
+    <div><h1>เข้าสู่ระบบ</h1><p>หน้านี้เป็นส่วนตัว ใส่อีเมลและรหัสผ่านเพื่อเข้าใช้</p></div>
+  </div>
+  <form id="form" novalidate>
+    <label class="name" for="email">อีเมล</label>
+    <div class="field"><input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <label class="name" for="pass">รหัสผ่าน</label>
+    <div class="field pw masked" id="pw">
+      <input id="pass" type="password" autocomplete="current-password" aria-describedby="msg" required>
+      <button class="eye" id="eye" type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      <canvas id="fx" aria-hidden="true"></canvas>
+    </div>
+    <p class="msg" id="msg" role="status"></p>
+    <button class="go" id="go"><span class="spin"></span><span id="goText">เข้าสู่ระบบ</span></button>
+    <label class="keep"><input type="checkbox" id="keep">จำเครื่องนี้ไว้ 30 วัน</label>
+  </form>
 </main>
+<script>
+const BASE = '/dashboraddemotester/';
+const $ = id => document.getElementById(id);
+const [email, pass, pw, msg, go, card] = ['email', 'pass', 'pw', 'msg', 'go', 'card'].map($);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const say = (text, kind = '') => { msg.textContent = text; msg.className = 'msg ' + kind; };
 
+/* ---------- เส้นใต้ช่องรหัสและจุดที่วางอยู่บนเส้น ---------- */
+const cv = $('fx'), g = cv.getContext('2d'), PX = 28, PY = 40;
+const RGB = { idle:[255,156,58], bad:[255,77,87], good:[62,224,122] };
+const spring = () => ({ v:0, s:0, to:0 });
+const mid = spring(), right = spring();   // ความหย่อนกลางเส้น และปลายขวาที่ตกลง
+let W, H, mode = 'type', tone = 'idle', color = [...RGB.idle], dots = [], t0 = 0, last = 0, running = false, finish = null;
+function size() {
+  const r = devicePixelRatio || 1; W = pw.clientWidth; H = pw.clientHeight;
+  cv.width = (W + PX * 2) * r; cv.height = (H + 180) * r;
+  cv.style.width = W + PX * 2 + 'px'; cv.style.height = H + 180 + 'px';
+  g.setTransform(r, 0, 0, r, PX * r, PY * r); wake();
+}
+const gap = () => Math.min(11, (W - 78) / Math.max(1, dots.length));
+const lineY = x => { const p = x / W; return H + right.v * p + mid.v * 4 * p * (1 - p); };
+const restY = x => H / 2 + (lineY(x) - H) * .8;
+function step(sp, dt, k = 210, c = 13) { sp.s += ((sp.to - sp.v) * k - sp.s * c) * dt; sp.v += sp.s * dt; }
+function sync() {
+  const n = pass.value.length;
+  while (dots.length < n) { dots.push({ x:null, y:0, vx:0, vy:0, r:0 }); mid.s += 45; }
+  dots.length = n; mid.to = Math.min(n, 16) * .75; wake();
+}
+function disc(x, y, r, fill) { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 7); g.fillStyle = fill; g.fill(); }
+function frame(now) {
+  const dt = Math.min(.032, (now - last) / 1000 || .016), t = (now - t0) / 1000; last = now;
+  for (let i = 0; i < 2; i++) { step(mid, dt / 2); step(right, dt / 2); }
+  color = color.map((c, i) => c + (RGB[tone][i] - c) * Math.min(1, dt * 9));
+  const ink = `rgb(${color.map(Math.round)})`;
+  g.clearRect(-PX, -PY, W + PX * 2, H + 180);
+  g.beginPath(); for (let x = 2; x <= W - 2; x += 4) g.lineTo(x, lineY(x)); g.lineTo(W - 2, lineY(W - 2));
+  g.strokeStyle = ink; g.lineWidth = 2; g.lineCap = 'round'; g.shadowColor = ink; g.shadowBlur = mode === 'win' ? 16 : 7; g.stroke(); g.shadowBlur = 0;
+
+  const show = pw.classList.contains('masked');
+  let alive = 0;
+  dots.forEach((d, i) => {
+    const home = 20 + i * gap();
+    if (mode === 'type' || mode === 'check') {
+      d.x = d.x == null ? home : d.x + (home - d.x) * Math.min(1, dt * 18);
+      d.y = restY(d.x) - (mode === 'check' ? Math.max(0, Math.sin(t * 7 - i * .5)) * 4 : 0);
+      d.r += (3.4 - d.r) * Math.min(1, dt * 16);
+    } else if (mode === 'fail') {
+      if (d.x < W) { d.vx += (420 + i * 14) * dt; d.x += d.vx * dt; const floor = lineY(d.x) - 5; d.y += (floor - d.y) * Math.min(1, dt * 14); d.vy = 0; }
+      else { d.vy += 900 * dt; d.x += d.vx * .35 * dt; d.y += d.vy * dt; d.r *= 1 - dt * 1.3; }
+      if (d.y < H + 130) alive++;
+    } else if (mode === 'win') {
+      const p = Math.min(1, Math.max(0, (t - Math.abs(i - dots.length / 2) * .012) / .42)), e = p * p * (3 - 2 * p);
+      d.sx ??= d.x; d.sy ??= d.y; d.x = d.sx + (W / 2 - d.sx) * e; d.y = d.sy + (H / 2 - d.sy) * e;
+      if (p === 1) d.r = 0;
+    }
+    if (show || mode === 'fail' || mode === 'win') disc(d.x, d.y, d.r, mode === 'win' ? '#b9ffd3' : '#fff');
+  });
+  if (show && mode === 'type' && document.activeElement === pass && Math.floor(now / 530) % 2 === 0) {
+    const x = 20 + (pass.selectionStart ?? dots.length) * gap() - (dots.length ? 5 : 3);
+    g.fillStyle = '#ffd9b0'; g.fillRect(x, restY(x) - 10, 1.6, 20);
+  }
+  if (mode === 'win' && t > .3) {
+    const p = Math.min(1, (t - .3) / .35), pop = 1 + 2.7 * (p - 1) ** 3 + 1.7 * (p - 1) ** 2;
+    for (let i = 0; i < 2; i++) { const q = Math.min(1, Math.max(0, (t - .42 - i * .14) / .7)); if (q > 0 && q < 1) {
+      g.beginPath(); g.arc(W / 2, H / 2, 13 + q * 22, 0, 7); g.strokeStyle = `rgba(62,224,122,${(1 - q) * .7})`; g.lineWidth = 1.5; g.stroke(); } }
+    g.shadowColor = '#3ee07a'; g.shadowBlur = 18; disc(W / 2, H / 2, 14 * pop, '#3ee07a'); g.shadowBlur = 0;
+    const c = Math.min(1, Math.max(0, (t - .55) / .25));
+    if (c) { g.save(); g.translate(W / 2, H / 2); g.setLineDash([18 * c, 40]); g.beginPath(); g.moveTo(-5.5, .5); g.lineTo(-1.5, 4.5); g.lineTo(6, -4);
+      g.strokeStyle = '#07351a'; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke(); g.restore(); }
+  }
+  if (finish && ((mode === 'fail' && !alive) || (mode === 'win' && t > 1.25))) { const f = finish; finish = null; f(); }
+  const still = mode === 'type' && document.activeElement !== pass && Math.abs(mid.s) + Math.abs(right.s) < .05
+    && dots.every(d => d.r > 3.35) && color.every((c, i) => Math.abs(c - RGB[tone][i]) < 1);
+  if (still) running = false; else requestAnimationFrame(frame);
+}
+function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+function play(next) {
+  mode = next; t0 = performance.now(); wake();
+  if (next === 'fail') { tone = 'bad'; right.to = 24; mid.to = 5; }
+  if (next === 'win') { tone = 'good'; right.to = mid.to = 0; }
+  // แท็บที่ถูกซ่อนหยุดวาดภาพ จึงมีเวลาสูงสุดกันค้าง
+  return calm ? wait(350) : Promise.race([new Promise(r => finish = r), wait(3000)]);
+}
+new ResizeObserver(size).observe(pw);
+pass.addEventListener('input', () => { if (mode === 'type') { tone = 'idle'; say(''); sync(); } });
+pass.addEventListener('focus', wake);
+email.addEventListener('input', () => { if (mode === 'type') say(''); });
+$('eye').onclick = e => {
+  const shown = pass.type === 'password'; pass.type = shown ? 'text' : 'password';
+  pw.classList.toggle('masked', !shown); e.currentTarget.setAttribute('aria-pressed', shown); wake(); pass.focus();
+};
+
+/* ---------- ตรวจรหัส ---------- */
+const enc = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const unhex = s => Uint8Array.from(s.match(/../g), h => parseInt(h, 16));
+function store(mode, fn) {
+  return new Promise((ok, no) => {
+    const open = indexedDB.open('site-lock', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('kv');
+    open.onerror = () => no(open.error);
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction('kv', mode), req = fn(tx.objectStore('kv'));
+      tx.oncomplete = () => { db.close(); ok(req.result); };
+      tx.onerror = tx.onabort = () => { db.close(); no(tx.error); };
+    };
+  });
+}
+async function unlock() {
+  const res = await fetch(BASE + 'vault/meta.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('meta ' + res.status);
+  const meta = await res.json();
+  const raw = await crypto.subtle.importKey('raw', enc.encode(email.value.trim().toLowerCase() + '\n' + pass.value), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: unhex(meta.salt), iterations: meta.iter }, raw, 512);
+  const mac = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  if (hex(await crypto.subtle.sign('HMAC', mac, enc.encode('check'))) !== meta.check) return false;
+  const aes = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
+  await ready;
+  await store('readwrite', s => s.put({ aes, mac, exp: Date.now() + ($('keep').checked ? 30 * 24 : 12) * 3600e3 }, 'key'));
+  return true;
+}
+const label = (text, busy) => { $('goText').textContent = text; go.classList.toggle('busy', !!busy); go.disabled = email.readOnly = pass.readOnly = text !== 'เข้าสู่ระบบ'; };
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  if (go.disabled) return;
+  if (!email.value.trim()) { say('ใส่อีเมลก่อน', 'bad'); return email.focus(); }
+  if (!pass.value) { say('ใส่รหัสผ่านก่อน', 'bad'); return pass.focus(); }
+  sync(); say(''); label('กำลังตรวจสอบ', true); mode = 'check'; t0 = performance.now(); wake();
+  try {
+    const [ok] = await Promise.all([unlock(), wait(calm ? 0 : 700)]);
+    if (ok) {
+      label('เข้าสู่ระบบแล้ว'); say('รหัสถูกต้อง กำลังเปิดหน้า', 'good'); card.classList.add('open');
+      await play('win'); return location.reload();
+    }
+    await play('fail'); pass.value = '';
+    say('อีเมลหรือรหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง', 'bad');
+  } catch (err) {
+    console.error(err); say('ตรวจรหัสไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่', 'bad');
+  }
+  mode = 'type'; right.to = 0; sync(); label('เข้าสู่ระบบ'); pass.focus();
+};
+
+let ready = Promise.resolve();
+function unsupported() {
+  say('เบราว์เซอร์นี้เปิดหน้าที่ล็อกไม่ได้ ให้เปิดลิงก์ใน Chrome หรือ Safari (ไม่ใช่ในแอป LINE/Facebook หรือโหมดส่วนตัว)', 'bad');
+  go.disabled = true;
+}
+if (!('serviceWorker' in navigator) || !window.crypto?.subtle) {
+  unsupported();
+} else {
+  ready = navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).then(() => navigator.serviceWorker.ready);
+  ready.catch(err => { console.error(err); unsupported(); });
+  // กดรีเฟรชแบบล้างแคชจะข้าม service worker ถ้ายังล็อกอินอยู่ให้โหลดใหม่ (เว้น 10 วินาทีกันวนซ้ำ)
+  store('readonly', s => s.get('key')).then(async k => {
+    if (!k || k.exp < Date.now() || Date.now() - (sessionStorage.relock || 0) < 10000) return;
+    await ready; sessionStorage.relock = Date.now(); location.reload();
+  }).catch(() => {});
+}
+</script>
 </body>
 </html>
