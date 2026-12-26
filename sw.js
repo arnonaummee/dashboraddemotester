@@ -44,7 +44,9 @@ async function serve(request, url, path) {
   if (!file || file.endsWith('/')) file += 'index.html';
   else if (!file.split('/').pop().includes('.')) return Response.redirect(url.pathname + '/' + url.search, 302);
 
-  const res = await fetch(BASE + 'vault/' + await sign(key, 'path:' + file));
+  // GitHub Pages ให้แคช 10 นาที: หน้าเว็บและโค้ดต้องถามเวอร์ชันล่าสุดทุกครั้ง ส่วนรูปและวิดีโอใช้แคชได้
+  const live = /\.(html|js|css|json)$/i.test(file);
+  const res = await fetch(BASE + 'vault/' + await sign(key, 'path:' + file), { cache: live ? 'no-cache' : 'default' });
   if (res.status === 404) {
     // ไม่มีไฟล์นี้จริง หรือรหัสผ่านถูกเปลี่ยนไปแล้ว
     const meta = await fetch(BASE + 'vault/meta.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null);
