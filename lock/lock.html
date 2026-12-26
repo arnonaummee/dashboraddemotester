@@ -25,7 +25,7 @@
   label.name { display:block; margin-bottom:7px; font-size:13.5px; font-weight:500; }
   .field { position:relative; height:50px; margin-bottom:18px; border-radius:12px; border:1px solid #ffffff12; background:#1d1219cc; transition:border-color .2s; }
   .field:focus-within { border-color:#ff9c3a99; }
-  .field input { width:100%; height:100%; padding:0 16px; border:0; outline:0; border-radius:12px; background:none; color:#fff; font:400 16px/1.2 inherit; font-family:inherit; }
+  .field input { width:100%; height:100%; padding:0 16px; border:0; outline:0; border-radius:12px; background:none; color:#fff; font-family:inherit; font-size:16px; line-height:1.2; }
   .field input:-webkit-autofill { -webkit-text-fill-color:#fff; box-shadow:0 0 0 60px #1d1219 inset; caret-color:#fff; }
   .pw { margin-bottom:0; border-bottom-color:transparent; border-radius:12px 12px 4px 4px; }
   .pw input { padding-right:50px; }
@@ -41,6 +41,7 @@
   .msg.bad { color:#ff8a8f; } .msg.good { color:#4ade80; }
   .go { width:100%; height:50px; display:flex; align-items:center; justify-content:center; gap:10px; border:0; border-radius:12px; cursor:pointer;
     color:#2a1405; background:linear-gradient(#ffaa3d,#ff951f); font:600 16px "IBM Plex Sans Thai","Segoe UI",Tahoma,sans-serif; box-shadow:0 8px 24px -6px #ff8a1f8c; transition:transform .15s, filter .2s; }
+  .go, .keep, .eye { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; touch-action:manipulation; } .looking .card { visibility:hidden; }
   .go:hover { filter:brightness(1.07); } .go:active { transform:scale(.985); } .go:disabled { cursor:default; }
   .spin { display:none; width:16px; height:16px; border:2px solid #2a140540; border-top-color:#2a1405; border-radius:50%; animation:spin .7s linear infinite; }
   .busy .spin { display:block; }
@@ -62,7 +63,7 @@
     <div class="field"><input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
     <label class="name" for="pass">รหัสผ่าน</label>
     <div class="field pw masked" id="pw">
-      <input id="pass" type="password" autocomplete="current-password" aria-describedby="msg" required>
+      <input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="msg" required>
       <button class="eye" id="eye" type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/></svg></button>
       <canvas id="fx" aria-hidden="true"></canvas>
     </div>
@@ -72,7 +73,9 @@
   </form>
 </main>
 <script>
+(() => {   // ไม่ทิ้งตัวแปรไว้ใน window เพราะหน้าจริงอาจถูกเขียนทับลงในหน้าต่างเดียวกัน
 const BASE = '__BASE__';
+document.body.classList.add('looking');
 const $ = id => document.getElementById(id);
 const [email, pass, pw, msg, go, card] = ['email', 'pass', 'pw', 'msg', 'go', 'card'].map($);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -189,9 +192,9 @@ async function unlock() {
   const mac = await crypto.subtle.importKey('raw', bits.slice(32), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   if (hex(await crypto.subtle.sign('HMAC', mac, enc.encode('check'))) !== meta.check) return false;
   const aes = await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['decrypt']);
-  await ready;
-  await store('readwrite', s => s.put({ aes, mac, exp: Date.now() + ($('keep').checked ? 30 * 24 : 12) * 3600e3 }, 'key'));
-  return true;
+  const key = { aes, mac, exp: Date.now() + ($('keep').checked ? 30 * 24 : 12) * 3600e3 };
+  await store('readwrite', s => s.put(key, 'key')).catch(err => { if (!direct) throw err; });
+  return key;
 }
 const label = (text, busy) => { $('goText').textContent = text; go.classList.toggle('busy', !!busy); go.disabled = email.readOnly = pass.readOnly = text !== 'เข้าสู่ระบบ'; };
 $('form').onsubmit = async e => {
@@ -204,32 +207,99 @@ $('form').onsubmit = async e => {
     const [ok] = await Promise.all([unlock(), wait(calm ? 0 : 700)]);
     if (ok) {
       label('เข้าสู่ระบบแล้ว'); say('รหัสถูกต้อง กำลังเปิดหน้า', 'good'); card.classList.add('open');
-      await play('win'); return location.reload();
+      await play('win');
+      if (await worker) return location.reload();
+      return await openHere(ok);
     }
     await play('fail'); pass.value = '';
-    say('อีเมลหรือรหัสผ่านไม่ถูกต้อง ลองใหม่อีกครั้ง', 'bad');
+    say('อีเมลหรือรหัสผ่านไม่ถูกต้อง เช็กตัวพิมพ์เล็กและพิมพ์ใหญ่แล้วลองใหม่', 'bad');
   } catch (err) {
-    console.error(err); say('ตรวจรหัสไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่', 'bad');
+    console.error(err); card.classList.remove('open'); say('เปิดหน้าไม่ได้ เช็กอินเทอร์เน็ตแล้วลองใหม่', 'bad');
   }
   mode = 'type'; right.to = 0; sync(); label('เข้าสู่ระบบ'); pass.focus();
 };
 
-let ready = Promise.resolve();
-function unsupported() {
-  say('เบราว์เซอร์นี้เปิดหน้าที่ล็อกไม่ได้ ให้เปิดลิงก์ใน Chrome หรือ Safari (ไม่ใช่ในแอป LINE/Facebook หรือโหมดส่วนตัว)', 'bad');
-  go.disabled = true;
+/* ---------- เปิดหน้าโดยไม่ใช้ service worker (เบราว์เซอร์ในแอป LINE, Facebook, Instagram บน iPhone) ----------
+   ถอดรหัสไฟล์ในหน้านี้เองแล้วเขียนหน้าจริงลงไปแทน ลิงก์และ iframe ในหน้านั้นจะเจอหน้าล็อกอีกครั้ง ซึ่งเปิดต่อให้เองเพราะจำกุญแจไว้แล้ว */
+const MIME = { html:'text/html', js:'text/javascript', css:'text/css', json:'application/json', svg:'image/svg+xml', png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', webp:'image/webp', gif:'image/gif', ico:'image/x-icon', woff:'font/woff', woff2:'font/woff2', mp4:'video/mp4', pdf:'application/pdf' };
+async function openHere(key) {
+  const sign = async text => hex(await crypto.subtle.sign('HMAC', key.mac, enc.encode(text))), net = window.fetch.bind(window), blobs = new Map();
+  const local = (link, from = location.href) => { try { const u = new URL(link, from); return u.origin === location.origin && u.pathname.startsWith(BASE) && !u.pathname.startsWith(BASE + 'vault/') ? decodeURIComponent(u.pathname.slice(BASE.length)) : null; } catch { return null; } };
+  const at = file => location.origin + BASE + file;
+  const load = async file => {
+    const res = await net(BASE + 'vault/' + await sign('path:' + file), { cache: /\.(html|js|css|json)$/i.test(file) ? 'no-cache' : 'default' });
+    if (!res.ok) { const e = new Error(file + ' ' + res.status); e.status = res.status; throw e; }
+    const d = await res.arrayBuffer();
+    return crypto.subtle.decrypt({ name:'AES-GCM', iv:d.slice(0, 12), additionalData:enc.encode(file) }, key.aes, d.slice(12));
+  };
+  const type = file => MIME[file.split('.').pop().toLowerCase()] || 'application/octet-stream', text = async file => new TextDecoder().decode(await load(file));
+  const blob = file => { if (!blobs.has(file)) blobs.set(file, load(file).then(d => URL.createObjectURL(new Blob([d], { type:type(file) })))); return blobs.get(file); };
+  const css = async (code, from) => {
+    const found = new Map(); for (const [, link] of code.matchAll(/url\(\s*['"]?([^'")]+?)['"]?\s*\)/g)) { const file = !/^(data:|blob:|#)/.test(link) && local(link, from); if (file && !file.endsWith('.woff')) found.set(link, file); }
+    const ready = new Map(await Promise.all([...found].map(async ([link, file]) => [link, await blob(file).catch(() => link)])));
+    return code.replace(/url\(\s*['"]?([^'")]+?)['"]?\s*\)/g, (all, link) => ready.has(link) ? `url("${ready.get(link)}")` : all);
+  };
+
+  let page = local(location.href);
+  if (page === '__lock') { await store('readwrite', s => s.delete('key')); return location.replace(BASE); }
+  if (!page || page.endsWith('/')) page += 'index.html'; else if (!page.split('/').pop().includes('.')) return location.replace(location.pathname + '/' + location.search + location.hash);
+  let doc;
+  try { doc = new DOMParser().parseFromString(await text(page), 'text/html'); }
+  catch (err) {
+    if (err.status !== 404) throw err;
+    const meta = await net(BASE + 'vault/meta.json', { cache:'no-store' }).then(r => r.json());
+    if (meta.check !== await sign('check')) { await store('readwrite', s => s.delete('key')); return location.reload(); }
+    doc = new DOMParser().parseFromString('<title>ไม่พบหน้านี้</title><p>ไม่พบหน้านี้ <a href="' + BASE + '">กลับหน้าแรก</a>', 'text/html');
+  }
+  await Promise.all([...doc.querySelectorAll('link[href], script[src], style, img[src], video[src], source[src], video[poster]')].map(async el => {
+    const tag = el.localName, link = el.getAttribute(tag === 'link' ? 'href' : 'src'), file = link && local(link);
+    if (tag === 'style') el.textContent = await css(el.textContent, location.href);
+    else if (tag === 'link') { if (!file) return; if (el.rel === 'stylesheet') { const st = doc.createElement('style'); if (el.media) st.media = el.media; st.textContent = await css(await text(file), at(file)); el.replaceWith(st); } else el.remove(); }
+    else if (tag === 'script') { if (file) { el.removeAttribute('crossorigin'); el.removeAttribute('integrity'); el.src = await blob(file); } }
+    else for (const name of ['src', 'poster']) { const v = el.getAttribute(name); if (v && local(v)) { el.setAttribute('data-lock-' + name, v); el.removeAttribute(name); } }
+  }));
+
+  /* รูปและวิดีโอที่หน้าเว็บสร้างทีหลัง: สลับที่อยู่เป็นไฟล์ที่ถอดรหัสแล้ว แต่ getAttribute('src') ยังตอบชื่อเดิม */
+  const read = Element.prototype.getAttribute, names = new WeakMap(), soon = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { soon.unobserve(e.target); swap(e.target); } }), { rootMargin:'700px' });
+  HTMLImageElement.prototype.getAttribute = function (n) { return n === 'src' && names.has(this) ? names.get(this) : read.call(this, n); };
+  const swap = el => { const link = names.get(el), file = local(link); blob(file).then(u => { if (names.get(el) === link) { el.src = u; if (el.localName === 'source') el.parentNode?.load?.(); } }, err => console.error(err)); };
+  const fix = el => {
+    if (!/^(img|video|source)$/.test(el.localName)) return;
+    const poster = read.call(el, 'data-lock-poster') || read.call(el, 'poster'); if (poster && local(poster)) { el.removeAttribute('data-lock-poster'); el.removeAttribute('poster'); blob(local(poster)).then(u => el.poster = u, () => {}); }
+    const link = read.call(el, 'data-lock-src') || read.call(el, 'src'); if (!link || /^(blob|data):/.test(link)) return;
+    if (!local(link)) { names.delete(el); return; }
+    names.set(el, link); el.removeAttribute('data-lock-src'); el.removeAttribute('src');
+    if (el.loading === 'lazy' && el.localName === 'img') soon.observe(el); else swap(el);
+  };
+  window.fetch = (input, init) => { const link = typeof input === 'string' ? input : input.url || String(input), file = local(link); return file ? load(file).then(d => new Response(d, { headers:{ 'Content-Type':type(file) } }), e => e.status ? new Response('', { status:e.status }) : Promise.reject(e)) : net(input, init); };
+
+  const html = '<!doctype html>' + doc.documentElement.outerHTML;
+  document.open();
+  window.addEventListener('error', e => { if (e.target !== window && names.has(e.target) && !/^blob:/.test(read.call(e.target, 'src') || '')) e.stopImmediatePropagation(); }, true);
+  new MutationObserver(list => list.forEach(m => { if (m.type === 'attributes') return fix(m.target); m.addedNodes.forEach(n => { if (n.nodeType === 1) { fix(n); n.querySelectorAll('img, video, source').forEach(fix); } }); })).observe(document, { subtree:true, childList:true, attributes:true, attributeFilter:['src', 'poster'] });
+  // เลื่อนไปหัวข้อใน # ซ้ำระหว่างที่รูปทยอยขึ้น จนกว่าผู้ใช้จะเลื่อนเอง
+  const id = decodeURIComponent(location.hash.slice(1)); let moved = false; ['touchstart', 'wheel', 'keydown'].forEach(n => window.addEventListener(n, () => moved = true, { passive:true, once:true }));
+  if (id) window.addEventListener('load', () => [0, 300, 900, 1800].forEach(ms => setTimeout(() => { if (!moved) document.getElementById(id)?.scrollIntoView({ behavior:'instant' }); }, ms)));
+  document.write(html); document.close();
 }
-if (!('serviceWorker' in navigator) || !window.crypto?.subtle) {
-  unsupported();
+
+let direct = false, worker = Promise.resolve(false);
+if (!window.crypto?.subtle) {
+  document.body.classList.remove('looking'); go.disabled = true;
+  say('เบราว์เซอร์นี้เปิดหน้าที่ล็อกไม่ได้ ให้เปิดลิงก์ใน Chrome หรือ Safari', 'bad');
 } else {
-  ready = navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).then(() => navigator.serviceWorker.ready);
-  ready.catch(err => { console.error(err); unsupported(); });
-  // กดรีเฟรชแบบล้างแคชจะข้าม service worker ถ้ายังล็อกอินอยู่ให้โหลดใหม่ (เว้น 10 วินาทีกันวนซ้ำ)
+  // ใช้ service worker ถ้ามี ถ้าไม่มีหรือไม่ตอบใน 6 วินาทีให้ถอดรหัสในหน้านี้เอง
+  if ('serviceWorker' in navigator) worker = Promise.race([navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).then(() => navigator.serviceWorker.ready).then(() => true), wait(6000).then(() => false)]).catch(err => { console.error(err); return false; });
+  worker.then(ok => direct = !ok);
   store('readonly', s => s.get('key')).then(async k => {
-    if (!k || k.exp < Date.now() || Date.now() - (sessionStorage.relock || 0) < 10000) return;
-    await ready; sessionStorage.relock = Date.now(); location.reload();
-  }).catch(() => {});
+    if (!k || k.exp < Date.now()) return;
+    let again = 0; try { again = +sessionStorage.relock || 0; } catch {}
+    // กดรีเฟรชแบบล้างแคชจะข้าม service worker ให้โหลดใหม่หนึ่งครั้ง ถ้ายังมาที่นี่อีกให้เปิดเอง
+    if (await worker && Date.now() - again > 10000) { sessionStorage.relock = Date.now(); location.reload(); return new Promise(() => {}); }
+    await openHere(k); return new Promise(() => {});
+  }).catch(err => console.error(err)).then(() => document.body.classList.remove('looking'));
 }
+})();
 </script>
 </body>
 </html>
